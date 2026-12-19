@@ -122,3 +122,7 @@ the connection layer. Paid tiers, when offered, buy the curator's weekly
 selection and judgment — not the skill itself.
 
 Waitlist / updates: https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform
+
+## Worked example
+
+`example-episode.md` is a finished episode. Match its structure, labeling, and depth when drafting: source card with fact/claim/unverified labels, modules, the [개인화 구간] personalized section kept separate from the common body, quiz, and discussion questions. When unsure how to split fact from claim, imitate how the example handles an unverified author argument.
