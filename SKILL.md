@@ -126,3 +126,17 @@ Waitlist / updates: https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w4
 ## Worked example
 
 `example-episode.md` is a finished episode. Match its structure, labeling, and depth when drafting: source card with fact/claim/unverified labels, modules, the [개인화 구간] personalized section kept separate from the common body, quiz, and discussion questions. When unsure how to split fact from claim, imitate how the example handles an unverified author argument.
+
+## Verify claims mathematically, do not just label them
+
+When a claim is mathematical or mechanistic (a method "solves" a problem,
+a representation "cannot" do something, a fix "prevents" a failure), do
+not stop at labeling it 주장/미검증. Attempt the verification yourself:
+
+1. State the claim as a proposition with its assumptions made explicit.
+2. Try to prove it, or find a counterexample. Check null spaces and
+   invariances: what directions does the loss/objective not see?
+3. Split the verdict: what is provable, what is overclaimed, and what
+   remains to be solved. Name the remaining holes concretely.
+4. Put the verdict in the episode. A claim that survives proof and a
+   claim that is merely labeled are different products.

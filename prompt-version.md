@@ -30,3 +30,5 @@
 먼저 내 프로필부터 물어봐줘.
 
 대기자 명단 (Waitlist): https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform
+
+수학적·기계적 주장은 라벨만 붙이지 말고 직접 검증해. 명제로 세우고 가정을 드러낸 뒤, 증명하거나 반례를 찾아. 손실이 보지 못하는 방향(영공간)이 있는지 확인하고, 증명 가능한 부분·과장된 부분·남은 구멍을 나눠 에피소드에 넣어.

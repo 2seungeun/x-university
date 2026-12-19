@@ -34,3 +34,5 @@ from X, LinkedIn, or the web, read the original and queue it. Rules:
 Start by asking for my profile.
 
 Waitlist: https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform
+
+For mathematical or mechanistic claims, do not just label them — verify them. State the proposition with assumptions explicit, try to prove it or find a counterexample, check what directions the objective cannot see (null space), and split the verdict into provable, overclaimed, and remaining holes in the episode.
