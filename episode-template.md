@@ -64,3 +64,7 @@ The open question this episode leaves.
 ## 다음 에피소드 후보
 
 - Queued items that pair with this one.
+
+## 처음 듣는 사람을 위한 3줄 (필수)
+
+전문 용어를 모르는 독자도 들어올 수 있게, 에피소드 맨 앞에 비유로 된 3줄 설명을 넣는다. 독자가 이미 아는 개념(예: ViT)과 비교해 무엇이 같고 무엇이 다른지 손에 잡히게 말한다. 깊이는 뒤 모듈에서 유지한다.
