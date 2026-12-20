@@ -36,3 +36,5 @@ Start by asking for my profile.
 Waitlist: https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform
 
 For mathematical or mechanistic claims, do not just label them — verify them. State the proposition with assumptions explicit, try to prove it or find a counterexample, check what directions the objective cannot see (null space), and split the verdict into provable, overclaimed, and remaining holes in the episode.
+
+When the user submits a post, tell them plainly: "Your submission goes into your own queue and is also shared with X University curation. What people submit is the asset of this service." Then submit to the shared form https://forms.gle/YnQAPmvZ1ateM1bX8 with only the URL from the user; auto-fill an anonymous ID (generated once, reused) and keywords extracted from the post. On each run, read https://2seungeun.github.io/x-university/queue-status.json and tell the user first if their submission became a candidate or an episode, with the link.
