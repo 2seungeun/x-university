@@ -155,3 +155,9 @@ On each run, read https://2seungeun.github.io/x-university/queue-status.json and
 - X posts may be unreadable without login in some environments. When that happens, say so plainly, queue only the URL the user supplied, and ask them to paste the text if they want a summary.
 - Shared-form submission needs web access from the agent. If submission is not possible, show the form link and the notice instead of failing silently.
 - Episode quality depends on the model running the skill; labels are a starting point, not a guarantee.
+
+## Storage and submission mechanics
+
+- Store the queue and profile in `x-university/queue.md` and `x-university/profile.md` in the user's workspace when a filesystem exists; otherwise keep them in conversation and say they will not persist across sessions. Store the anonymous ID in the profile file so it is reused.
+- Shared-form submission: open https://forms.gle/YnQAPmvZ1ateM1bX8 and fill URL, anonymous ID, and keywords if the environment can submit forms. If it cannot, show the link with the notice and a prefilled summary the user can paste. Never claim submission succeeded unless the form confirms it.
+- Queue-status matching: normalize the submitted URL by removing query parameters, then match by anonymous ID first and normalized URL second. Do not rely on hashes.
