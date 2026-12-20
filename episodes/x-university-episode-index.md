@@ -42,3 +42,10 @@
 - **Whispers** — 실시간 입력 선택은 같은 선택 문제인가 (시드 저장됨, 결정 대기)
 - **Part II: RL은 어떤 표현을 필요로 하는가** — 전이 연산자 P(s'|s,a)의 분해
 - **MINC** — power iteration 관점의 비조조 상호정보 학습
+
+## 큐 후보 (2026-12-20, LinkedIn/Reddit 탐색)
+
+- Miguel Fierro LinkedIn 포스트 (2026-12-15): JEPA 주장 요약. 댓글에 "0%는 분모가 필요하다, n=10과 n=100은 다른 주장"이라는 통계 지적. 사실: 포스트 존재. 주장: 요약 내용. 각도: 숫자 검증 에피소드 소재.
+- Yang Shanhe LinkedIn 아티클: 월드모델·붕괴·SADL 설명. 각도: 초보자 설명 비교.
+- Raphaël Mansuy LinkedIn: Counterfactual World Models, Residual Reuse 한 줄 수학 주장. 미검증. 각도: 수학적 검증 규칙 적용 사례.
+- Reddit에서는 관련 스레드 미발견 (검색 기준). 웹 검증 글 다수 존재.
