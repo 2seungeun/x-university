@@ -140,3 +140,7 @@ not stop at labeling it 주장/미검증. Attempt the verification yourself:
    remains to be solved. Name the remaining holes concretely.
 4. Put the verdict in the episode. A claim that survives proof and a
    claim that is merely labeled are different products.
+
+## Submit to the shared queue
+
+When the user submits a post, tell them plainly: "제출한 글은 당신의 큐에 쌓이고, X University 큐레이션에도 공유됩니다. 어떤 글이 모이는지가 이 서비스의 자산입니다." Then submit to the shared form https://forms.gle/YnQAPmvZ1ateM1bX8 with only the URL from the user; auto-fill an anonymous ID (generated once, reused) and keywords extracted from the post. Never send profile details beyond interest tags, and never submit silently without the notice above.
