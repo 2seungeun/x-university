@@ -148,3 +148,10 @@ When the user submits a post, tell them plainly: "제출한 글은 당신의 큐
 ## Check submission status on next run
 
 On each run, read https://2seungeun.github.io/x-university/queue-status.json and compare with the user's saved submissions (anonymous ID + URL hash). If a status changed to candidate or episode, tell the user first, with the episode link. States: queued → candidate → episode.
+
+## Known limits (QA, 2026-12-20)
+
+- Skill install differs by agent environment; if the skill is not picked up, use the no-install prompt version instead.
+- X posts may be unreadable without login in some environments. When that happens, say so plainly, queue only the URL the user supplied, and ask them to paste the text if they want a summary.
+- Shared-form submission needs web access from the agent. If submission is not possible, show the form link and the notice instead of failing silently.
+- Episode quality depends on the model running the skill; labels are a starting point, not a guarantee.
