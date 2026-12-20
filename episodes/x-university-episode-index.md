@@ -37,6 +37,21 @@
    - 핵심 연결: 붕괴 방지는 표현 공간에서 어떤 차원을 살릴지 강제하는 선택이다
    - 검증 문서: `sadl-math-verification.md` (진단은 맞고 처방은 imperfect하다는 판정)
 
+7. **에이전트에게 맡길수록 판단은 어디에 남는가** (2026-12-20)
+   - 파일: `x-university-episode-7-agent-judgment.md`
+   - 출발점: Addy Osmani 글(2026-11-03)의 위임 → 연기 → 항복 세 단계
+   - 핵심 연결: 큐레이션 자체가 판단 유지 장치다
+
+8. **LLM 포스트트레이닝 지도: SFT에서 RL까지** (2026-12-20)
+   - 파일: `x-university-episode-8-post-training.md`
+   - 출발점: Shani Singh 가이드(2026-12-15)
+   - 핵심 연결: 포스트트레이닝은 어떤 에피소드를 보상할지의 선택이다
+
+9. **데이터 큐레이션을 에이전트에게 맡기면** (2026-12-20)
+   - 파일: `x-university-episode-9-agentic-data-curation.md`
+   - 출발점: Zhu et al., Agentic Data Curation, arXiv:2612.06252 (2026-12-03)
+   - 핵심 연결: 선택자 자체를 에이전트로 만드는 이야기다
+
 ## 후보 · 시드
 
 - **Whispers** — 실시간 입력 선택은 같은 선택 문제인가 (시드 저장됨, 결정 대기)
