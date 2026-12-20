@@ -1,3 +1,8 @@
+---
+name: x-university
+description: Curate meaningful X, LinkedIn, and web posts into a trend-organized curriculum with fact/claim/unverified labels.
+---
+
 # X University — learn from practitioners, in real time
 
 Turn meaningful posts from X, LinkedIn, and the web into a trend-organized
