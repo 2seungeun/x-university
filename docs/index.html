@@ -213,11 +213,11 @@ function openEp(n){
   document.getElementById('sheetBody').innerHTML=e.body;
   document.getElementById('prevBtn').style.visibility=n>1?'visible':'hidden';
   document.getElementById('nextBtn').style.visibility=n<EPISODES.length?'visible':'hidden';
-  reader.classList.add('open'); document.body.style.overflow='hidden';
+  reader.classList.add('open');history.replaceState(null,'','#ep'+e.n); document.body.style.overflow='hidden';
   reader.querySelector('.sheet').scrollTop=0;
   if(window.twttr&&twttr.widgets) twttr.widgets.load(document.getElementById('sheetBody'));
 }
-function closeEp(){reader.classList.remove('open');document.body.style.overflow='';}
+function closeEp(){reader.classList.remove('open');document.body.style.overflow='';if(location.hash.startsWith('#ep'))history.replaceState(null,'',location.pathname+location.search);}
 document.addEventListener('click',ev=>{
   const t=ev.target.closest('[data-open]');
   if(t) openEp(parseInt(t.dataset.open,10));
@@ -230,6 +230,8 @@ document.getElementById('closeBtn').onclick=closeEp;
 reader.addEventListener('click',ev=>{if(ev.target===reader)closeEp();});
 document.getElementById('prevBtn').onclick=()=>openEp(cur-1);
 document.getElementById('nextBtn').onclick=()=>openEp(cur+1);
+function openFromHash(){const m=location.hash.match(/^#ep(\d+)$/);if(m)openEp(parseInt(m[1],10));}
+window.addEventListener('hashchange',openFromHash);openFromHash();
 </script>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body></html>
