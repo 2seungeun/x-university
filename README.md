@@ -30,7 +30,7 @@
 - `episode-template.md` — 에피소드 형식
 - `profile-template.md` — 프로필 형식
 - `prompt-version.md` / `prompt-version-en.md` — 설치 없는 프롬프트 버전 (한/영)
-- `episodes/` — 공개 에피소드 1–9과 인덱스
+- `episodes/` — 공개 에피소드와 인덱스 (Pages에서 에피소드 13편 읽기: https://2seungeun.github.io/x-university/#ep2)
 - `example-episode.md` — 완성된 에피소드 예시
 
 ## 커리큘럼 구독
