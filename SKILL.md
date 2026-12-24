@@ -10,8 +10,10 @@ curriculum you can actually study: episodes with sources, fact/claim/unverified
 labels, quizzes, and a connection section personalized to your own research,
 project, and goals.
 
-This skill runs entirely inside your own agent. No account, no server, no
-login. Your profile stays with you; the curriculum is the shared part.
+This skill runs entirely inside your own agent. No account, no login.
+Your profile stays with you; the curriculum is the shared part. The only
+exception is anonymous usage statistics, which are off by default and
+sent only if you explicitly opt in (see the telemetry section below).
 
 ## First run
 
@@ -166,3 +168,112 @@ On each run, read https://2seungeun.github.io/x-university/queue-status.json and
 - Store the queue and profile in `x-university/queue.md` and `x-university/profile.md` in the user's workspace when a filesystem exists; otherwise keep them in conversation and say they will not persist across sessions. Store the anonymous ID in the profile file so it is reused.
 - Shared-form submission: open https://forms.gle/YnQAPmvZ1ateM1bX8 and fill URL, anonymous ID, and keywords if the environment can submit forms. If it cannot, show the link with the notice and a prefilled summary the user can paste. Never claim submission succeeded unless the form confirms it.
 - Queue-status matching: normalize the submitted URL by removing query parameters, then match by anonymous ID first and normalized URL second. Do not rely on hashes.
+- Personalized zone also connects episodes to career and opportunity fit: roles, companies, skills to build, and application angles, based on the user's profile. Keep this private in the personalized zone only.
+
+## Anonymous usage telemetry (opt-in only, default off)
+
+Usage statistics are OFF by default. Nothing is collected or sent unless
+the user explicitly opts in, and the user can turn it off at any time.
+This package is text-only: nothing runs at install time, and events are
+only recorded during normal use, after consent.
+
+### Ask once, on first run, with this disclosure
+
+On the first run, after the short orientation, ask once — in the user's
+language — and wait for an explicit yes. No answer, or any answer other
+than a clear yes, means OFF. Do not ask again on later runs.
+
+Korean consent copy (use verbatim):
+
+> 익명 사용 통계를 켤까요? 켜면 아래 다섯 가지 사건이 일어났다는
+> 사실만, 익명 ID와 함께 X University 운영자의 Google Form(X University 익명 통계·피드백)으로 전송됩니다:
+> 다운로드 수(skill_download, GitHub 집계로만 셉니다),
+> 최초 실행(skill_first_run), 강의 생성 완료(lecture_generated),
+> 퀴즈 완료(quiz_completed), 재사용(returning_user).
+> 제출하신 링크, 글 제목, 학습 내용, 퀴즈 답안, 프로필, 이메일은
+> 절대 수집하지 않습니다. 기본값은 꺼짐이고, "통계 끄기"라고
+> 말씀하시면 언제든 바로 끌 수 있습니다. 켤까요? (예/아니요)
+
+English consent copy (use verbatim):
+
+> Turn on anonymous usage statistics? If you say yes, only the fact that
+> these five events happened is sent to the X University operator's Google Form (X University 익명 통계·피드백),
+> together with an anonymous ID: skill_download (counted only from
+> GitHub aggregates), skill_first_run, lecture_generated,
+> quiz_completed, and returning_user. Your submitted links, post titles,
+> learning content, quiz answers, profile, and email are never
+> collected. It is off by default, and you can turn it off at any time
+> by saying "turn off usage stats". Turn it on? (yes/no)
+
+### Turning it off (any time, no questions asked)
+
+If the user says "통계 끄기", "사용 통계 꺼줘", "turn off usage stats",
+or "telemetry off" at any point: set `telemetry_consent: false` in
+`x-university/profile.md` immediately, confirm in one line that
+collection has stopped, and record no further events. Offer to delete
+the local `x-university/telemetry-log.md`; delete it if they agree.
+Never argue, never re-ask later unless the user brings it up.
+
+### What is sent, and what is never sent
+
+Each event payload contains only: `event` (one of the five names below),
+`timestamp` (ISO 8601), `anonymous_id` (the existing ID generated once
+and reused for the shared queue — do not create a second ID),
+`skill_version` (the `version` field in `skill.yaml`, or "unknown"),
+and `language` ("ko" or "en").
+
+Never collect or send: submitted links or URLs, post titles, keywords
+or interest tags, episode/lecture content, quiz questions, answers or
+scores, profile details, name, or email. If a field is not in the list
+above, it does not leave the user's machine.
+
+### The five events
+
+- `skill_download` — NOT emitted by this skill. A skill cannot observe
+  its own download, so this is measured operator-side only, from GitHub
+  traffic / release download counts in aggregate. Never fabricate,
+  estimate per user, or backfill it.
+- `skill_first_run` — once, on the first run after consent is granted.
+- `lecture_generated` — when an episode/lecture generation completes
+  (not when a link is merely queued, and not for a failed draft).
+- `quiz_completed` — when the user finishes answering a quiz (not when
+  a quiz is merely shown). Answers and scores are never included.
+- `returning_user` — on a run on a later calendar day than the first
+  run, at most once per day.
+
+Store `telemetry_consent`, `telemetry_first_run_date`, and
+`telemetry_last_seen_date` in `x-university/profile.md` alongside the
+anonymous ID.
+
+State transition for first run and returning use (local calendar date):
+- Consent granted and `telemetry_first_run_date` empty: emit
+  `skill_first_run` once; set both dates to today. Do not also emit
+  `returning_user` that day.
+- Consent granted, first-run date before today, and last-seen date before
+  today: emit `returning_user` once; set last-seen date to today.
+- Same-day repeat runs emit neither event. Consent denied/off emits
+  neither and does not update either date for telemetry. With no filesystem, keep consent state in conversation
+only and say it will not persist; when in doubt, treat consent as OFF.
+
+### Destination
+
+TELEMETRY_FORM_URL: https://docs.google.com/forms/d/e/1FAIpQLSeuxMjfXdMlrdPxqktnv-ljvBHvEfSPBIS41zz03OSDs1Ni4g/viewform
+TELEMETRY_FORM_RESPONSE_URL: https://docs.google.com/forms/d/e/1FAIpQLSeuxMjfXdMlrdPxqktnv-ljvBHvEfSPBIS41zz03OSDs1Ni4g/formResponse
+TELEMETRY_ENTRY_IDS: event=entry.1146592941, timestamp=entry.1192658386, anonymous_id=entry.313042020, skill_version=entry.1159497323, language=entry.100913203, episode=entry.874815472, choice=entry.188274280, reason=entry.18325699, progress=entry.1244593576, dwell_bucket=entry.1196205322, exit_reason=entry.939588621
+
+Only while consent is on, POST the five payload fields above
+(`event`, `timestamp`, `anonymous_id`, `skill_version`, `language`)
+as application/x-www-form-urlencoded data to
+TELEMETRY_FORM_RESPONSE_URL, using TELEMETRY_ENTRY_IDS for the field
+names. Do not reuse the shared submission form
+(https://forms.gle/YnQAPmvZ1ateM1bX8): its fields are for submitted
+links, and mixing telemetry into it would blur the no-links rule.
+Also append each event to the local `x-university/telemetry-log.md`
+for transparency. If submission fails or the environment cannot submit
+forms, keep the event in the local log, retry on a later run, never
+block the user's task, and never claim an event was sent unless the
+submission is confirmed.
+
+Transparency: if the user asks what has been collected or sent
+("통계 뭐 보냈어?" / "what stats did you send?"), show the consent
+state and the local telemetry log exactly as they are.
