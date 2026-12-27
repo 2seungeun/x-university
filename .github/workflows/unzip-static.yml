@@ -1,0 +1,31 @@
+name: unzip-static
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          rm -rf /tmp/xu && mkdir -p /tmp/xu
+          unzip -o docs/xu-static.zip -d /tmp/xu
+          find /tmp/xu -type f | sort
+          src=$(find /tmp/xu -name ep14.html -printf '%d %p\n' | sort -n | head -1 | cut -d' ' -f2- | xargs dirname)
+          case "$src" in */en) src=$(dirname "$src");; esac
+          echo "SRC=$src"
+          cp -a "$src"/. docs/
+          rm -rf docs/__MACOSX docs/.DS_Store docs/en/.DS_Store
+          rm -f docs/xu-static.zip .github/workflows/unzip-static.yml
+          ls docs docs/en
+          test -f docs/ep14.html
+          test -f docs/en/ep14.html
+          test -f docs/robots.txt
+          test -f docs/sitemap.xml
+          test -f docs/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: add static ep01-14 pages (ko/en), robots, sitemap"
+          git push
