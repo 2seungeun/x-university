@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open | X University</title>
+<meta name="description" content="Photographs never determine a scene&#x27;s interior or its material. That undetermined remainder is the null space.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/en/ep05.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep05.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep05.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep05.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open">
+<meta property="og:description" content="Photographs never determine a scene&#x27;s interior or its material. That undetermined remainder is the null space.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/en/ep05.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep05-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open", "description": "Photographs never determine a scene's interior or its material. That undetermined remainder is the null space.", "inLanguage": "en", "image": "https://2seungeun.github.io/x-university/ep05-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/en/ep05.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="../"><img src="../logo.webp" alt="X University">X University</a>
+<a class="lang" href="../ep05.html">KO</a></div></nav>
+<main>
+<p class="meta">EP.05 · Video Generation and World Models · About 12 min · World Models · 3DGS · Physical AI · Video Generation</p>
+<h1>Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open</h1>
+<p class="lead">Photographs never determine a scene&#x27;s interior or its material. That undetermined remainder is the null space.</p>
+<article>
+<p>A 3D scene reconstructed from photographs can look perfect on screen and still behave strangely once you run physics on it. Why? Adding physics to Gaussians is workable in principle. The trouble is how little the photographs pin down. Much of the scene's physical state sits in a null space — directions the images never constrain — and the solver quietly fills those gaps with whatever values it happens to start from. So when the render looks right and the simulation looks wrong, the solver is usually the wrong place to look first. Ask instead how much of the state the photographs actually determined.</p>
+<p>A quick analogy for anyone new to this. 3D Gaussian Splatting (3DGS) builds a scene out of millions of soft, blurry ellipsoids and reproduces the original photographs almost exactly. Think of a food photo: the plating comes back perfectly. The inside stays unknown. The photo cannot tell you whether the object is solid or a hollow shell, or whether part of what you see is dust hanging in the air — the floaters 3DGS tends to leave behind. Physics needs exactly that hidden interior: mass, contact surfaces, internal structure. Leave those choices to the solver and it will integrate its equations accurately, starting from a state nobody measured.</p>
+<p>The starting point here is a claim from Lucid (@staylucid9) on X (2026-12-18, <a target="_blank" rel="noopener" href="https://x.com/staylucid9/status/2133694962206408983">https://x.com/staylucid9/status/2133694962206408983</a>): "3DGS+physics is a category error." This episode works through the document "Can Physics Be Put on Top of 3DGS — A Mathematical Verdict" (Propositions 1–4), which tests that claim mathematically.</p>
+<p><img alt="EP05 concept diagram: same rendering, different interior" src="../ep05-figure.png" /> <em>Figure 1. Concept diagram drawn for this episode. All three scenes can render to the same image, while their mass distributions and contact behavior differ completely. This is an original drawing, not a copy of a figure from a paper.</em></p>
+<h2>Appearance Is Not State</h2>
+<p>Standard 3DGS stores a set of Gaussians, $\Theta = \{(\mu_i, \Sigma_i, \alpha_i, c_i)\}$: position, covariance, opacity, and spherical-harmonic color. Training compares rendered images against observed ones and minimizes that photometric difference, which is enough for 1080p real-time (≥30fps) novel view synthesis. Continuum mechanics asks for a different object entirely: a reference domain $\Omega \subset \mathbb{R}^3$, a deformation $\varphi: \Omega \to \mathbb{R}^3$, velocity $v$, density $\rho$, a stress–strain constitutive law, and internal variables for things like plasticity and damage. Motion then follows conservation of mass and momentum, $\rho \ddot{\varphi} = \nabla \cdot \sigma + \rho g$, with $\sigma = \sigma(F, \text{internal variables})$ and $F = \nabla\varphi$. Does $\Theta$ determine that state? No, and the null-space argument below shows why.</p>
+<p>What 3DGS optimization actually solves is narrower. It adjusts the parameters $\theta$ — every Gaussian's position, shape, color, and opacity — so that the rendering function $R(\theta)$ matches the training images:</p>
+<p>$$\min_\theta \|R(\theta) - I_{\text{train}}\|^2$$</p>
+<p>The catch is that $R$ maps many parameter settings to the same image. Two different scenes, $\theta_1 \ne \theta_2$, can render identically; Figure 1 shows three. From some viewpoints, a solid ball, an empty shell, and a cloud of floaters are indistinguishable. In linear-algebra terms, take a direction $\delta$ in the null space $\ker J$ of the rendering Jacobian $J = \partial R/\partial\theta$. Moving along it barely changes the image: $\|R(\theta+\delta)-R(\theta)\| \approx 0$. The photometric loss hardly moves either, so its gradient along $\delta$ is nearly 0 and optimization leaves that direction alone. Whatever value it ends up with comes from initialization, from chance during training, or from whatever the regularization terms happened to prefer.</p>
+<p>Alpha compositing is the mechanism underneath. Each Gaussian contributes in proportion to the transmittance along the ray, $T = \Pi(1-\alpha_i')$, so anything sitting behind an opaque surface contributes almost 0 to the pixel. Add an arbitrary set of interior Gaussians $\Theta_{\text{int}}$ and every camera still sees $R(\Theta \cup \Theta_{\text{int}}) \approx R(\Theta)$. Assign mass to that interior, though, and the total mass, moment of inertia, and internal stress all change — so the same external force now produces different acceleration and deformation. One photometric loss value, many different dynamics.</p>
+<p>Material parameters make the gap obvious. Young's modulus $E$, density $\rho$, and Poisson's ratio $\nu$ never enter the rendering of a still image, so the photometric gradient with respect to them is identically 0: $\partial L_{\text{photo}}/\partial E = 0$. Video helps less than you might hope. The triples $(E, \rho, \nu)$ consistent with observed motion generally form a whole surface of solutions. Scale $E$ and $\rho$ by the same factor, for instance, and the natural frequency stays put, so motion alone cannot separate the two. Recovering material properties from observation is information-poor by nature; without a prior, the answer stays underdetermined. PhysDreamer illustrates the point: with no ground-truth material data available, it borrows a prior from a video generation model. Whether the material values that prior produces match reality is a separate question someone still has to check. Motion that looks plausible and material values that are actually correct are two different achievements.</p>
+<p>Meanwhile, a physics simulation depends on precisely the directions photographs leave open. Whether particles exist behind the surface Gaussians decides the moment of inertia and the collision response, and no photo shows it. In a translucent Gaussian cloud, even the surface location is fuzzy, and a small shift in where you place it flips whether contact has occurred. A hundred photographs still leave Young's modulus, Poisson's ratio, and the friction coefficient undetermined, which is why PhysGaussian set them by hand. Whether two parts form one joined piece, merely touch, or enclose empty space is likewise hard to read off a render. How large the null space is as a share of all parameters varies with the scene and the capture conditions; no universal percentage exists, and this episode claims none.</p>
+<p><img alt="EP05 Figure 2: null space and MPM" src="../ep05-figure2.png" /> <em>Figure 2. Schematic drawn for this episode. Left: directions with small singular values receive almost no photometric gradient. Right: MPM handles topology change, which is a different problem from identifying the state.</em></p>
+<h2>How Gaussians Meet MPM</h2>
+<p>PhysGaussian's core idea is clean: treat the Gaussian kernels themselves as MPM (Material Point Method) particles. An MPM material point is a Lagrangian particle carrying mass $m_p$, volume $V_p$, and a deformation gradient $F_p$. Give each particle $(x_p, m_p, V_p, F_p, \text{constitutive parameters})$ and let its covariance evolve as $\Sigma_p = F_p \Sigma_{p0} F_p^\top$, and you have a standard discretization of continuum mechanics. In practice the implementation tracks $F$ per particle, deforms each covariance as $\Sigma(t) = F(t)\,\Sigma\,F(t)^\top$, and conserves mass and momentum as values move between particles and grid. Elastic, plastic, fluid, and granular behaviors have all been demonstrated this way. That is a working counterexample to the strong version of the category-error claim: handing dynamics to a rendering primitive can be legitimate. The real problem sits elsewhere. Standard 3DGS parameters $(\mu, \Sigma, \alpha, c)$ include no state variables at all, and the photometric loss cannot supply their values, so one representation ends up serving rendering and simulation at once. MPM itself brings a genuine advantage here. As a particle–grid hybrid with no connectivity — no mesh topology — it handles cutting, fracture, tearing, splitting, and other topology changes naturally.</p>
+<p>The weak point is the particles' initial state. 3DGS concentrates Gaussians near surfaces, so feeding an empty shell to MPM means simulating a hollow object. The usual fix fills the interior with extra particles, but photographs never say where the interior ends, so the filling rule is an assumption someone chose. Mass assignment has the same character. A Gaussian's opacity and size describe its contribution to the image; they say nothing about mass. One large floater and a hundred small Gaussians can produce the same pixel and, once converted to mass, become entirely different objects. Gaussians also tend to drift into floaters detached from the surface, or stretch into needles elongated along a single direction. Both tendencies are documented, and both produce artifacts from novel viewpoints and break surface reconstruction.</p>
+<p>Later work fills the gap with priors. PhysDreamer estimates a material field by inverting motion video from a video generation model; PhysSplat has an MLLM predict material properties zero-shot. In both cases the null space gets guessed rather than measured, and a plausible guess is the risky kind, because nothing in the pipeline flags it as wrong. The PhysGaussian paper itself lists two limitations: it does not model how shadows change over time, and its material parameters are set manually. Stability is yet another axis. Explicit MPM is sensitive to the time step, and i-PhysGaussian reports stable implicit MPM even at a 20× larger time step. A computation that stops blowing up has gained numerical stability; the underlying state may still be wrong. Better solvers and identifiable states are separate problems, and improving one leaves the other untouched.</p>
+<p>Topology depends on the method. MPM handles topology change naturally, as noted above. Continuous-deformation-field 4DGS does not. When a deformation field $D_t$ acts on a fixed set of Gaussians in canonical space and $D_t$ is a homeomorphism, the number of connected components and the topology of the boundary stay fixed. Cutting divides one lump into two and exposes a surface that never existed before, and deformation alone cannot produce that. Loosen the continuity constraint and you get folding and self-intersection, which blur the identity of material points; fading opacity in and out over time only imitates a cut. The newly exposed interior surface — how it looks, what material it has — was never present in canonical space, so something has to invent it.</p>
+<p>Numerical conditioning adds a practical headache. Under $\Sigma = F\Sigma_0 F^\top$, the eigenvalue ratio (the condition number) grows with the square of the singular-value ratio of $F$. A needle Gaussian starting at a ratio of $10^4$ can reach $10^6$ or more under shear, render as thin torn fragments, and wreck the conditioning of the stress gradient $\sigma(F)$. Isotropic regularization tames the needles, at the cost of the surface-aligned expressiveness that makes the representation work well. That trade-off is real, though it falls short of an impossibility proof. The surface literature tells a matching story. SuGaR showed that mesh extraction only becomes possible after adding regularization that aligns Gaussians with the surface. Effective rank analysis found Gaussians collapsing into needles (effective rank 1), ruining normals and geometry. PCAsplat points out that occluded or low-contribution Gaussians receive almost no geometry gradient and wander off the surface as floaters. Every version of the story ends at the same place: directions the photometric loss cannot see go uncontrolled.</p>
+<h2>What Failure Looks Like</h2>
+<p>Three questions expose most of this in practice. What fixed the internal mass distribution? What determined the material parameters? Where do new surfaces come from when topology changes? If the documentation has no answers, treat the demo as valid only for the scenes it was tuned on. PSNR will not warn you: it measures rendering pixel error, so wrong mass, wrong material, and wrong internal structure leave the score untouched.</p>
+<table>
+<thead>
+<tr>
+<th>Failure</th><th>Mechanism</th><th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hollow object</td><td>Only surface Gaussians become particles</td><td>Pressing it crumples it like a shell; mass comes up short</td>
+</tr>
+<tr>
+<td>Ghost mass</td><td>A floater becomes a particle</td><td>A collision happens in mid-air</td>
+</tr>
+<tr>
+<td>Needle particles</td><td>Covariance deformation of needle Gaussians</td><td>Torn-looking rendering, abnormal stress</td>
+</tr>
+<tr>
+<td>Material illusion</td><td>Young's modulus estimated from a prior</td><td>Plausible wobbling at the wrong frequency</td>
+</tr>
+<tr>
+<td>Contact misjudgment</td><td>Surface ambiguity in a translucent cloud</td><td>Objects interpenetrate or bounce in mid-air</td>
+</tr>
+<tr>
+<td>Topology misrecognition</td><td>Joined parts confused with merely touching ones</td><td>Pieces that should separate move while stuck together</td>
+</tr>
+</tbody>
+</table>
+<p>Every failure in the table can coexist with a high rendering score (PSNR and similar), because the null space is invisible to those metrics.</p>
+<h2>Questions Worth Sitting With</h2>
+<p>Can physics go on top of 3DGS? Yes — that part is settled. Three questions remain open. First, what fills the null space? Measurement (depth, contact, multimodal sensing), priors (video generation, MLLMs), and regularization (surface alignment, interior-filling rules) each cover different directions, and someone has to decide which covers what. Each filled blank also deserves a label: this is an assumption, and it could be wrong. Second, does uncertainty survive to the output? Carrying null-space uncertainty through the simulation turns the answer into a distribution. For robot planning, where being wrong has consequences, that is the honest output — provided the downstream consumer can actually use a distribution. Third, should the representation change? Gaussians are optimized for rendering. A separate representation optimized for simulation — particles, material fields, contact geometry — kept in sync with the Gaussians might serve better, and it is worth asking whether insisting on one representation for both jobs is what makes the null space so large. A photograph constrains appearance. Matter obeys different equations. Start by admitting the null space exists, then measure how big it is.</p>
+<h2>The Null Space in Code</h2>
+<pre><code class="language-python"># Two Gaussians overlap along a ray.
+# Pixel color = front color * front opacity + back color * (1 - front opacity) * back opacity.
+
+def render(c1, a1, c2, a2):
+    return c1 * a1 + c2 * (1 - a1) * a2
+
+# Interior A: dark in front, light behind
+print(&quot;A:&quot;, round(render(0.9, 0.8, 0.2, 0.5), 3))
+# Interior C: a different combination
+print(&quot;C:&quot;, round(render(0.2, 0.3, 0.971, 1.0), 3))
+# Interior B: light in front, dark behind
+print(&quot;B:&quot;, round(render(0.5, 0.5, 0.98, 1.0), 3))
+</code></pre>
+<p>Run it and A, C, and B all print 0.74. Three different interiors, one pixel value, and no way to tell from the photograph which interior is real. That ambiguity is the null space. A physics simulation consumes the interior — the mass and density distribution — as input, so feeding it values the photographs never determined makes the result depend on choices nobody validated. The central question is what should fill those undetermined degrees of freedom. As an exercise, find one more combination where <code>render</code> returns 0.74. Infinitely many exist.</p>
+<h2>Quiz</h2>
+<ol>
+<li>What happens during optimization to a parameter direction in the null space of the photometric loss?</li>
+<li>What topology advantage does MPM have over a mesh, and why does that advantage leave the identifiability problem untouched?</li>
+<li>Which two limitations did PhysGaussian state?</li>
+<li>In one sentence: why can the simulation be wrong while rendering PSNR stays high?</li>
+<li>How do gradients express the fact that material parameters $(E, \rho, \nu)$ escape the photometric loss, and why does video still leave no unique solution?</li>
+<li>Why can continuous-deformation-field 4DGS not represent cutting accurately, and why does the category-error verdict go too far?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>The gradient there is nearly 0, so optimization ignores it. Initialization, chance, and regularization decide the value.</li>
+<li>MPM has no connectivity, so cutting, fracture, separation, and merging come naturally. Photographs still fail to determine which particles sit where, with what mass and material, so the solver can simulate a wrong state very accurately.</li>
+<li>It does not model shadow evolution over time, and material parameters are set manually.</li>
+<li>PSNR scores the rendering axis, while mass, material, and internal structure live in the photometric null space and never reach the score.</li>
+<li>Material parameters never appear in rendering, so $\partial L_{\text{photo}}/\partial E = 0$ and the gradient is identically 0. With video, the compatible triples $(E, \rho, \nu)$ form a surface — scaling $E$ and $\rho$ together preserves the natural frequency — so the problem stays underdetermined and needs a prior for a unique answer.</li>
+<li>A homeomorphism preserves the number of connected components and the boundary topology, while cutting splits a component and exposes a new surface. Fading opacity can imitate the look, but the new surface's appearance and material state have to be created from nothing. The category-error verdict goes too far because Gaussian particles plus MPM form a legitimate discretization of continuum mechanics; the accurate diagnosis is missing state variables that observation cannot determine.</li>
+</ol>
+</details>
+<h2>References (12)</h2>
+<h3>Starting Point 1</h3>
+<ol>
+<li>PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics — <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2311.12198">https://arxiv.org/abs/2311.12198</a> — The paper that first combined Gaussians with MPM, including its stated limitations.</li>
+</ol>
+<h3>Official 3</h3>
+<ol>
+<li>PhysGaussian project page — <a target="_blank" rel="noopener" href="https://xpandora.github.io/PhysGaussian/">https://xpandora.github.io/PhysGaussian/</a> — Official demos and explanation.</li>
+<li>3D Gaussian Splatting for Real-Time Radiance Field Rendering — <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2308.04079">https://arxiv.org/abs/2308.04079</a> — The original 3DGS paper.</li>
+<li>graphdeco-inria/gaussian-splatting — <a target="_blank" rel="noopener" href="https://github.com/graphdeco-inria/gaussian-splatting">https://github.com/graphdeco-inria/gaussian-splatting</a> — Official 3DGS code.</li>
+</ol>
+<h3>Key Papers 5</h3>
+<ol>
+<li>PhysDreamer: Physics-Based Interaction with 3D Objects via Video Generation — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2404.13026v1">https://arxiv.org/html/2404.13026v1</a> — Estimates a material field by inverting a video prior.</li>
+<li>A Moving Least Squares Material Point Method (MLS-MPM) — <a target="_blank" rel="noopener" href="https://par.nsf.gov/servlets/purl/10088895">https://par.nsf.gov/servlets/purl/10088895</a> — The foundational paper behind modern MPM.</li>
+<li>SuGaR: Surface-Aligned Gaussian Splatting — <a target="_blank" rel="noopener" href="https://paperlayer.ai/abs/2311.12775v3">https://paperlayer.ai/abs/2311.12775v3</a> — Why mesh extraction needs surface-alignment regularization.</li>
+<li>Effective Rank Analysis and Regularization for Enhanced 3D Gaussian Splatting — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2406.11672v3">https://arxiv.org/html/2406.11672v3</a> — Needle convergence and the geometry collapse it causes.</li>
+<li>PhysSplat: Efficient Physics Simulation for 3D Scenes via MLLM-Guided Gaussian Splatting — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2411.12789v3">https://arxiv.org/html/2411.12789v3</a> — Fills the null space with MLLM material prediction.</li>
+</ol>
+<h3>Counterpoints/Limitations 2</h3>
+<ol>
+<li>PCAsplat: Gaussian Splatting with Local PCA Regularization — <a target="_blank" rel="noopener" href="https://hub.valency.io/works/W_pwgcjv4v">https://hub.valency.io/works/W_pwgcjv4v</a> — How floaters end up receiving no geometry gradient.</li>
+<li>i-PhysGaussian: Implicit Physical Simulation for 3D Gaussian Splatting — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2602.17117">https://arxiv.org/html/2602.17117</a> — Solver stability improving while state identification stays open.</li>
+</ol>
+<h3>Code 1</h3>
+<ol>
+<li>XPandora/PhysGaussian — <a target="_blank" rel="noopener" href="https://github.com/XPandora/PhysGaussian">https://github.com/XPandora/PhysGaussian</a> — Official PhysGaussian code; the particle-filling post-processing is visible there.</li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>Where this episode meets your research and projects, what to read next, and questions to try will appear here, personalized for you.</p><p>The connections change to match the topics and goals in your profile.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[Personalized section] Connection to my research</strong><span>Opens when you fill in your profile</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">Join the waitlist to open</a></div></div>
+</article>
+<div class="prevnext"><a href="ep04.html">← Previous EP.04. Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors</a><span></span></div>
+</main>
+<footer><h2>All episodes</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: Stop Making an LLM Do Every Judgment in Text</a></li>
+<li><a href="ep02.html">EP.02. Someone Says They&#x27;ve Solved JEPA — Should You Believe It?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA Was Really SVD&quot; — and Collapse as Convergence</a></li>
+<li><a href="ep04.html">EP.04. Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors</a></li>
+<li><a href="ep05.html">EP.05. Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open</a></li>
+<li><a href="ep06.html">EP.06. Why JEPA Keeps Collapsing: A Genealogy of Blocking the Easy Answer</a></li>
+<li><a href="ep07.html">EP.07. When Handing Work to a Coding Agent Becomes Handing Over Judgment</a></li>
+<li><a href="ep08.html">EP.08. LLM Post-Training, Mapped: SFT, Preference Learning, and RL</a></li>
+<li><a href="ep09.html">EP.09. Leaving Data Curation to an Agent</a></li>
+<li><a href="ep10.html">EP.10. Five World-Model Camps, Five Different Scorecards</a></li>
+<li><a href="ep11.html">EP.11. The Top-Ranked Skill Was Malware: Agent Supply-Chain Security</a></li>
+<li><a href="ep12.html">EP.12. GPT-Ada: RL Wherever Results Can Be Checked</a></li>
+<li><a href="ep13.html">EP.13. Did AI Create a New Mathematical Language? Arithmetic Tensor Geometry and Formal Verification</a></li>
+<li><a href="ep14.html">EP.14. Now on GitHub: Checking the &quot;We Solved JEPA&quot; Claim Against Our Checklist</a></li>
+</ul><p><a href="../">X University</a></p></footer>
+</body></html>

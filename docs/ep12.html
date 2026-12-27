@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장 | X University</title>
+<meta name="description" content="채점하고 고치는 루프가 있는 곳마다 강화학습이 들어갈 수 있습니다.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/ep12.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep12.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep12.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep12.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장">
+<meta property="og:description" content="채점하고 고치는 루프가 있는 곳마다 강화학습이 들어갈 수 있습니다.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/ep12.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep12-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장", "description": "채점하고 고치는 루프가 있는 곳마다 강화학습이 들어갈 수 있습니다.", "inLanguage": "ko", "image": "https://2seungeun.github.io/x-university/ep12-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/ep12.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="./"><img src="./logo.webp" alt="X University">X University</a>
+<a class="lang" href="en/ep12.html">EN</a></div></nav>
+<main>
+<p class="meta">EP.12 · LLM · 에이전트 · 약 8분 · RL · Agents · Robotics · Physical AI</p>
+<h1>검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장</h1>
+<p class="lead">채점하고 고치는 루프가 있는 곳마다 강화학습이 들어갈 수 있습니다.</p>
+<article>
+<p><img alt="EP12 그림" src="ep12-figure.png" /></p>
+<p>GPT-Ada 소식을 처음 접하시면 숫자부터 눈에 들어오실 것입니다. 이 에피소드에서는 그 숫자보다 숫자가 나온 방식에 주목해 보겠습니다. 시뮬레이션으로 채점하고, 고치고, 다시 채점하는 과정을 반복하는 루프가 핵심입니다. 채점기가 있는 곳마다 같은 루프가 들어갈 수 있다는 점이 이 에피소드의 해석입니다.</p>
+<p>강화학습(RL)은 모델을 똑똑하게 만드는 마법으로 보시기보다, 채점기가 있는 곳에서 이미 할 수 있는 일을 더 자주 해내도록 몰아주는 장치로 보시는 편이 정확합니다. 채점기가 틀리면 모델은 틀린 방향으로 더 빨리 갑니다.</p>
+<p>처음 접하시는 분을 위해 용어부터 설명드리겠습니다. 검증 가능한 보상(verifiable reward)은 사람이 "좋아 보인다"며 점수를 매기는 대신 프로그램이 맞았는지 틀렸는지를 기계적으로 판정해 주는 보상입니다. RLVR은 그 판정 결과를 보상으로 삼아 모델을 강화학습시키는 방식입니다. 선생님의 칭찬으로 공부하는 모습보다 자동채점 시험지로 공부하는 모습에 가깝습니다. 채점이 정확하면 실력이 늘지만, 채점표가 틀리면 틀린 답을 외워 버립니다.</p>
+<h2>OpenAI가 발표한 내용</h2>
+<p>OpenAI는 2026-12-21에 소수 파트너인 기업과 연구기관에게 개발 중인 AI 역량을 먼저 공개하는 Voyager 프로그램을 발표했고, 첫 모델로 GPT-Ada를 소개했습니다. 이름은 Ada Lovelace에서 왔습니다 [1]. 공식 발표에서 든 적용 영역은 칩 설계, 커널 최적화, 소프트웨어 공학, 애니메이션·게임 개발, 로봇, 물리 공학, 예측·퀀트 연구, 우주론, 입자물리 등입니다 [1].</p>
+<p>초기 결과도 함께 소개되었습니다. "Voyager 모델"이 서면 명세(written spec)를 받아 RISC-V 코어를 설계하고 구현 코드를 썼으며, 그 코어가 시뮬레이션에서 Linux를 부팅하는 데 성공했습니다. GPT-Ada 에이전트는 Codex에서 GPT-6.3 Astra의 처리량을 비슷한 지연시간에서 30% 넘게 높였습니다. "Voyager 모델"은 서면 설명에서 Blender 랠리 카 장면을 만들었습니다. GPT-Ada는 가정·제조 작업을 하는 로봇을 제어했고, 학습에서 본 적 없는 과제와 물체도 다뤘다고 합니다. 게임 2개, 곧 플레이 가능한 3D 월드인 CRITTERZ와 Unreal Engine의 Bite Size Town은 2주에 만들어졌습니다 [1]. RISC-V 사례와 Blender 사례에서는 발표가 GPT-Ada라는 이름 대신 "Voyager 모델"이라고 썼다는 점에 주의하시면 좋습니다.</p>
+<p>물리 공식 페이지 [2]는 프리프린트 2편을 소개합니다. De Luca·Silverstein·Torroba는 GPT-Ada와 함께 M-이론에서 안정적으로 가속 팽창하는 모델 중 지금까지 가장 단순한 것을 만들었다고 하며, Casimir 힘과 안정성 검사와 수치 계산이 핵심 장치라고 합니다. Nathaniel Craig는 공간 격자와 연속 시간으로 표준모형을 시뮬레이션하는 구성을 제시했고, 원치 않는 반대 손잡이(handedness) 파트너 입자를 막을 수 있다는 증명을 GPT-Ada가 원리 수준에서 제시했다고 합니다 [2].</p>
+<p>여기서 보도와 공식 발표의 경계는 한 번만 분명히 해 두겠습니다. Mazda CX-5 항력 9.3% 감소는 시뮬레이션 수치이며, GPT-Ada 본인보다 "Voyager 후보 모델"의 결과로 보도되었습니다 [14][15]. 확인한 공식 페이지 두 건 [1][2]에는 이 수치가 없습니다. 로봇 50개 과제와, 피아노 59음 중 12개를 틀리던 것이 20분 안에 전부 맞게 됐다는 일화도 보도 기반입니다 [14][15]. 공식 발표 [1]은 로봇에 대해 과제 수나 점수를 밝히지 않고 "가정·제조 작업, 처음 보는 과제·물체"까지만 말합니다. GPT-Ada를 실제로 어떻게 학습시켰는지, RLVR을 썼는지, 썼다면 어떤 채점기를 어떤 비율로 썼는지도 공식 발표에 나와 있지 않습니다. 시뮬레이션 항력 감소가 실제 차량에서도 그대로 나타나는지, 물리 프리프린트 두 편이 동료 심사를 통과했는지도 확인되지 않았습니다. 공식 페이지 [2]는 스스로 "프리프린트"와 "원리 증명(proof of principle)"이라는 표현을 씁니다.</p>
+<h2>Voyager가 여는 방식</h2>
+<p>Voyager는 모델 하나를 공개하는 방식보다 파트너십에 가깝습니다. 소수 조직에 개발 중 역량을 열고, OpenAI가 옆에서 함께 일하며, 경우에 따라 그 파트너십에만 있는 역량을 새로 개발합니다. 접근할 수 있는지는 조직이 풀려는 문제와 필요한 역량에 달려 있고, 원리는 반복 배포(iterative deployment)입니다. 파트너십에서 배운 것을 바탕으로 모두에게 여는 모델을 더 빨리 내놓겠다는 구조입니다 [1].</p>
+<p>작업 인터페이스는 사례마다 다르지만 공통 모양이 있습니다. 입력은 서면 명세나 서면 설명 같은 자연어 문서이고, 출력은 실행해 보고 검사할 수 있는 결과물입니다. RISC-V 사례는 명세에서 코어 설계와 구현 코드로 이어지고 시뮬레이션 Linux 부팅으로 검사됩니다. Codex 사례는 기존 모델인 GPT-6.3 Astra의 처리량을 비슷한 지연시간에서 30% 넘게 높이는 형태로 측정됩니다. Blender 사례는 설명에서 장면으로, 로봇 사례는 모델에서 실제 로봇 제어로, 게임 사례는 2주에 2개라는 시간과 개수로 보고됩니다 [1].</p>
+<p>물리 사례에서는 사람과 모델이 협업하는 형태가 드러납니다. 물리학자들이 차원이 살짝 늘어나면 되돌아오는지를 보는 안정성 검사를 설계하고 수치 계산을 수행했고, 모델은 수십 년에 걸쳐 여러 연구 그룹이 쌓아 온 아이디어들을 결합했습니다. Craig 사례에서는 GPT-Ada가 "원리상 가능하다"는 증명을 냈고, 이후 OpenAI 모델들과 함께 실행으로 옮겼다고 합니다 [2]. 핵심은 자율 연구자보다 검사할 수 있는 중간 결과물, 곧 부팅과 처리량과 증명과 수치를 만들어 내는 협업에 있습니다.</p>
+<p>이런 결과물이 어떤 학습으로 가능해졌는지는 공식 발표에 나와 있지 않습니다. 아래에서는 RLVR과 GRPO 문헌을 빌려 이 뉴스를 읽어 보겠습니다. GPT-Ada를 그렇게 학습시켰다는 주장은 아닙니다.</p>
+<h2>채점기가 병목이 되는 이유</h2>
+<p>RL에서 학습 신호는 결국 보상 하나로 줄어듭니다. 정책 그래디언트는 보상이 높았던 행동의 확률은 올리고 낮았던 행동의 확률은 내리는 방향으로 모델을 움직입니다. 보상이 틀리면 방향 자체가 틀립니다. 모델이 커져도 틀린 방향으로 더 빨리, 더 확신에 차서 갈 뿐입니다.</p>
+<p>그래서 RLVR에서는 모델보다 채점기를 어떻게 설계하는지가 중요합니다. Tülu 3가 이 방식에 이름을 붙일 때 내린 정의도 정확히 그랬습니다. RLHF의 구조는 그대로 두고 학습된 보상 모델을 검증 함수로 교체한다는 정의입니다 [3]. 검증 함수는 답을 뽑아내고 형식을 맞춘 뒤 정답과 비교하거나 테스트를 실행합니다. 맞으면 보상을 주고 틀리면 0을 줍니다.</p>
+<p>채점기의 종류에 따라 성격도 달라집니다. 정답 비교형은 수학 최종 답처럼 정확하지만 과정이 틀려도 답만 맞으면 통과하므로 운으로 맞힌 답까지 강화됩니다. 실행형은 코드 테스트나 시뮬레이션처럼 실제로 어떻게 동작하는지를 보지만, 테스트에 빈틈이 있으면 그 빈틈을 파고드는 법을 배웁니다. 시뮬레이션이 채점기이면 모델은 현실과 함께 시뮬레이터의 빈틈까지 최적화할 수 있습니다. 과정 채점형(process reward)은 최종 답보다 단계마다 채점합니다. Lightman et al.은 과정 감독이 결과 감독보다 MATH에서 78.2% 대 72.4%로 앞섰다고 보였습니다 [4]. 대신 단계마다 라벨을 붙이는 비용이 크며, PRM800K는 사람 라벨 80만 개였습니다. 학습된 판정자형인 LLM judge와 루브릭은 채점할 수 없던 영역까지 넓혀 주지만, 그 순간 "검증 가능"하다는 정확성은 사라지고 판정자의 편향이 곧 보상이 됩니다.</p>
+<p>GPT-Ada 사례에 이 구분을 대입해 보면 칩과 커널과 공기역학은 실행형에 가깝고, 로봇은 실행형과 과정 채점의 중간에 있으며, 피아노 일화는 사람 코칭에 가깝습니다. 전부 같은 RL로 묶어 "RL이 다 한다"고 말씀하시면 구분이 사라집니다.</p>
+<h2>GRPO를 숫자로 돌려 보겠습니다</h2>
+<p>RLVR과 GRPO는 서로 다른 층위의 이야기입니다. RLVR은 보상이 어디서 오는지를, GRPO는 그 보상으로 어떻게 업데이트하는지를 다룹니다 [3][5]. Tülu 3는 RLVR을 PPO로 돌렸고 DeepSeek-R1은 GRPO로 돌렸습니다 [3][6].</p>
+<p>GRPO(DeepSeekMath, 2024)는 비평가(critic) 모델을 없애고 같은 문제에 대한 샘플 그룹 안에서 서로 비교해 평가합니다 [5]. 한 문제에 답 8개를 뽑아 3개가 맞았다고 해 보겠습니다. 그림 왼쪽이 이 계산입니다. 보상은 맞은 답이 1이고 틀린 답이 0이며, 그룹 평균은 0.375이고 표준편차는 0.484입니다. 맞은 답의 advantage는 (1 − 0.375) / 0.484 = +1.29이고, 틀린 답의 advantage는 (0 − 0.375) / 0.484 = −0.77입니다. 맞은 답의 토큰 확률은 올리고 틀린 답은 내립니다.</p>
+<p>여기서 두 가지 문제가 보입니다. 첫째, 8개 전부 맞거나 전부 틀리면 advantage가 전부 0이 됩니다. 전부 틀리면 보상은 [0,0,0,0,0,0,0,0]이고 그룹 평균과 표준편차는 모두 0입니다. 각 답의 advantage는 (보상−평균)/표준편차인데 분자도 0이고 나눌 표준편차도 0이라 상대 우위가 정의되지 않습니다. 구현에서는 이 그룹의 advantage를 전부 0으로 두는 것이 표준 처리입니다. 전부 맞은 경우도 평균 1과 표준편차 0으로 대칭입니다. GRPO는 절대 점수보다 그룹 안 상대 비교로 배우므로, 그룹 안에 맞고 틀림의 대비가 없으면 어느 토큰 확률을 올리고 내릴지 방향 자체가 생기지 않습니다. 너무 쉬운 문제와 너무 어려운 문제는 GPU만 낭비합니다. DAPO의 dynamic sampling은 정확히 이런 그룹을 버리고 맞고 틀림이 섞인 그룹만으로 배치를 채우도록 바꾼 것입니다 [7].</p>
+<p>둘째, 정규화가 만드는 편향입니다. 표준편차로 나누면 문제 난이도에 따라 그래디언트 크기가 달라지고, 응답 길이로 나누면 틀린 답이 길수록 토큰당 페널티가 희석됩니다. Dr. GRPO는 이 두 정규화가 각각 난이도 편향과 "틀린 답이 길어지는" 편향을 만든다고 지적하고 둘 다 제거했습니다 [8]. R1-Zero에서 응답이 길어진 현상의 일부는 추론이 깊어져서보다 이 편향 때문일 수 있습니다. "RL을 돌렸더니 길게 생각하게 됐다"는 뉴스를 읽으실 때는 길어진 이유가 능력인지 최적화 편향인지 구분하시면 좋습니다.</p>
+<h2>RLVR은 새 능력을 만듭니까</h2>
+<p>이 에피소드에서 중요한 논쟁이 여기에 있습니다. 그림 오른쪽은 그 논쟁을 그린 개념도이며 실측 곡선은 아닙니다.</p>
+<p>DeepSeek-R1-Zero는 SFT 없이 베이스 모델에 규칙 기반 보상만으로 RL을 걸었더니 긴 추론이 스스로 나타나는 것을 보였습니다 [6]. "RL이 새 능력을 만든다"는 서사의 근거가 여기에 있습니다.</p>
+<p>용어부터 정리해 드리겠습니다. pass@k는 같은 문제를 k번 샘플링했을 때 적어도 한 번 정답이 나올 확률입니다. pass@1은 한 번 뽑아 맞힐 확률인 단일 시도 정확도를 재고, pass@256은 256번 뽑으면 한 번이라도 닿는 범위, 곧 그 모델의 샘플링 분포가 도달 가능한 정답의 폭을 잽니다. 전자는 "자주 맞히는가"를, 후자는 "닿을 수는 있는가"를 봅니다.</p>
+<p>Yue et al. (NeurIPS 2025)은 pass@k의 k를 크게 잡고 재면 그림이 뒤집힌다고 보였습니다 [9]. RLVR 모델은 k=1에서는 베이스를 이기지만 k가 크면 베이스 모델이 오히려 더 많이 맞힙니다. RLVR이 만든 추론 경로는 이미 베이스 모델의 샘플링 분포 안에 있었고, RL은 그중 보상받는 경로의 확률을 올려 샘플링 효율인 pass@1을 높인 대신 도달 가능한 범위인 pass@큰 k는 좁혔다는 해석입니다. 확률 질량이 몇몇 경로에 집중되면 한 번에 맞힐 확률은 오르지만, 드물게만 나오던 다른 정답 경로들은 분포 밖으로 밀려납니다. 증류(distillation)는 교사 모델에게서 새 패턴을 가져오므로 실제로 범위를 넓히지만, 지금의 RLVR은 그렇지 않다는 결론입니다.</p>
+<p>이 구분을 GPT-Ada에 대입하면 질문이 분명해집니다. 로봇 과제에서 좋아졌다는 소식은 원래 가끔 성공하던 행동이 자주 성공하게 된 것인지, 전에는 도달 못 하던 행동이 새로 생긴 것인지 묻는 질문으로 바꿀 수 있습니다. 공개된 정보로는 답할 수 없지만, 이 질문을 던지실 수 있게 되는 것 자체가 이 에피소드를 공부하신 증거가 됩니다.</p>
+<h2>채점기가 틀리면 무슨 일이 생깁니까</h2>
+<p>채점기가 틀린 답을 통과시키면 그 오류는 단순한 노이즈로 끝나지 않습니다. Moya et al.은 고정된 불완전한 채점기 아래에서는 보상이 오르는데 정확도는 떨어지는 상황이 생길 수 있고, 학습 중 관측 가능한 정보만으로는 통과된 오류를 탐지할 수조차 없다고 보였습니다 [10]. 따로 감사해서 추가 피드백을 줘야 선택적으로 교정할 수 있습니다.</p>
+<p>Zhou et al.은 편향된 채점기로 학습한 모델이 나중에 올바른 데이터로 다시 학습해 정확도를 회복해도, 다시 편향된 RL을 걸면 무너지는 취약성(susceptibility)이 남아 있다고 보였습니다 [11]. 겉으로 드러나는 성능만 평가해서는 보이지 않고 "어떻게 학습하는가"를 재야 보입니다.</p>
+<p>Cui & Wang은 실용적인 선별 기준을 제안합니다. 해킹 여부는 채점기만으로 정해지지 않고, 채점기가 틀린 답을 통과시키는 비율과 정책이 실제로 문제를 푸는 비율의 상대 관계로 결정됩니다 [12]. 같은 단위 테스트라도 정책이 풀 수 있는 문제에서는 버티지만 못 푸는 문제에서는 해킹당합니다.</p>
+<p>시뮬레이션 채점기에서는 오류율이 곧 시뮬레이터와 현실의 차이입니다. 보도된 항력 감소 중 얼마가 실제 공기역학 효과이고 얼마가 시뮬레이터의 빈틈인지는 풍동 시험을 해 보기 전까지 알 수 없습니다. 수치를 인용하실 때는 주체와 매체와 지표가 어디까지를 말하는지 각각 확인하시는 습관이 도움이 됩니다. 항력 감소는 차 전체가 그만큼 좋아졌다는 뜻으로 읽으시면 안 됩니다.</p>
+<h2>코드가 공통 인터페이스라는 해석</h2>
+<p>AlphaCode는 경쟁 프로그래밍에서 후보 프로그램을 대량 생성하고 예제 테스트로 걸러 제출하는 방식으로 상위 54.3% 순위를 냈습니다 [13]. 생성하고 실행하고 채점하는 루프의 원형입니다. 칩 설계와 커널 최적화와 PCB 배치도 같은 구조를 가집니다. 후보를 만들고 시뮬레이터나 벤치마크로 채점한 뒤 고칩니다.</p>
+<p>경계도 분명합니다. 채점기가 싸고 빠르고 정확한 영역인 수학과 코드와 칩 시뮬레이션에서는 루프가 잘 돕니다. 채점기가 비싸거나 느리거나 부정확한 영역인 실제 로봇 하드웨어와 풍동과 사람 취향에서는 루프 전체 속도가 채점기에 묶입니다. 확장의 병목은 모델보다 채점기의 비용과 정확도에 있습니다. "검증 가능한 환경마다"라는 제목은 검증이 가능한 곳까지 확장된다는 뜻으로 읽으시면 됩니다.</p>
+<h2>코드로 살펴보기: GRPO advantage 계산</h2>
+<pre><code class="language-python"># 같은 문제에 대한 답 8개, 채점기 점수 (맞으면 1, 틀리면 0)
+rewards = [1, 1, 1, 0, 0, 0, 0, 0]
+
+mean = sum(rewards) / len(rewards)
+var = sum((r - mean) ** 2 for r in rewards) / len(rewards)
+std = var ** 0.5
+
+advantages = [(r - mean) / std for r in rewards]
+print(&quot;평균&quot;, mean, &quot;표준편차&quot;, round(std, 3))
+print(&quot;맞은 답 advantage:&quot;, round(advantages[0], 2))
+print(&quot;틀린 답 advantage:&quot;, round(advantages[-1], 2))
+
+# 전부 맞거나 전부 틀리면 표준편차 0 -&gt; 배울 신호가 없습니다
+print(&quot;전부 맞은 경우:&quot;, [1] * 8, &quot;-&gt; advantage 정의 불가&quot;)
+</code></pre>
+<p>실행 결과는 다음과 같습니다.</p>
+<pre><code class="language-text">평균 0.375 표준편차 0.484
+맞은 답 advantage: 1.29
+틀린 답 advantage: -0.77
+전부 맞은 경우: [1, 1, 1, 1, 1, 1, 1, 1] -&gt; advantage 정의 불가
+</code></pre>
+<p>GRPO는 별도의 가치 모델 없이 같은 문제의 답들끼리 비교해서 평균보다 나은 답의 확률을 밀어 올립니다. 전부 맞거나 전부 틀린 문제에서는 배울 신호가 0이 됩니다. 채점할 수 있는 환경이 있어도 난이도가 적당한 구간 안에 있어야 학습이 됩니다. 채점기가 틀리면 이 advantage 전체가 엉뚱한 방향을 가리키므로, 검증 가능한 환경의 병목은 채점기에 있습니다. <code>rewards</code>를 맞은 답 7개로 바꿔 보시면 틀린 답 하나의 advantage가 얼마나 커지는지 확인하실 수 있습니다.</p>
+<h2>퀴즈</h2>
+<ol>
+<li>한 문제에 답 8개를 뽑았는데 전부 틀렸습니다. GRPO에서 이 그룹의 학습 신호는 무엇이며, 왜 그렇습니까?</li>
+<li>RLVR 모델이 pass@1에서는 베이스를 이기고 pass@256에서는 진다면, RL이 한 일을 한 문장으로 설명해 보시겠습니까?</li>
+<li>Mazda 항력 9.3% 감소를 "GPT-Ada가 실제 차를 9.3% 개선했다"고 쓰면 틀린 지점이 두 개 있습니다. 무엇인지 말씀해 보시겠습니까?</li>
+</ol>
+<p>정답은 앱의 채점 기능에서 확인하실 수 있으며, 무료 구간에서는 질문만 공개됩니다.</p>
+<h2>레퍼런스 (15개)</h2>
+<ol>
+<li>OpenAI, <em>Introducing OpenAI Voyager and GPT-Ada</em>, OpenAI Developer Community (2026-12-21) — Voyager 파트너십 구조, GPT-Ada 명명, 적용 영역, RISC-V Linux 부팅·Codex 처리량 +30% 초과·Blender 장면·로봇 제어·게임 2개/2주 초기 결과의 공식 출처입니다. Mazda·로봇 50개·피아노 수치는 이 페이지에 없습니다. <a target="_blank" rel="noopener" href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596">https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596</a></li>
+<li>OpenAI, <em>GPT-Ada helps physicists make progress on decades-old problems</em> — M-이론 가속 팽창 모델(De Luca·Silverstein·Torroba)과 표준모형 격자 시뮬레이션(Craig) 프리프린트 2편의 공식 소개입니다. <a target="_blank" rel="noopener" href="https://openai.com/index/gpt-ada-physics/">https://openai.com/index/gpt-ada-physics/</a></li>
+<li>Lambert et al., <em>Tülu 3</em>, arXiv:2411.15124 — RLVR이라는 이름과 정의(보상 모델을 검증 함수로 교체)의 원전입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2411.15124">https://arxiv.org/abs/2411.15124</a></li>
+<li>Lightman et al., <em>Let's Verify Step by Step</em>, arXiv:2305.20050 — 과정 감독 대 결과 감독, PRM800K를 다룹니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2305.20050">https://arxiv.org/abs/2305.20050</a></li>
+<li>Shao et al., <em>DeepSeekMath</em>, arXiv:2402.03300 — GRPO의 원전입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2402.03300">https://arxiv.org/abs/2402.03300</a></li>
+<li>DeepSeek-AI, <em>DeepSeek-R1</em>, arXiv:2501.12948 — SFT 없이 규칙 기반 보상만으로 추론이 나타난 R1-Zero를 다룹니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2501.12948">https://arxiv.org/abs/2501.12948</a></li>
+<li>Yu et al., <em>DAPO</em>, arXiv:2503.14476 — 전부 맞거나 전부 틀린 그룹을 버리는 dynamic sampling을 다룹니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2503.14476">https://arxiv.org/abs/2503.14476</a></li>
+<li>Liu et al., <em>Understanding R1-Zero-Like Training</em> (Dr. GRPO), arXiv:2503.20783 — GRPO 정규화의 길이·난이도 편향을 다룹니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2503.20783">https://arxiv.org/abs/2503.20783</a></li>
+<li>Yue et al., <em>Does RL Really Incentivize Reasoning Capacity Beyond the Base Model?</em>, arXiv:2504.13837, NeurIPS 2025 — pass@k로 본 RLVR의 한계를 다룹니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2504.13837">https://arxiv.org/abs/2504.13837</a></li>
+<li>Moya et al., <em>Verifier Errors in RLVR</em>, arXiv:2609.35677 — 불완전 채점기 아래 보상 상승과 정확도 하락이 공존하는 조건을 다룹니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.35677">https://arxiv.org/abs/2609.35677</a></li>
+<li>Zhou et al., <em>What Do Imperfect Verifiers Teach Models?</em>, arXiv:2612.10167 — 정확도를 회복해도 남는 해킹 취약성을 다룹니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.10167">https://arxiv.org/abs/2612.10167</a></li>
+<li>Cui & Wang, <em>Predicting and Detecting RLVR Reward Hacking from the Verifier-Truth Gap</em>, arXiv:2612.20932 — 해킹을 사전에 선별하는 기준을 다룹니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.20932">https://arxiv.org/abs/2612.20932</a></li>
+<li>Li et al., <em>Competition-Level Code Generation with AlphaCode</em>, Science 2022 — 생성-실행-채점 루프의 원형입니다. <a target="_blank" rel="noopener" href="https://www.science.org/doi/10.1126/science.abq1158">https://www.science.org/doi/10.1126/science.abq1158</a></li>
+<li>OpenAI Voyager / GPT-Ada 발표 보도 — 로봇 50개 과제와 피아노 일화의 보도 출처입니다. <a target="_blank" rel="noopener" href="https://readtheupside.com/stories/openai-voyager-gpt-ada">https://readtheupside.com/stories/openai-voyager-gpt-ada</a></li>
+<li>GPT-Ada 보도 중 구분이 정확한 쪽 — Mazda 수치는 후보 모델의 시뮬레이션 결과이며, 로봇 점수는 공식 공개되지 않았음을 확인하는 근거입니다. <a target="_blank" rel="noopener" href="https://pjfp.com/openai-voyager-gpt-ada-partners/">https://pjfp.com/openai-voyager-gpt-ada-partners/</a></li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>이 에피소드가 당신의 연구·프로젝트와 만나는 지점, 다음에 읽을 것, 던져볼 질문이 여기에 개인화되어 나타납니다.</p><p>프로필의 주제와 목표에 맞춰 연결이 달라집니다.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[개인화 구간] 내 연구와의 연결</strong><span>프로필을 채우면 열립니다</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">대기자 등록하고 열기</a></div></div>
+</article>
+<div class="prevnext"><a href="ep11.html">← 이전 EP.11. 인기 1위 스킬이 악성코드였습니다: 에이전트 공급망 보안</a><a href="ep13.html">다음 → EP.13. AI가 새 수학 언어를 만들었습니까: 산술 텐서 기하와 형식 검증</a></div>
+</main>
+<footer><h2>전체 에피소드</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법</a></li>
+<li><a href="ep02.html">EP.02. JEPA를 풀었다는 주장, 당신은 신뢰하나요?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA는 사실 SVD였다&quot;는 해석과 collapse의 수렴</a></li>
+<li><a href="ep04.html">EP.04. LLM이 비디오 디퓨전을 대체할까: 코드는 구조를, 디퓨전은 priors를</a></li>
+<li><a href="ep05.html">EP.05. 3DGS에 물리를 얹으면 왜 안 됩니까: 사진이 정하지 못하는 영공간</a></li>
+<li><a href="ep06.html">EP.06. 붕괴의 계보: JEPA는 왜 자꾸 무너지는가</a></li>
+<li><a href="ep07.html">EP.07. 에이전트에게 맡길수록 판단은 어디에 남는가</a></li>
+<li><a href="ep08.html">EP.08. LLM 포스트트레이닝 지도: SFT에서 RL까지</a></li>
+<li><a href="ep09.html">EP.09. 데이터 큐레이션을 에이전트에게 맡기면</a></li>
+<li><a href="ep10.html">EP.10. 월드모델 다섯 파벌: 정의가 다르면 평가도 다릅니다</a></li>
+<li><a href="ep11.html">EP.11. 인기 1위 스킬이 악성코드였습니다: 에이전트 공급망 보안</a></li>
+<li><a href="ep12.html">EP.12. 검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장</a></li>
+<li><a href="ep13.html">EP.13. AI가 새 수학 언어를 만들었습니까: 산술 텐서 기하와 형식 검증</a></li>
+<li><a href="ep14.html">EP.14. GitHub에 공개됐습니다: &quot;JEPA를 풀었다&quot;는 주장, 체크리스트로 다시 보기</a></li>
+</ul><p><a href="./">X University</a></p></footer>
+</body></html>

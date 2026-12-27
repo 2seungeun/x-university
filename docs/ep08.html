@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM 포스트트레이닝 지도: SFT에서 RL까지 | X University</title>
+<meta name="description" content="포스트트레이닝 용어를 지도 위에 올려놓고, 알고리즘과 보상 출처를 구분합니다.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/ep08.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep08.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep08.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep08.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="LLM 포스트트레이닝 지도: SFT에서 RL까지">
+<meta property="og:description" content="포스트트레이닝 용어를 지도 위에 올려놓고, 알고리즘과 보상 출처를 구분합니다.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/ep08.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep08-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LLM 포스트트레이닝 지도: SFT에서 RL까지", "description": "포스트트레이닝 용어를 지도 위에 올려놓고, 알고리즘과 보상 출처를 구분합니다.", "inLanguage": "ko", "image": "https://2seungeun.github.io/x-university/ep08-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/ep08.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="./"><img src="./logo.webp" alt="X University">X University</a>
+<a class="lang" href="en/ep08.html">EN</a></div></nav>
+<main>
+<p class="meta">EP.08 · LLM · 에이전트 · 약 10분 · LLM · Post-training · RL</p>
+<h1>LLM 포스트트레이닝 지도: SFT에서 RL까지</h1>
+<p class="lead">포스트트레이닝 용어를 지도 위에 올려놓고, 알고리즘과 보상 출처를 구분합니다.</p>
+<article>
+<p>안녕하세요. 이번 편에서는 RLHF, DPO, RLVR, GRPO처럼 한꺼번에 쏟아지는 포스트트레이닝 용어를 지도 위에 올려놓고 살펴봅니다. 이 단어들은 각자 다른 질문에 답합니다. PPO와 GRPO는 어떻게 업데이트하는지를 말하는 알고리즘이고, RLHF와 RLVR은 보상이 어디서 오는지를 말하는 신호의 출처입니다. 이 둘만 구분해도 헷갈림의 절반은 사라집니다.</p>
+<p>처음 접하시는 분께 세 단계를 먼저 소개합니다. 사전학습(pretraining)은 웹 텍스트로 다음 토큰을 맞히며 언어와 지식을 배우는 단계입니다. 이 시점의 모델은 조수라기보다 거대한 자동완성에 가깝습니다. SFT는 질문과 답변 예시를 보여 주고 따라 하게 해서 조수처럼 말하게 만드는 단계입니다. 교과서 예제를 따라 쓰는 연습과 비슷합니다. 선호 학습과 RL은 두 답 중 어느 쪽이 나은지 비교하거나 채점기로 점수를 매겨 좋은 답이 나올 확률을 높이는 단계입니다. 모의고사를 보고 채점받으며 다듬어 가는 과정에 가깝습니다.</p>
+<p><img alt="EP08 개념도" src="ep08-figure.png" /></p>
+<h2>출발점이 된 가이드</h2>
+<p>출발점은 Shani Singh의 LLM 포스트트레이닝·RL 가이드(2026-12-15)입니다. 이 가이드는 포스트트레이닝 전체를 한눈에 볼 수 있게 정리했고, 핵심은 "움직이는 부품(moving parts)"이라는 관점입니다. 어느 단계에서 무엇이 잘못됐는지를 부품별로 나눠 보자는 제안입니다 [2][3]. 저자의 작은 실험 결과는 본인이 보고한 것으로, 재현 여부는 확인되지 않았습니다. 그 실험에서 자주 인용되는 관찰은 그룹이 같은 점수를 받으면 페널티가 무의미해진다는 것입니다 [2]. 왜 그런지는 뒤에서 GRPO의 advantage 정의를 보며 설명합니다.</p>
+<p>이 편에서 뒤에 나오는 논문 근거와 신호의 축이라는 구분, 비용 구조, LLM 판정자 논의는 Singh 가이드에 없던 내용입니다. 2차 글 [2][3]의 평가 원칙, 예를 들어 같은 예산과 같은 평가셋으로 비교하자는 제안도 Singh 본인의 주장이 아니라 그 글을 쓴 사람들의 것입니다. 프런티어 랩의 실제 레시피 비율과 순서는 공개되어 있지 않으며, 공개된 것은 Tülu 3 같은 오픈 레시피뿐입니다. 아래 지도는 실제 절차가 섞이고 반복되는 현실을 이해하기 쉽게 단순화한 것입니다.</p>
+<h2>지도의 축은 신호입니다</h2>
+<p>포스트트레이닝은 단계마다 다루는 데이터와 받는 신호가 다릅니다. 사전학습은 텍스트에서 다음 토큰을 신호로 받아 지식과 언어를 배우고, 대표적인 실패는 조수답지 않은 출력입니다. SFT는 시연 $(x, y)$의 토큰 우도를 신호로 받아 형식과 역할을 배우며, 표면만 흉내 내는 실패가 생길 수 있습니다. 보상모델을 쓰는 선호 단계는 쌍 $(y^+ \succ y^-)$의 비교 우도를 신호로 받아 취향의 대리 지표를 배우고, 보상 해킹이 대표적인 실패입니다. DPO는 같은 쌍을 직접 분류 손실로 학습하며, 오프라인이라 탐색이 없습니다. RLVR은 프롬프트와 채점기를 써서 0/1 보상을 받으며 검증 가능한 정확성을 배우고, 채점기의 빈틈이 실패로 이어질 수 있습니다.</p>
+<p>SFT의 손실은 사전학습과 같은 교차 엔트로피입니다. 차이는 마스킹에 있습니다. 프롬프트 토큰은 손실에서 빼고 답변 토큰만 학습합니다 [1]. 그래서 SFT가 가르치는 내용은 새 지식보다 어떻게 행동해야 하는지에 가깝습니다. LIMA가 잘 고른 예제 1,000개만으로 지시를 꽤 잘 따랐다는 결과가 이를 뒷받침합니다 [8]. 지식은 사전학습에서 오고, SFT는 그 지식을 어떤 형식으로 꺼내 쓸지를 정합니다.</p>
+<p>SFT의 한계도 여기서 옵니다. teacher forcing 방식이라 학습할 때는 정답 토큰을 보고 다음을 예측하지만, 실제로 쓸 때는 자기가 방금 내놓은 출력 뒤에서 예측해야 합니다. 한 번 흐름을 놓치면 학습 때 본 적 없는 상태에서 계속 생성해야 합니다. RL은 정책이 실제로 뽑아낸 궤적을 채점하기 때문에, 자기가 실수한 상태에서도 어떻게 행동해야 하는지까지 신호가 닿습니다.</p>
+<h2>선호 단계와 보상모델</h2>
+<p>사람은 좋은 답을 처음부터 쓰는 일보다 두 답 중 나은 쪽을 고르는 일을 훨씬 쉽게 합니다. RLHF는 이런 비교 결과를 Bradley–Terry 모델로 보상모델에 담습니다. 선호 쌍 $(y^+ \succ y^-)$에 대해 $P(y^+ \succ y^-) = \sigma(r(x,y^+) - r(x,y^-))$가 되도록 보상 $r$을 학습합니다. 그다음 KL 페널티 $\beta \, D_{\text{KL}}(\pi \| \pi_{\text{ref}})$를 걸어 기준 정책에서 너무 멀어지지 않게 잡아 두면서 PPO로 최적화합니다 [4]. InstructGPT(Ouyang et al., 2022)는 SFT, 보상모델, PPO로 이어지는 3단계 절차를 LLM 규모에서 정립했고, 1.3B 정렬 모델이 175B 베이스보다 선호됐습니다 [4]. PPO는 actor(정책)와 critic(가치 추정)을 함께 쓰는 actor-critic 계열이며, advantage는 기대했던 것보다 얼마나 좋았는지를 critic이 추정한 가치를 기준으로 잽니다.</p>
+<p>선호 데이터를 어떻게 고르느냐가 중요합니다. 보상모델은 선호 쌍이 있는 범위 안에서만 실제 선호를 흉내 낼 수 있고, 쌍이 없는 행동에 대해서는 어림짐작으로 값을 매깁니다. 어떤 쌍을 모아 어떤 행동에 보상을 줄지가 정책이 향할 방향을 정하므로, 선호 데이터 선택 자체가 보상 설계와 다름없습니다.</p>
+<p>보상모델은 실제 선호를 대신하는 대리 지표(proxy)입니다. 이 지표를 세게 밀어붙이면 실제 점수는 오르다가 꺾입니다. 보상모델에는 일반화 오차가 있어서, 정책이 기준 정책에서 멀어질수록 보상모델이 실제보다 후하게 점수를 주는 영역을 정책이 찾아내 그쪽으로 몰립니다. 대리 점수는 계속 오르지만 실제 선호 점수는 정점을 찍고 내려갑니다. Gao et al.은 이 과최적화가 KL 거리에 대한 매끄러운 스케일링 법칙을 따른다고 보였습니다 [9]. KL 페널티는 취향 문제가 아니라 이 꺾임을 늦추는 브레이크 역할을 합니다.</p>
+<p>DPO(Rafailov et al., 2023)는 이 구조를 한 단계 접었습니다. KL 정규화가 들어간 목적함수의 최적 정책은 닫힌 형태로 쓸 수 있어서, 이를 뒤집어 풀면 보상모델 없이 선호 쌍에 대한 분류 손실만 남습니다 [5]. 손실은 $\mathcal{L}_{\text{DPO}} = -\mathbb{E}\left[\log \sigma\left(\beta \log \frac{\pi(y^+|x)}{\pi_{\text{ref}}(y^+|x)} - \beta \log \frac{\pi(y^-|x)}{\pi_{\text{ref}}(y^-|x)}\right)\right]$이며, 선호하는 답의 로그확률비를 선호하지 않는 답보다 키우는 방향으로 곧바로 학습합니다. DPO는 오프라인 방식이라 쌍 데이터에 없는 행동은 탐색할 수 없고, 선호 분포가 바뀌면 데이터가 금방 낡습니다. RLHF의 온라인 탐색을 포기하는 대신 단순함을 얻는 셈입니다. 실무에서는 둘 다 쓰입니다. Tülu 3는 SFT, DPO, RLVR 순서의 오픈 레시피를 공개했습니다 [6].</p>
+<h2>RLVR과 GRPO를 나눠 읽기</h2>
+<p>RLVR이라는 이름은 Tülu 3(Lambert et al., 2024)가 붙였습니다 [6]. 학습한 보상모델 대신 검증 함수를 쓰는 방식입니다. 수학 최종 답 비교나 코드 테스트 실행처럼 기계적으로 판정 가능한 영역에서 쓸 수 있습니다. 채점기가 정확하면 신호도 깨끗하지만, 채점기가 틀리면 모델은 틀린 방향으로 확신을 갖고 나아갑니다. 이 실패 양상은 EP12에서 깊이 다뤘습니다.</p>
+<p>GRPO는 DeepSeekMath가 도입한 업데이트 알고리즘입니다 [10]. critic 모델을 따로 두지 않고, 같은 프롬프트에서 뽑은 샘플 그룹 안에서 상대적인 advantage를 계산합니다. 한 프롬프트에 답 4개를 샘플링해 보상이 $(1, 0, 1, 0)$이면 평균 0.5, 표준편차 0.5이므로 표준화한 advantage는 $(+1, -1, +1, -1)$입니다. 맞은 답 둘은 나올 확률을 높이고 틀린 답 둘은 낮춥니다. 보상이 $(0,0,0,0)$이거나 $(1,1,1,1)$이면 그룹 내 분산이 0이라 advantage가 전부 0이고, 페널티를 아무리 세게 걸어도 상대 advantage는 0 그대로입니다. Singh의 관찰이 가리키는 지점이 바로 여기입니다. 그룹이 전부 맞거나 전부 틀리면 배울 신호 자체가 없습니다. 그래서 RLVR과 GRPO 조합에서는 가끔 맞고 가끔 틀리는 프롬프트만 실제로 가르칩니다. 보상을 아무리 정교하게 설계해도 그룹 안에 점수 차이가 없으면 그래디언트도 0입니다.</p>
+<p>DeepSeek-R1-Zero는 SFT 없이 베이스 모델에 규칙 기반 보상만으로 RL을 적용해 AIME 2024 pass@1이 15.6%에서 71.0%로 올랐다고 보고했습니다 [7]. 해석은 갈립니다. 긴 추론이 스스로 나타났다는 주장과, 원래 분포 안에 있던 경로의 확률만 높인 것이라는 반론이 맞서 있습니다. 지도 위에서는 RLVR이 검증할 수 있는 영역에서 샘플링 효율을 크게 높인다고 적는 편이 정확합니다. 도달할 수 있는 범위 자체가 넓어졌는지는 아직 확인되지 않았습니다.</p>
+<h2>단계 순서가 왜 문제입니까</h2>
+<p>지도에서는 단계가 일렬로 이어지는 것처럼 보이지만 실제 파이프라인은 그렇지 않습니다. 최근 연구에 따르면 SFT 점수가 높다고 RL 이후 성과가 좋은 것은 아니며, 오히려 해가 될 수도 있습니다 [11]. 이유는 크게 두 가지입니다. 첫째는 분산 소멸입니다. 단순하고 비슷한 데이터만으로 SFT 점수를 끌어올리면 출력 분포가 좁아져 RL이 탐색하고 비교할 재료, 곧 그룹 안의 보상 차이가 사라집니다. 분산이 0이면 advantage도 0입니다. 둘째는 암기와 과적합입니다. SFT 점수를 올리는 과정이 시연 데이터의 겉모습을 외우는 방향으로 가면 held-out 일반화가 나빠지고, RL은 그렇게 나빠진 분포에서 출발해야 합니다. 1M GPU 시간, 최대 12B 모델 수백 개를 학습한 이 연구는 대안 지표로 held-out 일반화 손실과 pass@large-k를 제안했습니다. pass@k는 k번 샘플링 중 정답이 하나라도 나올 확률입니다. pass@large-k가 높다는 것은 정답으로 가는 경로가 분포 안에 이미 들어 있어 RL이 그 확률을 끌어올릴 재료가 있다는 뜻입니다.</p>
+<p>여기서 얻을 교훈은 각 단계의 지표를 그 단계 안에서만 믿어야 한다는 것입니다. SFT 정확도와 보상모델 점수, RLVR 보상 곡선은 모두 대리 지표이며, 단계가 바뀌면 순위가 뒤집힐 수 있습니다. 평가는 단계별 지표보다 최종 행동으로 해야 하고, 체크포인트를 비교할 때는 같은 예산과 같은 평가셋을 써야 합니다 [2].</p>
+<p>비용 구조도 함께 봐야 합니다. SFT는 토큰 단위로 학습하니 싸고, 선호 단계는 라벨링이 비싸며, RL은 롤아웃을 생성하는 비용이 큽니다. 어느 단계에 예산을 쓸지는 지금 무엇이 부족한지를 진단하는 문제입니다. 형식이 문제면 SFT로 끝나고, 취향이 문제면 선호 단계가 맞으며, 검증 가능한 정확성이 문제면 RLVR이 맞습니다. 신호가 없는 곳에 RL을 돌리는 일은 가장 비싼 낭비가 됩니다.</p>
+<p>포스트트레이닝의 각 단계는 결국 무엇을 좋은 답으로 칠 것인지를 정하는 일입니다. 시연과 선호, 채점기 중 어느 기준이 맞는지는 과제가 정합니다. 창의성이나 판단, 취향처럼 딱 잘라 정의하기 어려운 과제에서는 어떤 신호를 써야 할지가 남습니다. LLM 판정자가 그 빈자리를 메우기도 하지만, 판정자의 편향이 그대로 보상이 될 수 있습니다. 지도의 빈칸이 다음 연구가 들어설 자리입니다.</p>
+<h2>코드로 보는 DPO 손실</h2>
+<p>아래 코드는 DPO 손실이 무엇을 재는지 보여 줍니다.</p>
+<pre><code class="language-python">import math
+
+# 정책이 좋은 답/나쁜 답에 매긴 로그확률과, 기준 정책의 로그확률
+logp_good, logp_bad = -2.0, -3.5
+ref_good, ref_bad = -2.4, -3.0
+beta = 0.1
+
+def sigmoid(x):
+    return 1 / (1 + math.exp(-x))
+
+margin = beta * ((logp_good - ref_good) - (logp_bad - ref_bad))
+loss = -math.log(sigmoid(margin))
+print(&quot;마진:&quot;, round(margin, 3), &quot;DPO 손실:&quot;, round(loss, 3))
+</code></pre>
+<p>실행하면 마진 0.09, DPO 손실 0.649가 나옵니다. DPO의 핵심은 보상모델을 따로 만들지 않고, 좋은 답의 상대 확률을 나쁜 답보다 올리라는 요구를 직접 손실로 쓰는 데 있습니다. 기준 정책(ref)과의 차이가 중요합니다. 절대 확률보다 기준 대비 얼마나 움직였는지를 잽니다. beta는 그 움직임에 매기는 벌금의 세기입니다. 작으면 선호에 과하게 맞추고, 크면 거의 움직이지 않습니다. <code>logp_bad</code>를 -2.1로 올려 나쁜 답도 그럴듯한 경우에 손실이 어떻게 커지는지 확인해 보셔도 좋습니다.</p>
+<h2>퀴즈</h2>
+<ol>
+<li>"GRPO로 RLHF를 했다"는 문장이 축을 섞은 이유는 무엇입니까? 올바르게 다시 쓰면 어떻게 됩니까?</li>
+<li>보상모델 점수가 계속 오르는데 실제 품질이 꺾이는 현상을 Gao et al.의 결과로 설명해 보십시오. KL 페널티의 역할은 무엇입니까?</li>
+<li>SFT 점수가 가장 높은 체크포인트를 골라 RL을 걸었더니 결과가 나빠졌습니다. 가능한 메커니즘 두 가지를 들어 보십시오.</li>
+<li>SFT와 RL의 신호 차이는 무엇입니까? 데이터 단위와 채점 대상을 들어 설명해 보십시오.</li>
+<li>선호 데이터 선택이 왜 중요합니까? 보상모델의 근사 범위와 연결해 설명해 보십시오.</li>
+</ol>
+<details>
+<summary>정답</summary>
+<ol>
+<li>GRPO는 업데이트 알고리즘이고 RLHF는 보상의 출처, 곧 사람 선호에서 학습한 보상모델을 말하므로 축이 다릅니다. 올바르게 쓰면 사람 선호 보상모델을 신호로 GRPO로 최적화했다는 식으로 신호와 알고리즘을 분리해야 합니다. RLVR+GRPO, RLHF+PPO 같은 조합이 가능합니다.</li>
+<li>보상모델은 실제 선호의 대리 지표라 일반화 오차가 있고, 정책이 KL 거리로 멀어질수록 과대평가 영역을 찾아 몰리므로 대리 점수는 오르지만 실제 점수는 꺾입니다. Gao et al.은 이 꺾임이 KL 거리의 스케일링 법칙을 따른다고 보였습니다. KL 페널티는 이 과최적화를 늦추는 브레이크입니다.</li>
+<li>첫째, 분산 소멸입니다. 비슷한 데이터로 SFT를 올리면 출력 분포가 좁아져 RL 그룹 내 보상 분산이 사라지고 advantage가 0이 됩니다. 둘째, 암기와 과적합입니다. 시연의 겉모습을 외우면 held-out 일반화가 나빠져 RL의 출발 분포가 나빠집니다.</li>
+<li>SFT의 신호는 시연 $(x, y)$의 답변 토큰 우도이며, 교차 엔트로피에 프롬프트 마스킹을 적용합니다. teacher forcing이라 정답 토큰 뒤에서 예측합니다. RL의 신호는 정책이 실제로 샘플링한 궤적에 대한 보상이라, 자기 실수 상태에서의 행동까지 신호가 닿습니다.</li>
+<li>보상모델은 Bradley–Terry로 선호 쌍 범위 안에서만 실제 선호를 근사하고 쌍이 없는 영역에서는 어림짐작으로 값을 매깁니다. 어떤 쌍을 모으는지가 정책이 향할 방향과 과최적화가 일어날 영역을 정하므로, 선호 데이터 선택이 곧 보상 설계입니다.</li>
+</ol>
+</details>
+<h2>레퍼런스 (12개)</h2>
+<ol>
+<li>"How LLMs Are Trained After Pretraining: SFT, Reward Models, and RL Without the Alphabet Soup", HackerNoon입니다. 지도형 설명의 출발점입니다. <a target="_blank" rel="noopener" href="https://hackernoon.com/how-llms-are-trained-after-pretraining-sft-reward-models-and-rl-without-the-alphabet-soup">https://hackernoon.com/how-llms-are-trained-after-pretraining-sft-reward-models-and-rl-without-the-alphabet-soup</a></li>
+<li>Kalaris Labs, "LLM Post-Training: How to Evaluate RLVR and GRPO"입니다. Shani Singh 가이드를 인용하며 평가 규율을 정리한 글입니다. <a target="_blank" rel="noopener" href="https://kalarislabs.com/blog/llm-post-training-rl-evaluation">https://kalarislabs.com/blog/llm-post-training-rl-evaluation</a></li>
+<li>Kalaris Labs, "LLM Reinforcement Learning Guide 2027: PPO, GRPO, RLVR"입니다. 피드백 종류별 방법 선택표를 담고 있습니다. <a target="_blank" rel="noopener" href="https://kalarislabs.com/blog/llm-reinforcement-learning-guide-2027">https://kalarislabs.com/blog/llm-reinforcement-learning-guide-2027</a></li>
+<li>Ouyang et al., <em>Training language models to follow instructions with human feedback</em> (InstructGPT), arXiv:2203.02155입니다. 3단계 레시피의 원전입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2203.02155">https://arxiv.org/abs/2203.02155</a></li>
+<li>Rafailov et al., <em>Direct Preference Optimization</em>, arXiv:2305.18290입니다. 보상모델 없는 선호 최적화의 유도를 담고 있습니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2305.18290">https://arxiv.org/abs/2305.18290</a></li>
+<li>Lambert et al., <em>Tülu 3</em>, arXiv:2411.15124입니다. RLVR 명명과 오픈 레시피를 담고 있습니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2411.15124">https://arxiv.org/abs/2411.15124</a></li>
+<li>DeepSeek-AI, <em>DeepSeek-R1</em>, arXiv:2501.12948입니다. SFT 없는 RLVR의 사례입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2501.12948">https://arxiv.org/abs/2501.12948</a></li>
+<li>Zhou et al., <em>LIMA: Less Is More for Alignment</em>, arXiv:2305.11206입니다. SFT가 형식을 가르친다는 근거입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2305.11206">https://arxiv.org/abs/2305.11206</a></li>
+<li>Gao, Schulman & Hilton, <em>Scaling Laws for Reward Model Overoptimization</em>, ICML 2023입니다. 대리 보상 과최적화의 꺾임을 다룹니다. <a target="_blank" rel="noopener" href="https://proceedings.mlr.press/v202/gao23h/gao23h.pdf">https://proceedings.mlr.press/v202/gao23h/gao23h.pdf</a></li>
+<li>Shao et al., <em>DeepSeekMath</em>, arXiv:2402.03300입니다. GRPO의 원전입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2402.03300">https://arxiv.org/abs/2402.03300</a></li>
+<li><em>Quagmires in SFT-RL Post-Training</em>, NeurIPS 2025입니다. 높은 SFT 점수가 RL 성과를 해칠 수 있다는 반례입니다. <a target="_blank" rel="noopener" href="https://neurips.cc/virtual/2025/loc/san-diego/131070">https://neurips.cc/virtual/2025/loc/san-diego/131070</a></li>
+<li>allenai/open-instruct입니다. Tülu 3의 SFT·DPO·RLVR 전체 스택 공개 코드입니다. <a target="_blank" rel="noopener" href="https://allenai.github.io/open-instruct/">https://allenai.github.io/open-instruct/</a></li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>이 에피소드가 당신의 연구·프로젝트와 만나는 지점, 다음에 읽을 것, 던져볼 질문이 여기에 개인화되어 나타납니다.</p><p>프로필의 주제와 목표에 맞춰 연결이 달라집니다.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[개인화 구간] 내 연구와의 연결</strong><span>프로필을 채우면 열립니다</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">대기자 등록하고 열기</a></div></div>
+</article>
+<div class="prevnext"><a href="ep07.html">← 이전 EP.07. 에이전트에게 맡길수록 판단은 어디에 남는가</a><a href="ep11.html">다음 → EP.11. 인기 1위 스킬이 악성코드였습니다: 에이전트 공급망 보안</a></div>
+</main>
+<footer><h2>전체 에피소드</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법</a></li>
+<li><a href="ep02.html">EP.02. JEPA를 풀었다는 주장, 당신은 신뢰하나요?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA는 사실 SVD였다&quot;는 해석과 collapse의 수렴</a></li>
+<li><a href="ep04.html">EP.04. LLM이 비디오 디퓨전을 대체할까: 코드는 구조를, 디퓨전은 priors를</a></li>
+<li><a href="ep05.html">EP.05. 3DGS에 물리를 얹으면 왜 안 됩니까: 사진이 정하지 못하는 영공간</a></li>
+<li><a href="ep06.html">EP.06. 붕괴의 계보: JEPA는 왜 자꾸 무너지는가</a></li>
+<li><a href="ep07.html">EP.07. 에이전트에게 맡길수록 판단은 어디에 남는가</a></li>
+<li><a href="ep08.html">EP.08. LLM 포스트트레이닝 지도: SFT에서 RL까지</a></li>
+<li><a href="ep09.html">EP.09. 데이터 큐레이션을 에이전트에게 맡기면</a></li>
+<li><a href="ep10.html">EP.10. 월드모델 다섯 파벌: 정의가 다르면 평가도 다릅니다</a></li>
+<li><a href="ep11.html">EP.11. 인기 1위 스킬이 악성코드였습니다: 에이전트 공급망 보안</a></li>
+<li><a href="ep12.html">EP.12. 검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장</a></li>
+<li><a href="ep13.html">EP.13. AI가 새 수학 언어를 만들었습니까: 산술 텐서 기하와 형식 검증</a></li>
+<li><a href="ep14.html">EP.14. GitHub에 공개됐습니다: &quot;JEPA를 풀었다&quot;는 주장, 체크리스트로 다시 보기</a></li>
+</ul><p><a href="./">X University</a></p></footer>
+</body></html>

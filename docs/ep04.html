@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM이 비디오 디퓨전을 대체할까: 코드는 구조를, 디퓨전은 priors를 | X University</title>
+<meta name="description" content="코드는 구조를 정하고, 디퓨전은 장면이 어떻게 보이는지를 채웁니다.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/ep04.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep04.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep04.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep04.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="LLM이 비디오 디퓨전을 대체할까: 코드는 구조를, 디퓨전은 priors를">
+<meta property="og:description" content="코드는 구조를 정하고, 디퓨전은 장면이 어떻게 보이는지를 채웁니다.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/ep04.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep04-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LLM이 비디오 디퓨전을 대체할까: 코드는 구조를, 디퓨전은 priors를", "description": "코드는 구조를 정하고, 디퓨전은 장면이 어떻게 보이는지를 채웁니다.", "inLanguage": "ko", "image": "https://2seungeun.github.io/x-university/ep04-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/ep04.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="./"><img src="./logo.webp" alt="X University">X University</a>
+<a class="lang" href="en/ep04.html">EN</a></div></nav>
+<main>
+<p class="meta">EP.04 · 비디오 생성과 월드모델 · 약 14분 · Video Generation · Diffusion · LLM Agents · World Models</p>
+<h1>LLM이 비디오 디퓨전을 대체할까: 코드는 구조를, 디퓨전은 priors를</h1>
+<p class="lead">코드는 구조를 정하고, 디퓨전은 장면이 어떻게 보이는지를 채웁니다.</p>
+<article>
+<p>LLM이 쓴 코드로 비디오를 만들 수 있다면, 비디오 디퓨전 모델은 더 이상 필요하지 않을까요? 이 글에서는 두 방식이 실제로 무엇을 잘하고 무엇을 어려워하는지를 살펴봅니다. 결론부터 말씀드리면, 한쪽이 다른 쪽을 대신하기보다는 일을 나누는 편이 자연스럽습니다. 코드는 물체가 몇 개인지, 어디에서 어디로 움직이는지, 카메라가 어떤 경로로 가는지를 정합니다. 디퓨전은 그 장면이 실제로 어떻게 보이는지, 곧 재질과 조명과 질감을 채웁니다. 생성 결과를 보실 때는 이 장면에서 검증할 수 있는 부분과 그럴듯하게 채워진 부분이 각각 무엇인지 나누어 보시면 도움이 됩니다.</p>
+<p>처음 접하시는 분을 위해 비유로 설명드리겠습니다. 비디오 디퓨전은 픽셀이 그럴듯해 보이는 법을 아주 잘 배운 화가와 비슷합니다. 공이 세 개인지, 가려진 뒤에도 그 공이 계속 있는지는 화가가 주로 신경 쓰는 일이 아닙니다. LLM이 쓴 코드는 반대쪽에 가깝습니다. 개수를 세고 좌표를 찍고 카메라 경로를 고정할 수 있지만, 머리카락 한 올이나 연기 한 줄기의 질감은 코드로 쓰기 어렵습니다. 그래서 이 글에서는 어느 층을 누가 맡는 것이 좋은지를 묻습니다.</p>
+<p><img alt="EP04 개념도: 코드와 디퓨전의 분업, 그리고 PSNR 비교" src="ep04-figure.png" /> <em>그림 1. 직접 그린 개념도입니다. 아래 PSNR 막대는 블로그에서 같은 장면을 비교해 보고한 수치입니다. 원본 figure를 복사한 그림은 아닙니다.</em></p>
+<h2>출발점과 실험</h2>
+<p>중심이 되는 글은 Cao, Liu, Ye, Bian, Han, Xie(NVIDIA Labs)의 <em>Can LLMs Replace Video Diffusion Models?</em>(2026) 블로그입니다. 이 글을 발견한 출발점은 NoaX(@noahatwhere)의 2026-12-12 X 게시물입니다. 블로그에는 비용과 시간, 평가 수치가 공개되어 있습니다. 다만 평가는 에이전트 채점(Claude·Astra)과 소수 사례를 바탕으로 하고 있어, 결과를 읽으실 때는 그 범위를 함께 고려하시기 바랍니다. 같은 장면에서 Gaussian이 31.9dB, mesh가 23.4dB의 PSNR을 기록했다는 비교도 이 블로그가 보고한 수치이며, 데이터셋과 해상도, 학습 iteration, mesh 추출 방식 같은 세부 조건은 글에서 확인하기 어렵습니다. 이 수치는 뒤에서 한 번 더 다루겠습니다.</p>
+<p>실험은 크게 복원과 생성으로 나뉩니다. 입력 영상이 주어지면 LLM(Fable 5.2)은 픽셀을 그대로 베끼는 대신 장면의 구조를 층별로 복원합니다. 장면 기하와 카메라 궤적, 재질, 게임 규칙, 편집 타임라인까지가 재사용할 수 있는 프로그램이 됩니다. 카메라와 깊이 추정 정확도는 전용 모델 VGGT와 비슷한 수준으로 보고되었고, 게임 영상에서는 규칙과 이벤트 타이밍까지 복원해 새 입력에 반응하는 플레이 가능한 형태로 만들었습니다. 여기서 중요한 선택은 장면을 어떤 표현으로 담을 것인가입니다. 명시적인 장면 모델링(mesh)은 편집과 조명 제어가 강하고, primitive fitting(Gaussian·brushstroke)은 시각 충실도가 높습니다. 앞서 말씀드린 PSNR 비교는 이 차이를 수치로 보여주는 사례입니다.</p>
+<p>텍스트 프롬프트 과제에서는 코드 쪽이 요청받은 행동과 타이밍을 더 정확히 지켰습니다. 종이배가 배수구 가장자리에서 넘어지는지, 얼음이 가라앉고 레몬이 돌고 물방울이 흐르는지 같은 여러 이벤트를 코드 쪽이 모두 수행한 반면, 디퓨전(MiniMax H3)은 일부를 놓쳤습니다. 여섯 컷짜리 단편 시나리오에서도 코드는 줄거리와 컷 구성을 지켰고, 디퓨전은 컷 하나하나는 실재감이 높았지만 인물과 사건의 일관성이 무너졌습니다. 실재감에서는 디퓨전이 앞섭니다. 물과 거품, 조명, 복잡한 재질과 자연물에서 디퓨전 쪽이 더 자연스러웠습니다. 행동 준수, 공간 일관성, 다중 시점 일관성, 모션 제어의 네 가지 행동 과제에서는 코드가 장면 상태를 명시적으로 들고 있어 일관성이 유지되었고, 디퓨전은 시점마다 다르게 무너지거나 요청하지 않은 요소를 끼워 넣기도 했습니다.</p>
+<p>두 방식의 경계는 관측되지 않은 정보에서 드러납니다. 정면 사진 한 장으로 옆모습을 만들 때, 코드는 몇 번을 고쳐도 그럴듯한 옆모습을 만들지 못했습니다. 추가 데이터로 기하 오류는 줄었지만 피부와 머리카락 같은 시각 priors는 코드로 재현하기 어려웠고, 리뷰어들은 모든 비교에서 실제 사진과 생성물을 구분해 냈습니다. 디퓨전은 학습된 priors로 보이지 않던 내용을 그럴듯하게 채우지만, 정확한 시점 제어와 일관성은 약합니다. 코드는 주어진 정보를 보존하고 제어하는 데 강하고, 디퓨전은 없는 정보를 그럴듯하게 만들어 내는 데 강합니다.</p>
+<p>비용도 과제마다 크게 다릅니다. 기하 복원이나 게임 생성처럼 구조화된 과제는 수십 달러와 수 시간 수준이지만, 얼굴 복원이나 시나리오를 영화로 만드는 과제는 수백 달러와 수십 시간으로 늘어납니다. 오류를 재고 파라미터를 고칠 수 있는 과제에서는 test-time compute를 더 쓰는 방법이 통합니다. 시각 priors 자체가 부족한 과제에서는 컴퓨트를 더 써도 한계에 부딪힙니다. 그래서 코드가 카메라 궤적과 행동, 스테이징을 가이드로 주고 디퓨전이 렌더링하는 하이브리드가 자연스러운 결론이 됩니다. 가이드에 기하 오류가 있으면 최종 영상에도 그대로 남는다는 점은 유의하셔야 합니다. 반대로 디퓨전 렌더링을 코드 루프의 시각 피드백으로 쓰는 방향도 실험되었습니다.</p>
+<h2>이 질문이 생긴 배경</h2>
+<p>비디오 디퓨전의 실패는 대개 못 그려서 생기지 않습니다. 잘 그리면서도 틀리는 경우가 많습니다. 공이 네 개가 되고, 가려진 물체가 사라지고, 서로 다른 높이에서 동시에 떨어져야 할 세 구체가 제각각 떨어집니다. Video-Coder 논문은 바로 이 지점을 짚습니다. 픽셀과 latent 분포를 맞추는 모델은 그 아래의 3D 세계를 명시적으로 모델링하지 않으며, 세 구체가 다른 높이에서 동시에 떨어진다는 제약은 짧은 프로그램으로는 모호함 없이 쓸 수 있지만 픽셀 모델에게는 어렵다는 것입니다. Video-Coder는 LLM 에이전트가 Blender 코드를 쓰고 실행해 white-model draft video를 만들고, 그 구조와 운동 신호를 downstream 비디오 생성기에 넘기는 구조를 제안합니다. SceneCraft도 비슷한 방향에서, 텍스트를 Blender에서 실행할 수 있는 Python으로 바꾸고 scene graph와 수치 제약, VLM 피드백으로 장면을 다듬습니다.</p>
+<p>코드만으로 비디오를 만들면 다른 벽에 부딪힙니다. Blender 장면은 정확하지만 어딘가 차갑게 느껴집니다. 피부와 머리카락, 연기, 물결, 천의 미세한 주름 같은 외형의 통계는 규칙을 하나하나 적어 넣어서 만들 수 있는 종류의 것이 아닙니다. 수백만 시간의 비디오에서 학습된 prior가 필요한 자리입니다. OpenAI의 Sora 기술 보고서도 object permanence가 "often, though not always" 성립하고, 유리 깨짐 같은 기본 물리 상호작용을 정확히 모델링하지 못한다고 스스로 적고 있습니다.</p>
+<p>여기에 SANA 계열이 비용이라는 축을 더합니다. 디퓨전이 비싸면 분업 논의 자체가 사치가 됩니다. SANA의 설계는 토큰 수를 줄이는 데 맞춰져 있습니다. Autoencoder 압축을 8×에서 32×로 높이면 latent 토큰이 줄고 attention 비용이 제곱으로 줄어듭니다. Vanilla attention의 O(N²)를 linear attention의 O(N)으로 바꾸는 것도 고해상도에서 결정적입니다. 텍스트 인코더로는 T5 대신 decoder-only 소형 LLM을 씁니다. 여기서 LLM은 생성기가 아니라 조건 해석기입니다. 프롬프트를 더 잘 읽어서 디퓨전에게 넘기는 역할입니다. SANA는 이런 설계로 4096×4096까지 생성하며, SANA-0.6B가 Flux-12B보다 20배 작고 throughput은 100배 이상이라고 보고합니다.</p>
+<p>SANA-Video는 같은 철학을 시간축으로 확장합니다. Linear DiT와 constant-memory block KV cache를 써서 720×1280, 분 단위 길이의 생성을 노리고, 64 H100에서 약 12일 학습했으며 RTX 5090 배포를 보고합니다. 길이가 늘어도 메모리가 고정되는 것이 핵심입니다. 블로그가 설명하는 2단계 추론에서는 고압축 base model이 구조를 찾고 step-distilled refiner가 고주파 디테일을 넣습니다. 작은 모델에 2단계 refinement를 붙이는 쪽이 하나의 큰 모델을 키우는 방식보다 낫다는 "bet small" 프레이밍은 벤치마크 조건 안에서 읽으셔야 합니다. 흥미롭게도 이 구조는 이 글의 분업을 모델 내부에서 반복합니다. 구조를 맡는 쪽과 질감을 맡는 쪽을 나눈 것입니다.</p>
+<p><img alt="EP04 그림2: 토큰 비용과 압축" src="ep04-figure2.png" /> <em>그림 2. 직접 그린 도식입니다. 왼쪽은 상대 비용의 개략도이며 실측은 아닙니다. 오른쪽은 보고된 압축 배율입니다.</em></p>
+<h2>분업이 작동하는 방식</h2>
+<p>코드 층이 잠그는 것은 개수와 상대 위치, 카메라 궤적, 접촉 시점, 궤적의 함수 형태입니다. 이 층의 결과물은 실행해 볼 수 있어 검증할 수 있습니다. 렌더링 전에 assert를 걸 수 있고, 실패하면 에러가 납니다. 디퓨전 샘플은 에러를 내지 않습니다. 틀린 샘플도 아무 표시 없이 나옵니다. 디퓨전 층이 채우는 것은 재질과 조명, 미세 텍스처, 연기와 물과 머리카락 같은 비정형 운동의 통계입니다. 이 층의 결과물은 검증보다는 평가의 대상입니다. 그럴듯한지, 일관적인지를 따져 보아야 합니다.</p>
+<p>두 층 사이에는 인터페이스가 있습니다. Video-Coder의 draft video, SceneCraft의 scene graph, Cosmos Transfer류의 depth와 segmentation, edge 조건이 모두 같은 자리에 있습니다. 구조를 어떤 표현으로 넘길 것인가가 문제입니다. 너무 거칠면 디퓨전이 구조를 무시하고, 너무 세밀하면 디퓨전이 할 일이 없어집니다. 인터페이스를 얼마나 세밀하게 잡느냐가 시스템이 얼마나 자유로운지를 정합니다.</p>
+<p>숫자로 감을 잡아 보겠습니다. Physics-IQ 벤치마크는 실제 촬영 396개 비디오와 66개 시나리오로 이루어져 있는데, 초기 모델들의 최고 점수는 물리 변동 기준 100점 만점에 29.5점이었고, 시각적 사실성과 물리 이해도는 유의하게 상관하지 않았습니다. 이후 점수는 올랐지만, 사실성과 물리가 별개의 축이라는 결론은 남습니다.</p>
+<p>PSNR 수치도 같은 방식으로 읽으시면 좋습니다. PSNR은 $10\log_{10}(MAX^2/MSE)$로 정의되므로, 차이 ΔdB는 MSE 비율 $10^{Δ/10}$에 대응합니다. 예컨대 10dB 차이는 MSE 10배 차이입니다. 31.9와 23.4의 차이 8.5dB는 MSE 기준 약 7.1배($10^{8.5/10}$) 차이입니다. Gaussian 표현이 mesh보다 렌더링 충실도에서 크게 앞선다는 뜻이지만, mesh가 쓸모없다는 결론으로 이어지지는 않습니다. Mesh는 편집과 충돌, 물리 솔버가 다루기 좋은 표현이고, Gaussian은 렌더링에 맞는 표현입니다. PSNR은 렌더링 축의 점수이므로, 편집이 얼마나 쉬운지를 놓고 보면 순위가 뒤집힐 수도 있습니다. GaMeS 같은 mesh-Gaussian 하이브리드가 존재하는 이유입니다. 이 수치는 블로그가 같은 장면을 비교해 보고한 값으로 읽어 주시기 바랍니다.</p>
+<h2>어디서 무너질까요</h2>
+<p>코드 층에서는 자산과 상식의 부재가 문제가 됩니다. SceneCraft도 인정하듯 LLM은 자산 스케일, 예컨대 사람 모델과 마천루 모델이 같은 높이로 import되는 문제 같은 상식에서 자주 틀립니다. 코드는 오류 없이 실행되는데 장면은 틀릴 수 있습니다. 검증할 수 있다는 것과 정확하다는 것은 다릅니다. 디퓨전 층에서는 draft를 주어도 downstream 모델이 개수를 바꾸거나 궤적을 뭉개 버릴 수 있습니다. 조건 강도와 외형 자유도는 서로 맞바꾸는 관계에 있습니다.</p>
+<p>인터페이스에서는 표현 병목이 생깁니다. White model은 접촉과 재질, 질량을 전달하지 못합니다. 구조 신호가 빈약하면 물리는 다시 디퓨전이 알아서 상상하게 됩니다. 비용 면에서는 코드 생성과 실행, 피드백 루프가 턴마다 비용을 만듭니다. SANA가 줄여 놓은 추론 비용을 에이전트 루프가 다시 잡아먹을 수 있습니다. 평가에서도 주의가 필요합니다. VBench류 점수가 올라도 개수와 영속성, 물리가 좋아졌다는 보장은 없습니다. Physics-IQ가 보여준 교훈입니다.</p>
+<h2>생각해 볼 질문</h2>
+<p>남는 질문은 세 가지입니다. 첫째, 소유권의 경계는 어디에 두는 것이 좋을까요? 개수와 궤적과 카메라는 코드가 잠그고 재질과 연기는 prior에 맡기는 식의 경계는 장면 범주마다 다를 것입니다. 경계를 자동으로 정하는 기준이 있는지도 아직 열려 있습니다. 둘째, 검증은 어디서 일어납니까? 코드 층은 실행으로 검증되고 디퓨전 층은 사후 평가만 가능합니다. 최종 비디오가 구조 제약을 어겼을 때 그것을 잡아낼 검사기는 누가 만드는지, 검사기 자체가 VLM이라면 그 검사기가 틀리는 경우는 어떻게 하는지가 남습니다. 셋째, prior는 어디에 삽니까? SANA처럼 압축을 세게 걸면 prior의 상당 부분이 autoencoder decoder 쪽으로 옮겨 갑니다. 토큰을 줄일수록 DiT가 할 일은 줄고 decoder가 할 일은 늘어납니다. 디퓨전이 priors를 소유한다는 말은 정확히는 어느 모듈이 소유한다는 말인지 따져 볼 필요가 있습니다.</p>
+<h2>코드로 보는 구조와 질감</h2>
+<pre><code class="language-python">import math
+
+# 코드가 정하는 부분입니다: 카메라와 물체의 위치(구조)
+scene = {&quot;camera&quot;: (0, 0, 5), &quot;box&quot;: (0, 0, 0), &quot;ball&quot;: (1.5, 0.5, 0)}
+
+def project(point, camera):
+    x, y, z = point
+    cx, cy, cz = camera
+    depth = cz - z
+    return (x - cx) / depth, (y - cy) / depth   # 원근 투영입니다
+
+for name in [&quot;box&quot;, &quot;ball&quot;]:
+    print(name, project(scene[name], scene[&quot;camera&quot;]))
+
+# 디퓨전이 채우는 부분입니다: 보이지 않던 면의 질감과 조명(priors)
+# 코드에는 상자 뒷면이 무슨 색인지가 없습니다. 그 빈칸이 priors의 자리입니다.
+
+def psnr(mse, peak=1.0):
+    return 10 * math.log10(peak ** 2 / mse)
+
+print(&quot;MSE 0.001 -&gt; PSNR&quot;, round(psnr(0.001), 1), &quot;dB&quot;)
+</code></pre>
+<p>실행하면 <code>box (0.0, 0.0)</code>, <code>ball (0.3, 0.1)</code>, <code>MSE 0.001 -&gt; PSNR 30.0 dB</code>가 출력됩니다. 투영처럼 기하가 정하는 부분은 코드가 정확히 계산합니다. 카메라를 옮겨도 상자는 상자 자리에 있습니다. 상자 뒷면의 색이나 그림자의 부드러움은 코드에 없습니다. 그럴듯하게 채우는 일은 학습된 priors가 맡습니다. PSNR은 픽셀 오차의 로그 변환이므로, 구조가 맞아도 질감이 다르면 낮게 나옵니다. 숫자 하나만 보고 분업이 잘되었는지 판단하시면 안 되는 이유입니다. 카메라 위치를 <code>(2, 0, 5)</code>로 옮겨서 두 물체의 화면 위치가 기하대로 움직이는지 확인해 보시기 바랍니다.</p>
+<h2>퀴즈</h2>
+<ol>
+<li>SANA에서 LLM은 어떤 역할을 합니까? (a) 비디오 생성기 (b) 텍스트 인코더/조건 해석기 (c) autoencoder</li>
+<li>PSNR 31.9와 23.4의 차이 8.5dB는 MSE 몇 배 차이에 해당합니까? 그리고 이 수치 쌍을 인용하기 전에 확인할 것은 무엇입니까?</li>
+<li>Physics-IQ가 보여준, 사실성과 물리에 대한 결론은 무엇입니까?</li>
+<li>코드 층 산출물과 디퓨전 층 산출물의 결정적 차이를 한 단어로 말씀해 주시기 바랍니다.</li>
+</ol>
+<details>
+<summary>정답</summary>
+<ol>
+<li>(b)입니다. T5를 decoder-only 소형 LLM으로 교체한 텍스트 인코더입니다.</li>
+<li>약 7.1배입니다. 블로그가 같은 장면을 비교해 보고한 수치이므로, 인용하실 때는 그 점을 밝히시기 바랍니다.</li>
+<li>시각적 사실성과 물리 이해도는 유의하게 상관하지 않습니다. 잘 그리는 것과 맞게 움직이는 것은 별개의 축입니다.</li>
+<li>검증 가능성입니다. 코드는 실행과 assert로 검증되고, 디퓨전 샘플은 사후 평가만 가능합니다.</li>
+</ol>
+</details>
+<h2>레퍼런스 (14개)</h2>
+<h3>출발점 3</h3>
+<ol>
+<li>Cao, Liu, Ye, Bian, Han, Xie (NVIDIA Labs), Can LLMs Replace Video Diffusion Models? — <a target="_blank" rel="noopener" href="https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/">https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/</a> — 이 에피소드의 출발점입니다. 복원과 생성, 미관측 경계, 비용 실험과 Gaussian 31.9dB 대 mesh 23.4dB 같은 장면 비교의 출처입니다.</li>
+<li>NoaX(@noahatwhere) X 게시물, 2026-12-12 — <a target="_blank" rel="noopener" href="https://x.com/noahatwhere/status/2131512672613265428">https://x.com/noahatwhere/status/2131512672613265428</a> — 이 글을 발견한 출발점입니다.</li>
+<li>Video-Coder: Reinforcing Agentic Coding for Video Generation — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2611.09894">https://arxiv.org/html/2611.09894</a> — 코드 에이전트가 draft video로 구조를 잠그는 분업을 보여주는 논문입니다.</li>
+</ol>
+<h3>공식 3</h3>
+<ol>
+<li>SANA-Video Technical Report (NVIDIA NVlabs blog) — <a target="_blank" rel="noopener" href="https://nvlabs.github.io/Sana/Video/bet-small-win-big/blog.html">https://nvlabs.github.io/Sana/Video/bet-small-win-big/blog.html</a> — 구조 담당 base와 디테일 refiner라는 모델 내부 분업의 공식 설명입니다.</li>
+<li>NVIDIA Cosmos (공식 repo) — <a target="_blank" rel="noopener" href="https://github.com/NVIDIA/cosmos">https://github.com/NVIDIA/cosmos</a> — 구조 조건(depth/segmentation 등)에서 영상을 만드는 world foundation platform의 공식 창구입니다.</li>
+<li>OpenAI, Video generation models as world simulators — <a target="_blank" rel="noopener" href="https://openai.com/index/video-generation-models-as-world-simulators/">https://openai.com/index/video-generation-models-as-world-simulators/</a> — object permanence와 물리 한계를 스스로 적은 공식 기술 보고서입니다.</li>
+</ol>
+<h3>핵심 논문 5</h3>
+<ol>
+<li>SANA: Efficient High-Resolution Image Synthesis with Linear Diffusion Transformers — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2410.10629v1">https://arxiv.org/html/2410.10629v1</a> — 32× 압축, linear DiT, LLM 텍스트 인코더의 원논문입니다.</li>
+<li>SANA-Video: Efficient Video Generation with Block Linear Diffusion Transformer — <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.24695?context=cs">https://arxiv.org/abs/2509.24695?context=cs</a> — constant-memory KV cache로 긴 비디오를 노리는 확장입니다.</li>
+<li>SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2403.01248">https://arxiv.org/html/2403.01248</a> — 텍스트를 Blender 코드로 바꾸는 방식과 scene graph, 수치 제약의 대표작입니다.</li>
+<li>3D Gaussian Splatting for Real-Time Radiance Field Rendering — <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2308.04079">https://arxiv.org/abs/2308.04079</a> — Gaussian 표현이 렌더링 축에서 강한 이유를 다룬 원논문입니다.</li>
+<li>GaMeS: Mesh-Based Adapting and Modification of Gaussian Splatting — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2402.01459v3">https://arxiv.org/html/2402.01459v3</a> — mesh의 편집 가능성과 Gaussian 렌더링을 잇는 하이브리드입니다.</li>
+</ol>
+<h3>반대/한계 2</h3>
+<ol>
+<li>Physics-IQ: Do generative video models understand physical principles? — <a target="_blank" rel="noopener" href="https://paperlayer.ai/abs/2501.09038v3">https://paperlayer.ai/abs/2501.09038v3</a> — 사실성과 물리 이해도가 상관없음을 측정한 벤치마크입니다.</li>
+<li>SANA pipeline 문서 (Hugging Face Diffusers) — <a target="_blank" rel="noopener" href="https://huggingface.co/docs/diffusers/v0.36.0/en/api/pipelines/sana.md">https://huggingface.co/docs/diffusers/v0.36.0/en/api/pipelines/sana.md</a> — 실제 사용 조건과 한계를 확인하는 공식 문서입니다.</li>
+</ol>
+<h3>코드 1</h3>
+<ol>
+<li>NVlabs/Sana — <a target="_blank" rel="noopener" href="https://github.com/nvlabs/sana">https://github.com/nvlabs/sana</a> — SANA와 SANA-Video의 공식 코드입니다.</li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>이 에피소드가 당신의 연구·프로젝트와 만나는 지점, 다음에 읽을 것, 던져볼 질문이 여기에 개인화되어 나타납니다.</p><p>프로필의 주제와 목표에 맞춰 연결이 달라집니다.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[개인화 구간] 내 연구와의 연결</strong><span>프로필을 채우면 열립니다</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">대기자 등록하고 열기</a></div></div>
+</article>
+<div class="prevnext"><a href="ep10.html">← 이전 EP.10. 월드모델 다섯 파벌: 정의가 다르면 평가도 다릅니다</a><a href="ep05.html">다음 → EP.05. 3DGS에 물리를 얹으면 왜 안 됩니까: 사진이 정하지 못하는 영공간</a></div>
+</main>
+<footer><h2>전체 에피소드</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법</a></li>
+<li><a href="ep02.html">EP.02. JEPA를 풀었다는 주장, 당신은 신뢰하나요?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA는 사실 SVD였다&quot;는 해석과 collapse의 수렴</a></li>
+<li><a href="ep04.html">EP.04. LLM이 비디오 디퓨전을 대체할까: 코드는 구조를, 디퓨전은 priors를</a></li>
+<li><a href="ep05.html">EP.05. 3DGS에 물리를 얹으면 왜 안 됩니까: 사진이 정하지 못하는 영공간</a></li>
+<li><a href="ep06.html">EP.06. 붕괴의 계보: JEPA는 왜 자꾸 무너지는가</a></li>
+<li><a href="ep07.html">EP.07. 에이전트에게 맡길수록 판단은 어디에 남는가</a></li>
+<li><a href="ep08.html">EP.08. LLM 포스트트레이닝 지도: SFT에서 RL까지</a></li>
+<li><a href="ep09.html">EP.09. 데이터 큐레이션을 에이전트에게 맡기면</a></li>
+<li><a href="ep10.html">EP.10. 월드모델 다섯 파벌: 정의가 다르면 평가도 다릅니다</a></li>
+<li><a href="ep11.html">EP.11. 인기 1위 스킬이 악성코드였습니다: 에이전트 공급망 보안</a></li>
+<li><a href="ep12.html">EP.12. 검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장</a></li>
+<li><a href="ep13.html">EP.13. AI가 새 수학 언어를 만들었습니까: 산술 텐서 기하와 형식 검증</a></li>
+<li><a href="ep14.html">EP.14. GitHub에 공개됐습니다: &quot;JEPA를 풀었다&quot;는 주장, 체크리스트로 다시 보기</a></li>
+</ul><p><a href="./">X University</a></p></footer>
+</body></html>

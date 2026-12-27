@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaving Data Curation to an Agent | X University</title>
+<meta name="description" content="A robot policy can fail even when its demonstrations succeed. This study traces the failure to the data, then lets a coding agent fix it.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/en/ep09.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep09.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep09.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep09.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="Leaving Data Curation to an Agent">
+<meta property="og:description" content="A robot policy can fail even when its demonstrations succeed. This study traces the failure to the data, then lets a coding agent fix it.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/en/ep09.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep09-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Leaving Data Curation to an Agent", "description": "A robot policy can fail even when its demonstrations succeed. This study traces the failure to the data, then lets a coding agent fix it.", "inLanguage": "en", "image": "https://2seungeun.github.io/x-university/ep09-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/en/ep09.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="../"><img src="../logo.webp" alt="X University">X University</a>
+<a class="lang" href="../ep09.html">KO</a></div></nav>
+<main>
+<p class="meta">EP.09 · Data Selection · About 10 min · Agents · Data Curation · LLM</p>
+<h1>Leaving Data Curation to an Agent</h1>
+<p class="lead">A robot policy can fail even when its demonstrations succeed. This study traces the failure to the data, then lets a coding agent fix it.</p>
+<article>
+<p>Why does a robot policy fail to learn from demonstrations that look successful? This episode follows a study that traces the problem back to the demonstration data itself, then hands the cleanup work to a coding agent. The headline numbers below all come from the authors; nobody has independently reproduced them yet. They also use different denominators, so please do not read any one figure on its own. In the authors' setup the teacher — privileged code with access to ground truth — succeeds 99% of the time. The student policy stayed in the 30% range. The authors argue the gap came less from the policy's capacity than from flaws in the demonstrations it was trained on.</p>
+<p>Three terms will help if this is new to you. Privileged code is a teacher program that can read ground-truth information, such as exact object positions, while it moves. That only works inside a simulation. Imitation learning (BC) trains a policy to copy the teacher's demonstrations. A good teacher does not guarantee a student who learns well. Think of a recorded lecture by an excellent teacher: if the editing is poor, students still struggle. This paper gives that editing job to an agent.</p>
+<p><img alt="EP09 chart" src="../ep09-figure.png" /></p>
+<h2>A Teacher–Student Gap</h2>
+<p>Zhu et al.'s "Agentic Data Curation" appeared as a preprint on December 3, 2026 (arXiv:2612.06252) and has not been peer reviewed yet [1]. The team ran experiments on 25 tasks across 9 benchmarks, with policies ranging from BC-RNN to SmolVLA and π0.5 [9]. They released the code, checkpoints, and demonstration data [1][2].</p>
+<p>Imitation learning in simulation usually works like this. Privileged code reads the ground-truth state — object poses, contact information, and so on — and produces demonstrations. The policy sees only camera input and has to reproduce those actions. The teacher almost always succeeds; the student often fails. The authors call that difference the teacher-student performance gap [1].</p>
+<p>Part of the gap is a familiar problem in imitation learning: covariate shift. If the student drifts even slightly, it lands in a state that never appeared in the demonstrations. Drift again from there, and errors pile up [5]. DAgger addressed this by asking the expert for help in the states the student actually visited, which brought error growth down from quadratic to linear over time [5][6]. When the expert is privileged code, asking again really means fixing the code. The hard part is knowing what to fix.</p>
+<p>The authors found problems such as long pauses, ambiguous strategies, and error-prone motions in the data [1]. A long pause can teach the policy that staying still counts as a correct action. An ambiguous strategy mixes two different actions for the same state, so the policy learns an average that matches neither and fails. From the teacher's side, these are successful demonstrations. From the student's side, some of them are very hard to learn from.</p>
+<p>It helps to sort these flaws into three groups. First, observability: if the teacher acts on information the student cannot see, a camera-only policy cannot tell why that action was chosen. It can only mimic the motion in scenes that look similar. A precise approach that depends on reading object poses and contact information is a typical case. Second, consistency: if the strategy wavers between similar situations, the averaged action can fail, and long pauses mixed into the data teach the policy to wait. Third, robustness: some motions collapse after a slight deviation. The student's small error pushes it into an unfamiliar state, it has never learned how to recover, and the errors keep accumulating.</p>
+<h2>How the Agent Loop Works</h2>
+<p>Agentic Data Curation runs in four steps [1][3]. The coding agent writes the privileged code, collects demonstrations and trains a policy, evaluates that policy in held-out scenes and analyzes the failures, then revises the code, the data, and the training recipe. Collecting, training, and submitting each deduct from a budget [3]. The loop repeats without human intervention.</p>
+<p>Notice how much the agent is allowed to touch. Despite the name "data curation," it can change the teacher code, the data distribution, and the training recipe at the same time. So the 98.0% figure should not be read as what you get from cleaning data alone. More precisely, the agent optimized everything except the policy architecture and training algorithm, which stayed fixed [2]. Its inputs are the task definition and that fixed policy. It can change the privileged teacher code, the distribution of collected demonstrations, and the training recipe. It outputs privileged code, demonstration data, and a trained policy [2]. Scoring uses the success rate in held-out scenes, and because collection, training, and submission all cost budget, the agent is really maximizing success rate under a fixed budget [3].</p>
+<p>The loop is plausible because failure analysis points fairly directly at code changes. If the policy fails at a particular stage, the agent can inspect demonstrations for that stage, shorten pause segments, change the approach trajectory, or widen the distribution of initial states. Much of this is the data debugging a human engineer would otherwise do by hand. Curation here is not a one-off pass that filters out bad demonstrations. It is a closed loop that watches failures and rewrites the rules that generate the data.</p>
+<h2>Reading the Numbers Carefully</h2>
+<p>The authors report that average success across 11 single tasks rose from 31.3% with the initial agent-written code to 98.0% after curation. The privileged code itself reached 99.1% [1][3]. Two other figures are easy to confuse with these. The 39.7% result, using each benchmark's public data and recipe, averages only the 9 tasks that have public data [3]. The 34.5% in the abstract is yet another aggregation [1]. Because 34.5, 39.7, and 31.3 rest on different denominators, lining them up in one row would mislead. Compare like with like. The clean comparison is 31.3% to 98.0%: initial code versus post-curation code on the same 11 tasks. That is the paper's central claim, with the privileged code's 99.1% as the ceiling the student nearly reached.</p>
+<p>The evaluation conditions matter too. Single tasks were evaluated in 200 held-out scenes; multitask settings used 50 scenes per task [3]. Those scenes were held out, but they came from the same distribution. Each task was run only once, so we do not know how much luck was involved in the agent process, or whether the result holds for new objects, arrangements, and environments [4]. The success rates come from simulation. The authors also say some simulation-trained policies worked zero-shot on a real robot, but they do not report the conditions in enough detail to judge that claim [1]. For cost, we only know the budget ceiling. Whether the amount actually spent per task is economical remains unclear.</p>
+<h2>Where This Sits, and Where It May Break</h2>
+<p>MimicGen took human demonstrations, cut them into object-centric segments, and transplanted those segments into new scenes, expanding 200 demonstrations into 50,000 [7]. This paper goes a step further: the agent rewrites the transplanting rules themselves while watching where the policy fails. The robomimic study asked what matters in offline demonstrations [8]. Here the question is whether an agent can find those things on its own.</p>
+<p>The benchmarks add their own complications. Diagnostic work suggests benchmarks such as LIBERO are already close to saturation for good policies, and that success rates swing a lot with evaluation conditions [10][11]. A figure such as π0.5's LIBERO average of 97.5% may say as much about the evaluation setup as about the model [11]. The 98.0% deserves the same caution, especially once it starts circulating without its conditions attached.</p>
+<p>We can also guess where this approach will struggle. First, settings without privileged information. The whole process assumes someone can write teacher code that reads the ground-truth state. Outside simulation, or in tasks with complex contact and deformable objects, writing that teacher becomes the bottleneck. The agent can only fix flaws that can be expressed in code.</p>
+<p>Second, overfitting to the evaluation distribution. The agent maximizes success in held-out scenes, which structurally resembles RLVR, where training optimizes a grader's score. In RLVR, the reward comes from something a machine can check, such as an answer checker or execution results. If that grader is only a proxy for the real goal, a model may learn to exploit the grader instead of achieving the goal. The same risk applies here. Held-out success within the same distribution is a proxy. As the agent keeps tuning data and recipe to raise that score, the score and real-world ability can drift apart. A narrow scene distribution produces a policy fitted to that distribution, which may collapse with new objects or environments. The authors did not test that kind of generalization [4].</p>
+<p>Third, cost. Repeated training and evaluation consume GPU budget. Nobody has yet shown whether that is cheaper than the time a human data engineer would spend. Having a budget ceiling is one thing; showing the budget is affordable in practice is another.</p>
+<p>Even with those caveats, the direction is worth taking seriously. The study suggests that tending to data and recipe can explain most of the gap, more than the choice between policy architectures such as π0.5 and SmolVLA. If agents take over curation, human judgment moves elsewhere: setting success criteria, designing the evaluation distribution, and deciding what a success rate actually means in the real world. The agent optimizes inside a distribution someone chose.</p>
+<h2>The Curation Loop in Code</h2>
+<p>The small example below keeps only tasks in the range the current model can plausibly learn from.</p>
+<pre><code class="language-python"># Candidate tasks: (name, student model success rate)
+tasks = [(&quot;easy task&quot;, 0.95), (&quot;moderate task&quot;, 0.55),
+         (&quot;hard task&quot;, 0.25), (&quot;impossible task&quot;, 0.02),
+         (&quot;broken task&quot;, 0.0)]
+
+def select(tasks, lo=0.15, hi=0.85):
+    # Keep only the &#x27;learnable range&#x27;, neither too easy nor impossible
+    return [name for name, rate in tasks if lo &lt;= rate &lt;= hi]
+
+print(&quot;Tasks to keep:&quot;, select(tasks))
+print(&quot;Tasks to drop:&quot;, [n for n, _ in tasks if n not in select(tasks)])
+# Only the selected tasks are trained and improve: moderate task 0.55-&gt;0.95 (graduates), hard task 0.25-&gt;0.65 (stays)
+# The unselected impossible and broken tasks stay as they are
+gain = {&quot;moderate task&quot;: 0.4, &quot;hard task&quot;: 0.4}
+tasks = [(n, min(0.98, r + gain.get(n, 0))) for n, r in tasks]
+print(&quot;Tasks to keep next round:&quot;, select(tasks))
+
+# Loop: select -&gt; train -&gt; re-measure success rate -&gt; the range shifts -&gt; select again
+</code></pre>
+<p>Run it and the tasks to keep are the moderate task and the hard task. The easy, impossible, and broken tasks get dropped. Next round, only the hard task remains. The judgment that matters in curation is whether a task sits at a level this model can learn from right now. At 95% success, the model already knows it. At 2%, there is almost no signal to learn from. Either way, training time is wasted. An agent can judge that range and generate the tasks, though where to set the range in the first place is still a human design decision. Try raising <code>lo</code> to 0.4, so the hard task drops out, and see what changes.</p>
+<h2>Quiz</h2>
+<ol>
+<li>Why must 39.7% and 98.0% not be compared directly? What is the fair comparison pair?</li>
+<li>Give two examples of a successful demonstration that is not a learnable demonstration, and explain what failure each creates in policy learning.</li>
+<li>Explain how this loop structurally resembles RLVR, and the risk that resemblance creates.</li>
+</ol>
+<p>(You can check the answers in the app's grading feature. In the free section, only the questions are public.)</p>
+<h2>References (11)</h2>
+<ol>
+<li>Zhu et al., <em>Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</em>, arXiv:2612.06252. The central paper here, and the source of the key figures. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.06252v1">https://arxiv.org/abs/2612.06252v1</a></li>
+<li>The official code repository, XinyueZhuXY/agentic-data-curation. Check it for the release status of the code, checkpoints, and demonstrations, and for how inputs and outputs are defined. <a target="_blank" rel="noopener" href="https://github.com/XinyueZhuXY/agentic-data-curation">https://github.com/XinyueZhuXY/agentic-data-curation</a></li>
+<li>PaperPeel's full-text summary of the paper. Useful for cross-checking figures such as 31.3 to 98.0, 39.7 (9 tasks), and the evaluation scene counts. <a target="_blank" rel="noopener" href="https://www.paperpeel.com/paper/2612.06252">https://www.paperpeel.com/paper/2612.06252</a></li>
+<li>AI.info's summary of the paper. Useful for cross-checking limitations such as the single run per task and untested generalization. <a target="_blank" rel="noopener" href="https://ai.info/paper/agentic-data-curation-coding-agents-can-train-policies-to-privileged-2612.06252">https://ai.info/paper/agentic-data-curation-coding-agents-can-train-policies-to-privileged-2612.06252</a></li>
+<li>Ross, Gordon &amp; Bagnell, <em>A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning</em> (DAgger), 2011. The original source on covariate shift and error accumulation.</li>
+<li><em>Policy-Calibrated DAgger</em>. A recent DAgger variant, with discussion of covariate shift. <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2609.30462">https://arxiv.org/pdf/2609.30462</a></li>
+<li>Mandlekar et al., <em>MimicGen</em>, CoRL 2023, arXiv:2310.17596. An earlier approach that expands data by transplanting demonstrations. <a target="_blank" rel="noopener" href="https://www.alphaxiv.org/abs/2310.17596v1">https://www.alphaxiv.org/abs/2310.17596v1</a></li>
+<li>Mandlekar et al., <em>What Matters in Learning from Offline Human Demonstrations for Robot Manipulation</em> (robomimic), CoRL 2021. Evidence that demonstration quality shapes policy performance.</li>
+<li>Physical Intelligence, <em>π0.5</em>, arXiv:2504.16054. The original source for the VLA policy used in the experiments. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2504.16054">https://arxiv.org/abs/2504.16054</a></li>
+<li><em>Success Rates Are Not Model Properties: Controlled Diagnostics for VLA Evaluation</em>. Shows how evaluation conditions can move success rates. <a target="_blank" rel="noopener" href="https://thelatestinai.com/papers/2611.38676">https://thelatestinai.com/papers/2611.38676</a></li>
+<li>The LeRobot LIBERO documentation. Contains the reproduced π0.5 LIBERO figure of 97.5% and context on benchmark saturation. <a target="_blank" rel="noopener" href="https://huggingface.co/docs/lerobot/v0.6.1/libero">https://huggingface.co/docs/lerobot/v0.6.1/libero</a></li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>The points where this episode meets your research and projects, what to read next, and questions to throw at it appear here, personalized.</p><p>The connections change to match the topics and goals in your profile.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[Personalized section] Connections to my research</strong><span>Opens when you fill in your profile</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">Join the waitlist to open it</a></div></div>
+</article>
+<div class="prevnext"><a href="ep01.html">← Previous EP.01. Decision Models: Stop Making an LLM Do Every Judgment in Text</a><span></span></div>
+</main>
+<footer><h2>All episodes</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: Stop Making an LLM Do Every Judgment in Text</a></li>
+<li><a href="ep02.html">EP.02. Someone Says They&#x27;ve Solved JEPA — Should You Believe It?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA Was Really SVD&quot; — and Collapse as Convergence</a></li>
+<li><a href="ep04.html">EP.04. Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors</a></li>
+<li><a href="ep05.html">EP.05. Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open</a></li>
+<li><a href="ep06.html">EP.06. Why JEPA Keeps Collapsing: A Genealogy of Blocking the Easy Answer</a></li>
+<li><a href="ep07.html">EP.07. When Handing Work to a Coding Agent Becomes Handing Over Judgment</a></li>
+<li><a href="ep08.html">EP.08. LLM Post-Training, Mapped: SFT, Preference Learning, and RL</a></li>
+<li><a href="ep09.html">EP.09. Leaving Data Curation to an Agent</a></li>
+<li><a href="ep10.html">EP.10. Five World-Model Camps, Five Different Scorecards</a></li>
+<li><a href="ep11.html">EP.11. The Top-Ranked Skill Was Malware: Agent Supply-Chain Security</a></li>
+<li><a href="ep12.html">EP.12. GPT-Ada: RL Wherever Results Can Be Checked</a></li>
+<li><a href="ep13.html">EP.13. Did AI Create a New Mathematical Language? Arithmetic Tensor Geometry and Formal Verification</a></li>
+<li><a href="ep14.html">EP.14. Now on GitHub: Checking the &quot;We Solved JEPA&quot; Claim Against Our Checklist</a></li>
+</ul><p><a href="../">X University</a></p></footer>
+</body></html>

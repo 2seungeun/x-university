@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데이터 큐레이션을 에이전트에게 맡기면 | X University</title>
+<meta name="description" content="로봇 정책이 배우지 못하는 이유를 시범 데이터의 결함에서 찾은 연구입니다.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/ep09.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep09.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep09.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep09.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="데이터 큐레이션을 에이전트에게 맡기면">
+<meta property="og:description" content="로봇 정책이 배우지 못하는 이유를 시범 데이터의 결함에서 찾은 연구입니다.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/ep09.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep09-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "데이터 큐레이션을 에이전트에게 맡기면", "description": "로봇 정책이 배우지 못하는 이유를 시범 데이터의 결함에서 찾은 연구입니다.", "inLanguage": "ko", "image": "https://2seungeun.github.io/x-university/ep09-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/ep09.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="./"><img src="./logo.webp" alt="X University">X University</a>
+<a class="lang" href="en/ep09.html">EN</a></div></nav>
+<main>
+<p class="meta">EP.09 · 데이터 선택 · 약 10분 · Agents · Data Curation · LLM</p>
+<h1>데이터 큐레이션을 에이전트에게 맡기면</h1>
+<p class="lead">로봇 정책이 배우지 못하는 이유를 시범 데이터의 결함에서 찾은 연구입니다.</p>
+<article>
+<p>안녕하세요. 이번 편에서는 로봇 정책이 배우지 못하는 이유를 데이터에서 찾고, 그 데이터 손질을 코딩 에이전트에게 맡긴 연구를 살펴봅니다. 핵심 수치는 모두 저자가 보고한 값이며 독립적으로 재현된 결과가 아닙니다. 분모가 서로 달라서 숫자만 떼어 놓고 읽으면 안 됩니다. 교사인 특권 코드는 99% 성공하는데 학생인 정책은 30%대에 머물렀고, 저자들은 그 격차의 원인을 정책의 용량보다 시연 데이터의 결함에서 찾았습니다.</p>
+<p>처음 접하시는 분께 세 가지 말을 먼저 소개합니다. 특권 코드(privileged code)는 물체 위치 같은 정답 정보를 직접 읽으면서 움직이는 교사 프로그램입니다. 시뮬레이션 안에서만 가능합니다. 모방학습(BC)은 교사의 시연을 보고 따라 배우는 정책 학습입니다. 교사가 아무리 잘해도 학생이 배우지 못할 수 있습니다. 명강사의 강의 녹화가 있어도 편집이 엉망이면 학생이 배우기 어려운 것과 비슷합니다. 이 논문은 그 편집자 자리를 에이전트에게 맡겼습니다.</p>
+<p><img alt="EP09 차트" src="ep09-figure.png" /></p>
+<h2>교사-학생 격차라는 문제 정의</h2>
+<p>Zhu et al.의 "Agentic Data Curation"은 arXiv:2612.06252로 2026년 12월 3일 제출된 프리프린트이며 동료심사 전입니다 [1]. 저자들은 25개 과제, 9개 벤치마크에서 BC-RNN부터 SmolVLA와 π0.5 [9]까지의 정책으로 실험했고, 코드와 체크포인트, 시연 데이터를 공개했습니다 [1][2].</p>
+<p>시뮬레이션 모방학습의 일반적인 절차는 이렇습니다. 정답 상태, 예를 들어 물체 포즈와 접촉 정보를 읽을 수 있는 특권 코드가 시연을 만들고, 정책은 카메라 입력만 보고 그 행동을 따라 합니다. 교사는 거의 항상 성공하는데 학생은 자주 실패합니다. 저자들은 이 간극을 teacher-student performance gap이라고 부릅니다 [1].</p>
+<p>격차가 생기는 이유 중 하나는 모방학습에서 오래 지적돼 온 covariate shift입니다. 학생이 조금만 빗나가면 시연에 없던 상태에 들어가고, 그 상태에서 또 빗나가면서 오차가 쌓입니다 [5]. DAgger는 학생이 실제로 방문한 상태에서 전문가에게 다시 물어보는 방식으로 이 문제를 고쳤고, 오차가 시간에 따라 쌓이는 정도를 이차에서 선형으로 줄였습니다 [5][6]. 특권 코드가 교사인 경우 전문가에게 다시 묻는 일은 결국 코드를 고치는 일로 바뀝니다. 무엇을 어떻게 고쳐야 하는지 아는 일이 관건입니다.</p>
+<p>저자들이 찾은 데이터 결함은 긴 정지(long pauses), 모호한 전략(ambiguous strategies), 오류를 부르는 동작(error-prone motions) 같은 것들이었습니다 [1]. 긴 정지는 정책에게 가만히 있는 것도 정답이라고 가르칩니다. 모호한 전략은 같은 상태에서 두 가지 행동이 섞여 평균을 낸 행동이 어느 쪽도 아닌 실패로 끝납니다. 교사 입장에서는 성공한 시연이지만 학생 입장에서는 배울 수 없는 시연입니다. 성공한 데이터와 배울 수 있는 데이터는 다릅니다.</p>
+<p>이 결함은 세 가지로 나눠 볼 수 있습니다. 첫째는 관측 가능성입니다. 교사가 학생은 볼 수 없는 정보를 써서 움직이면, 카메라만 보는 정책은 그 행동을 왜 했는지 알 수 없어 비슷한 장면에서 엉뚱하게 흉내만 냅니다. 물체 포즈와 접촉 정보를 읽어야만 가능한 정밀한 접근이 그 예입니다. 둘째는 일관성입니다. 비슷한 상황에서 전략이 흔들리거나 긴 정지 구간이 섞이면 평균 행동이 실패가 되고, 정지는 가만히 있기를 정답으로 가르칩니다. 셋째는 견고성입니다. 조금만 빗나가도 무너지는 동작에서는 학생의 작은 오차가 시연에 없던 상태로 밀어 넣고, 되돌아오는 법을 배운 적이 없어 오차가 계속 쌓입니다.</p>
+<h2>에이전트 루프의 메커니즘</h2>
+<p>Agentic Data Curation의 과정은 네 단계로 이뤄집니다 [1][3]. 코딩 에이전트가 특권 코드를 쓰고, 시연을 수집해 정책을 학습시키고, held-out 장면에서 평가하고 실패를 분석한 뒤, 코드와 데이터, 학습 레시피를 고칩니다. 수집과 학습, 제출을 할 때마다 예산에서 비용이 빠져나갑니다 [3]. 이 과정을 사람 개입 없이 반복합니다.</p>
+<p>에이전트가 실제로 하는 일은 데이터 큐레이션이라는 이름보다 범위가 넓습니다. 교사 코드와 데이터 분포, 학습 레시피를 한꺼번에 건드립니다. 그래서 98.0%라는 숫자는 데이터만 고쳐서 얻은 결과로 읽으면 과장이 됩니다. 정확히 말하면 정책 아키텍처와 학습 알고리즘은 고정해 둔 채 그 바깥의 모든 것을 에이전트가 최적화한 결과입니다 [2]. 입력은 과제 정의와 고정된 정책이고, 에이전트가 바꿀 수 있는 것은 특권 교사 코드와 수집되는 시연의 분포, 학습 레시피입니다. 출력은 특권 코드와 시연 데이터, 학습된 정책입니다 [2]. 채점은 held-out 장면에서의 성공률로 하며, 수집과 학습, 제출 모두 예산에서 비용이 빠져나가므로 정해진 예산 안에서 성공률을 끌어올리는 최적화입니다 [3].</p>
+<p>이 구조가 작동하는 이유는 실패 분석 결과가 곧바로 코드 수정으로 이어지기 때문입니다. 정책이 특정 단계에서 실패하면 에이전트는 그 단계의 시연을 보고 정지 구간을 줄이거나, 접근 궤적을 바꾸거나, 초기 상태의 분포를 넓힙니다. 사람이 하던 데이터 디버깅을 자동화한 셈입니다. 큐레이션이 나쁜 시연을 골라내는 일회성 필터링에서, 실패를 보고 생성 규칙 자체를 고치는 닫힌 루프로 바뀐다는 점이 핵심입니다.</p>
+<h2>숫자를 정직하게 읽기</h2>
+<p>저자 보고에 따르면 11개 단일 과제 평균 성공률은 초기 에이전트 코드 데이터 31.3%에서 큐레이션 후 98.0%로 올랐고, 특권 코드는 99.1%였습니다 [1][3]. 벤치마크의 공개 데이터와 레시피를 쓴 39.7%는 공개 데이터가 있는 9개 과제만의 평균입니다 [3]. 초록의 34.5%는 또 다른 집계입니다 [1]. 34.5와 39.7, 31.3은 분모가 다르므로 한 줄로 이어 비교하면 안 됩니다. 공정하게 비교하려면 분모가 같은 것끼리 봐야 합니다. 31.3%에서 98.0%로의 변화는 같은 11개 과제에서 초기 코드와 큐레이션 이후를 비교한 것으로, 논문의 핵심 주장입니다. 특권 코드 99.1%는 상한선입니다. 학생이 교사 수준까지 올라왔다는 주장입니다.</p>
+<p>조건도 함께 봐야 합니다. 단일 과제는 200개 held-out 장면, 멀티태스크는 과제당 50개 장면에서 평가했습니다 [3]. held-out 장면이긴 하지만 같은 분포 안에 있습니다. 과제당 한 번만 실행했기 때문에 에이전트 과정 자체에 운이 얼마나 섞였는지, 새 물체와 새 배치, 새 환경에서도 통하는지는 알 수 없습니다 [4]. 성공률은 시뮬레이션에서 나온 수치이며, 시뮬레이션에서 학습한 일부 정책이 실제 로봇에서도 zero-shot으로 동작했다는 주장은 세부 조건이 충분히 보고되지 않았습니다 [1]. 에이전트 루프의 총 비용도 예산 상한만 있을 뿐 과제별로 실제로 쓴 비용이 경제적인지는 알 수 없습니다.</p>
+<h2>앞선 연구와의 위치와 어디서 무너질까요</h2>
+<p>MimicGen이 사람 시연을 물체 중심 구간으로 잘라 새 장면에 옮겨 붙여 200개 시연에서 50,000개를 만들었다면 [7], 이 논문은 그 옮겨 붙이는 규칙 자체를 에이전트가 실패를 보면서 고쳐 씁니다. robomimic 연구가 오프라인 시연에서 무엇이 중요한가를 물었다면 [8], 이 논문은 그 중요한 것을 에이전트가 스스로 찾을 수 있는가를 묻습니다.</p>
+<p>벤치마크 자체의 한계도 겹쳐 있습니다. LIBERO 같은 벤치마크는 좋은 정책들 사이에서는 이미 포화에 가깝고, 평가 조건을 어떻게 잡느냐에 따라 성공률이 크게 흔들린다는 진단 연구가 있습니다 [10][11]. π0.5의 LIBERO 평균 97.5% 같은 수치는 모델 자체의 성능이라기보다 평가 설정이 만들어 낸 값일 수 있습니다 [11]. 98.0%도 같은 눈으로 봐야 합니다. 조건을 떼어 낸 채 숫자만 돌아다니게 해서는 안 된다는 뜻입니다.</p>
+<p>이 접근이 막히는 지점도 어느 정도 예측할 수 있습니다. 첫째, 특권 정보가 없는 곳입니다. 이 과정의 전제는 정답 상태를 읽는 교사를 코드로 쓸 수 있다는 것입니다. 시뮬레이션 밖에서는 접촉이 복잡하거나 물체가 변형되는 과제에서 교사 코드를 쓰는 일 자체가 병목이 됩니다. 에이전트가 고칠 수 있는 것은 코드로 표현할 수 있는 결함뿐입니다.</p>
+<p>둘째, 평가 분포에 대한 과적합입니다. 에이전트는 held-out 장면에서의 성공률을 최대한 높이려고 합니다. 이는 채점기 점수를 최적화하는 RLVR과 같은 구조입니다. RLVR은 정답 검사기나 실행 결과처럼 기계로 채점할 수 있는 보상을 최대화하도록 학습시키는 방식인데, 채점기가 실제 목표의 대리 지표일 뿐이면 모델은 목표보다 채점기의 빈틈을 파고들 수 있습니다. 여기서도 채점기는 같은 분포의 held-out 장면 성공률이라는 대리 지표입니다. 에이전트가 그 점수를 올리는 방향으로 데이터와 레시피를 고칠수록, 점수와 실제 세계에서 과제를 해내는 능력 사이의 간극이 벌어질 수 있습니다. 장면 분포가 좁으면 정책은 그 분포에만 맞춰지고 새 물체나 새 환경에서는 무너질 수 있습니다. 저자들도 이런 일반화는 검증하지 않았습니다 [4].</p>
+<p>셋째, 비용입니다. 이 과정은 학습과 평가를 반복하므로 GPU 예산을 계속 씁니다. 사람 데이터 엔지니어가 들이는 시간과 비교해 경제적인지는 검증되지 않았습니다. 예산 상한이 있다는 사실과 그 예산을 실무에서 감당할 수 있다는 주장은 다른 얘기입니다.</p>
+<p>그럼에도 이 논문이 중요한 이유는 방향을 보여 주기 때문입니다. 정책 아키텍처 경쟁, 예를 들어 π0.5냐 SmolVLA냐보다 데이터와 레시피를 손보는 일이 격차의 대부분을 설명할 수 있다는 것을 자동화된 과정으로 보여 줬습니다. 데이터 큐레이션이 에이전트의 일이 되면 사람의 판단은 성공 기준을 정하는 일, 평가 분포를 설계하는 일, 그리고 이 성공률이 실제 세계에서 무엇을 뜻하는지를 해석하는 일에 남습니다. 에이전트는 주어진 분포 안에서 최적화하고, 그 분포를 정하는 일은 사람에게 남습니다.</p>
+<h2>코드로 보는 큐레이션 루프</h2>
+<p>아래 코드는 지금 모델이 배울 수 있는 구간의 과제만 남기는 선택 과정을 보여 줍니다.</p>
+<pre><code class="language-python"># 후보 과제들: (이름, 학생 모델 성공률)
+tasks = [(&quot;쉬운 과제&quot;, 0.95), (&quot;적당한 과제&quot;, 0.55),
+         (&quot;어려운 과제&quot;, 0.25), (&quot;불가능한 과제&quot;, 0.02),
+         (&quot;깨진 과제&quot;, 0.0)]
+
+def select(tasks, lo=0.15, hi=0.85):
+    # 너무 쉽지도, 불가능하지도 않은 &#x27;배울 수 있는 구간&#x27;만 남긴다
+    return [name for name, rate in tasks if lo &lt;= rate &lt;= hi]
+
+print(&quot;남길 과제:&quot;, select(tasks))
+print(&quot;버릴 과제:&quot;, [n for n, _ in tasks if n not in select(tasks)])
+# 선택된 과제만 학습해서 오른다: 적당한 과제 0.55-&gt;0.95(졸업), 어려운 과제 0.25-&gt;0.65(유지)
+# 선택되지 않은 불가능·깨진 과제는 그대로다
+gain = {&quot;적당한 과제&quot;: 0.4, &quot;어려운 과제&quot;: 0.4}
+tasks = [(n, min(0.98, r + gain.get(n, 0))) for n, r in tasks]
+print(&quot;다음 바퀴 남길 과제:&quot;, select(tasks))
+
+# 루프: 선택 -&gt; 학습 -&gt; 성공률 재측정 -&gt; 구간이 이동 -&gt; 다시 선택
+</code></pre>
+<p>실행하면 남길 과제로 적당한 과제와 어려운 과제가 나오고, 버릴 과제로 쉬운 과제와 불가능한 과제, 깨진 과제가 나옵니다. 다음 바퀴 남길 과제는 어려운 과제만 남습니다. 데이터 큐레이션에서 핵심 판단은 좋은 데이터인가보다 지금 이 모델이 배울 수 있는 수준인가에 있습니다. 성공률 95%인 과제는 이미 아는 것이고 2%인 과제는 신호가 거의 없습니다. 둘 다 학습 시간만 잡아먹습니다. 에이전트에게 맡기는 부분은 이 구간을 판정하고 과제를 만드는 일이지만, 구간 기준 자체는 사람이 정해야 하는 설계상의 결정입니다. <code>lo</code>를 0.4로 올려 어려운 과제가 빠지면 무엇이 달라질지 생각해 보셔도 좋습니다.</p>
+<h2>퀴즈</h2>
+<ol>
+<li>39.7%와 98.0%를 직접 비교하면 왜 안 됩니까? 공정한 비교 쌍은 무엇입니까?</li>
+<li>성공한 시연이 배울 수 있는 시연이 아닌 예를 두 가지 들고, 각각 정책 학습에서 어떤 실패를 만드는지 설명해 보십시오.</li>
+<li>이 루프가 RLVR과 구조적으로 닮은 점과, 그 닮음이 만드는 위험을 말씀해 보십시오.</li>
+</ol>
+<p>(정답은 앱의 채점 기능에서 확인하실 수 있습니다. 무료 구간에서는 질문만 공개합니다.)</p>
+<h2>레퍼런스 (11개)</h2>
+<ol>
+<li>Zhu et al., <em>Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</em>, arXiv:2612.06252입니다. 핵심 논문이며 모든 핵심 수치의 출처입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.06252v1">https://arxiv.org/abs/2612.06252v1</a></li>
+<li>공식 코드 저장소 XinyueZhuXY/agentic-data-curation입니다. 코드와 체크포인트, 시연 공개 여부와 입출력 정의를 확인할 수 있습니다. <a target="_blank" rel="noopener" href="https://github.com/XinyueZhuXY/agentic-data-curation">https://github.com/XinyueZhuXY/agentic-data-curation</a></li>
+<li>PaperPeel의 논문 전문 정리입니다. 31.3에서 98.0으로의 변화, 39.7(9개 과제), 평가 장면 수 등 본문 수치를 대조할 수 있습니다. <a target="_blank" rel="noopener" href="https://www.paperpeel.com/paper/2612.06252">https://www.paperpeel.com/paper/2612.06252</a></li>
+<li>AI.info 논문 요약입니다. 과제당 1회 실행과 일반화 미검증 등 한계 지적을 대조할 수 있습니다. <a target="_blank" rel="noopener" href="https://ai.info/paper/agentic-data-curation-coding-agents-can-train-policies-to-privileged-2612.06252">https://ai.info/paper/agentic-data-curation-coding-agents-can-train-policies-to-privileged-2612.06252</a></li>
+<li>Ross, Gordon & Bagnell, <em>A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning</em> (DAgger), 2011입니다. covariate shift와 오차 누적의 원전입니다.</li>
+<li><em>Policy-Calibrated DAgger</em>입니다. DAgger 계열의 최근 변형과 covariate shift 논의를 대조할 수 있습니다. <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2609.30462">https://arxiv.org/pdf/2609.30462</a></li>
+<li>Mandlekar et al., <em>MimicGen</em>, CoRL 2023, arXiv:2310.17596입니다. 시연 이식으로 데이터를 늘리는 선행 접근입니다. <a target="_blank" rel="noopener" href="https://www.alphaxiv.org/abs/2310.17596v1">https://www.alphaxiv.org/abs/2310.17596v1</a></li>
+<li>Mandlekar et al., <em>What Matters in Learning from Offline Human Demonstrations for Robot Manipulation</em> (robomimic), CoRL 2021입니다. 데이터 품질이 정책 성능을 좌우한다는 근거입니다.</li>
+<li>Physical Intelligence, <em>π0.5</em>, arXiv:2504.16054입니다. 실험에 쓰인 VLA 정책의 원전입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2504.16054">https://arxiv.org/abs/2504.16054</a></li>
+<li><em>Success Rates Are Not Model Properties: Controlled Diagnostics for VLA Evaluation</em>입니다. 평가 조건이 성공률을 흔든다는 진단입니다. <a target="_blank" rel="noopener" href="https://thelatestinai.com/papers/2611.38676">https://thelatestinai.com/papers/2611.38676</a></li>
+<li>LeRobot LIBERO 문서입니다. π0.5 LIBERO 97.5% 재현 수치와 벤치마크 포화 맥락을 담고 있습니다. <a target="_blank" rel="noopener" href="https://huggingface.co/docs/lerobot/v0.6.1/libero">https://huggingface.co/docs/lerobot/v0.6.1/libero</a></li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>이 에피소드가 당신의 연구·프로젝트와 만나는 지점, 다음에 읽을 것, 던져볼 질문이 여기에 개인화되어 나타납니다.</p><p>프로필의 주제와 목표에 맞춰 연결이 달라집니다.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[개인화 구간] 내 연구와의 연결</strong><span>프로필을 채우면 열립니다</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">대기자 등록하고 열기</a></div></div>
+</article>
+<div class="prevnext"><a href="ep01.html">← 이전 EP.01. Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법</a><span></span></div>
+</main>
+<footer><h2>전체 에피소드</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법</a></li>
+<li><a href="ep02.html">EP.02. JEPA를 풀었다는 주장, 당신은 신뢰하나요?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA는 사실 SVD였다&quot;는 해석과 collapse의 수렴</a></li>
+<li><a href="ep04.html">EP.04. LLM이 비디오 디퓨전을 대체할까: 코드는 구조를, 디퓨전은 priors를</a></li>
+<li><a href="ep05.html">EP.05. 3DGS에 물리를 얹으면 왜 안 됩니까: 사진이 정하지 못하는 영공간</a></li>
+<li><a href="ep06.html">EP.06. 붕괴의 계보: JEPA는 왜 자꾸 무너지는가</a></li>
+<li><a href="ep07.html">EP.07. 에이전트에게 맡길수록 판단은 어디에 남는가</a></li>
+<li><a href="ep08.html">EP.08. LLM 포스트트레이닝 지도: SFT에서 RL까지</a></li>
+<li><a href="ep09.html">EP.09. 데이터 큐레이션을 에이전트에게 맡기면</a></li>
+<li><a href="ep10.html">EP.10. 월드모델 다섯 파벌: 정의가 다르면 평가도 다릅니다</a></li>
+<li><a href="ep11.html">EP.11. 인기 1위 스킬이 악성코드였습니다: 에이전트 공급망 보안</a></li>
+<li><a href="ep12.html">EP.12. 검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장</a></li>
+<li><a href="ep13.html">EP.13. AI가 새 수학 언어를 만들었습니까: 산술 텐서 기하와 형식 검증</a></li>
+<li><a href="ep14.html">EP.14. GitHub에 공개됐습니다: &quot;JEPA를 풀었다&quot;는 주장, 체크리스트로 다시 보기</a></li>
+</ul><p><a href="./">X University</a></p></footer>
+</body></html>

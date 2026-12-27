@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision Models: Stop Making an LLM Do Every Judgment in Text | X University</title>
+<meta name="description" content="Speaking and judging are different jobs, and an agent could split them. The whole idea rests on whether you can trust the probabilities that come out.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/en/ep01.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep01.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep01.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep01.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="Decision Models: Stop Making an LLM Do Every Judgment in Text">
+<meta property="og:description" content="Speaking and judging are different jobs, and an agent could split them. The whole idea rests on whether you can trust the probabilities that come out.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/en/ep01.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep01-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Decision Models: Stop Making an LLM Do Every Judgment in Text", "description": "Speaking and judging are different jobs, and an agent could split them. The whole idea rests on whether you can trust the probabilities that come out.", "inLanguage": "en", "image": "https://2seungeun.github.io/x-university/ep01-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/en/ep01.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="../"><img src="../logo.webp" alt="X University">X University</a>
+<a class="lang" href="../ep01.html">KO</a></div></nav>
+<main>
+<p class="meta">EP.01 · Data Selection · About 15 min · Agents · Model Architecture · Data Curation</p>
+<h1>Decision Models: Stop Making an LLM Do Every Judgment in Text</h1>
+<p class="lead">Speaking and judging are different jobs, and an agent could split them. The whole idea rests on whether you can trust the probabilities that come out.</p>
+<article>
+<p>Inside an agent, speaking and judging are different jobs, and some people now want to split them. Whether the split helps comes down to one thing: can you trust the probabilities the model gives you? An accuracy table tells you less than a probability you can put a threshold on. When the model says 0.9, are roughly 90% of those cases actually right?</p>
+<p><strong>Three lines for first-time readers</strong></p>
+<p>Agents today hand even small calls to an LLM — routing, policy checks, picking a tool — and make it answer in sentences, which the code then has to parse back into something usable. It is a bit like asking a novelist to read a receipt when a calculator is sitting right there. A decision model skips the sentences. You give it a state and a set of questions, and in a single forward pass it returns a probability for each option. That makes it cheap and fast, and you can threshold its answers. But if those probabilities do not line up with how often it is actually right, none of that buys you much.</p>
+<p><img alt="EP01 figure: concept diagram of calibration and thresholds" src="../ep01-figure.png" /> <em>Figure: a concept diagram drawn for this episode. On the left, how to read a reliability diagram; on the right, a coverage–selective risk curve. This is not measured data.</em></p>
+<p>Cameron R. Wolfe's Deep Learning Focus post (2026-12-14) groups Jev, Kev, Mammoth, Nimble, and a few others together as decision models. Baseten's Base Labs has released mammoth-1 (27B, post-trained from Qwen3.5-27B) and elephant-1 (9B). The training set is reported as 6.21 million decision examples: 58.3% core judgment, 16.1% safety and abstention, 16.1% judging and specialist domains, and 9.5% public data, trained for 1 epoch on 72×GB300. The input puts a shared prefix first — the system prompt and the state — and then attaches a suffix for each question. The probabilities are read off the hidden state at each question's option-letter token, so the model is reading more than it is generating.</p>
+<p>Mammoth-1 is reported at 71.24 on the Jev Decision Index 0.4, ranking 1st among 208 models, with speeds up to roughly 10× faster than reasoning models. Those are vendor-reported numbers. TypeSafe, a competitor, runs the Jev index, and it uses a public split; nobody has confirmed an independent reproduction. Rankings have also been reported to shift a lot with the index version (0.4.1, Full). Two questions are still open: do the probabilities stay calibrated on real production traffic, and does judgment learned from synthetic data hold up when the distribution shifts? Until someone checks, "decision model" could turn out to be mostly a marketing label.</p>
+<h2>What the proposal says</h2>
+<p>Wolfe's post (2026-12-14) walks through the interface, the mechanism, the data curation loop, a map of the models, and where the approach should and should not be used.</p>
+<p>The input splits into <strong>State</strong>, the shared context being judged, and <strong>Questions</strong>, which the model answers about that state independently and in parallel. The state can be text, JSON, or a document. Questions come in three formats.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th><th>Example</th><th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choice</td>
+<td>Which team should this go to?</td>
+<td>A probability for each option, with a confidence</td>
+</tr>
+<tr>
+<td>Noul</td>
+<td>Does this violate policy?</td>
+<td>The probability of True</td>
+</tr>
+<tr>
+<td>Score</td>
+<td>How would you rate the quality?</td>
+<td>Probabilities over ordered levels, plus a weighted-average score</td>
+</tr>
+</tbody>
+</table>
+<p>Adding questions barely slows the response down, so the advice is to throw in everything you might need at once and throw away the answers you end up not using. Jev's response times are reported in the 70–500ms range. When the probability comes back low, you escalate to a person or a bigger LLM.</p>
+<p>Mammoth-1 (27B) and Elephant-1 (9B) are built on Qwen3.5. There is no new classification head. Each option gets a single-token code (A, B, C…), and the model takes a softmax over just those tokens in the existing language modeling head's logits. A probability distribution comes out in one step, with no autoregressive decoding. In the attention pattern, the prefix (the state) attends only to itself, while each suffix (a question and its options) attends to the prefix and to the other suffixes. So the state gets encoded once and reused across questions, and the options are encoded in view of each other. Training uses cross-entropy plus a <strong>Brier score</strong>, which pushes the probabilities to match the actual frequency of correct answers, not just to pick the right one.</p>
+<p>The performance comes from the data curation loop, not the architecture. To build the final mix of about 6.21 million examples, the team evaluates the current model, finds where it is weak, and has agents generate synthetic data aimed at those gaps. A pool of teacher models and a panel of judge models verify the labels, ambiguous examples get dropped, and an independent agent checks the questions for shortcuts. Then a small model runs ablations to decide what goes into the next mix, and the loop repeats. Evaluation results decide what data comes next. Testing a new data mix on a small model first is a cheap way to find out whether it helps before you spend a large training run on it.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th><th>What it is</th><th>What to look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jev</td>
+<td>The model that introduced the System One idea; closed</td>
+<td>The interface, and the price and latency claims</td>
+</tr>
+<tr>
+<td>Mammoth-1 / Elephant-1</td>
+<td>Qwen3.5-based 27B/9B, with block-bidirectional attention</td>
+<td>The data loop and the calibration</td>
+</tr>
+<tr>
+<td>Bison-1 / Groundhog-1</td>
+<td>Gemma-4-based, takes multimodal input</td>
+<td>How much of the training uses soft labels, and the Brier score</td>
+</tr>
+<tr>
+<td>Bespoke Nimble</td>
+<td>Qwen3.5-9B, an open recipe trained in a single day</td>
+<td>A reasonable starting point if you want to build your own</td>
+</tr>
+<tr>
+<td>Kev</td>
+<td>A 0.8B–27B family, with data and code released under Apache 2.0</td>
+<td>State KV cache reuse</td>
+</tr>
+</tbody>
+</table>
+<p>It fits routing, tool selection, policy and safety checks, classification, rubric-based evaluation, and any middle step where a probability threshold decides what runs automatically and what gets escalated. The model can be sensitive to the order of the options and how they are phrased, so training needs order shuffling and format augmentation. And a claim that the confidence is calibrated has to be checked again in each new domain. If nobody teaches the model to abstain — to say it does not know when it does not know — it can hand you a plausible-looking probability and still be wrong. Anything that needs free-form reasoning or generation stays with the LLM.</p>
+<h2>The problem with a text interface</h2>
+<p>LLMs were built to produce text for people to read. Inside an agent, though, the thing consuming the judgment is code. Code wants to know whether a request violates policy, and with what probability. If you leave that to an LLM, you pay for token-by-token decoding, you parse and validate the output, and you live with the risk that the format breaks. The bigger problem is that the model never gives you a number for its own confidence that you can rely on. A model that writes "I am certain" and a model that is actually right 90% of the time are not the same thing.</p>
+<p>A decision model is one attempt to fix that. The options are fixed, so there is nothing to parse. Nothing is generated, so it is cheap. And because you get a probability distribution, you can set a threshold: handle the confident cases automatically, send the rest to a large model or a person — as long as the probability deserves that trust. TypeSafe's Jev has the same shape, with three primitives: choice (one of the options, with probabilities), score (an ordered grade), and noul (a yes/no probability). The System One name comes from Kahneman's fast, intuitive system.</p>
+<p>Mammoth labels each question's options with letters (A, B, C…) and normalizes the logits at those positions into probabilities. When there are many questions, they share the state prefix, so the input does not grow in proportion to the number of questions. In the full-attention layers, a block-bidirectional mask lets the questions see the state in both directions, and that was reported to work better than causal attention. Judging means looking at the whole thing and classifying it, so forcing the model to read strictly left to right gets in the way. This is old common sense, really — it is why classification models used encoders. What is new here is less a whole new category than a way of using what LLMs already represent, closer to putting a classification head on them.</p>
+<h2>Probabilities and thresholds</h2>
+<p>The left side of the figure carries most of this episode. Calibration is a simple promise: gather every case where the model said 0.9, and about 90% of them should be correct. Guo et al. (2017) showed that as modern neural networks got more accurate, their calibration got worse. In one of their examples, temperature scaling alone took ECE from 16.53% down to 1.26% on a CIFAR-100 ResNet-110. How trustworthy the probabilities are has to be measured separately from accuracy, and fixed separately too.</p>
+<p>When a decision model says it was trained to be calibrated, ask: calibrated on which distribution? A model trained on synthetic data may keep its promise on synthetic data and break it in the tail of real traffic, where the rare and ambiguous cases collect. It also matters whether abstaining is an option at all. That 16.1% of Mammoth's data covers safety and abstention is a good sign, because being able to say "I don't know" is part of calibration. Then there is the question of who sets the threshold. Look at the right side of the figure: as coverage goes up — the share of cases handled automatically — selective risk, the error rate among those cases, climbs faster and faster. The right threshold comes from the cost ratio, not from accuracy. Chow's reject rule (1970) says that if an error costs k times as much as abstaining, you should answer only when the probability is at least k/(k+1). An error that costs 9 times as much as abstaining means a threshold of 0.9. Picking a number like "automate above 0.8" without doing this arithmetic means you set the threshold without knowing what your mistakes cost.</p>
+<h2>What 6.21 million synthetic examples mean</h2>
+<p>The part of the Mammoth post most worth watching is the data ablation. Mix 1, made of synthetic tasks whose answers a deterministic program can compute (254,000 examples), scored 45.5 on the Jev index. Mix 2 (662,000 examples) added public decision data and rose to 54.3. The reported finding is that how much data you use, and how you mix it, is what drives performance. A launch summary also claimed that expanding the data 16× contributed about 20 points and refinement about 8 points. Those are vendor claims; nobody independent has verified them.</p>
+<p>Synthetic judgment data is cheapest to produce when a program can compute the answer: prompt-injection detection, format checks, rule-based routing. The hard judgments in real work involve taste, context, and expert opinion, where the answer does not reduce to a program. Train on synthetic data and you risk a model that is strong exactly where answers are checkable, and elsewhere just produces probabilities that look reasonable. The LLM-as-judge literature ran into the same thing. Zheng et al. (2023) measured position bias, verbosity bias, and self-preference even in strong LLM judges. Using a decision model as the judge does not make those biases go away just because the text is gone. They come back wearing a probability, which makes them look more trustworthy than they are.</p>
+<p>Model collapse is worth keeping in mind here too. Shumailov et al. (Nature 2024) showed that training repeatedly on model-generated data erases the tails of the distribution first. If one model's judgments label the synthetic data that trains the next decision model, whatever the first model missed can harden into ground truth. Later work shows that mixing in real data softens this, but the ratio of real to synthetic, and where the data came from, still decide the quality.</p>
+<h2>Where will it break?</h2>
+<p>When the distribution shifts, the probabilities go first. Watching accuracy alone will not show you a calibration collapse. It also does not help that the index is run inside the same ecosystem as the model claiming first place on it, and rankings have already been seen to wobble when the version changes.</p>
+<p>If the options are carved up badly, the model is only ever confident within the choices it was given. A choice with no "neither of these" option can force a wrong answer. And with no text coming out, there is nothing to audit: in a regulatory review or a dispute, a bare probability of 0.93 may not be enough. Chaining makes it worse. If an agent makes 20 judgments in a row at 95% accuracy each, the whole run succeeds 0.95^20 of the time, about 36%. The cheaper decision models get, the more tempting it becomes to slice judgments finer and finer.</p>
+<h2>Conditions to check going forward</h2>
+<p>For decision models to hold up as a category, a few things need to appear: a public benchmark that third parties can reproduce, calibration curves, and coverage–risk curves measured on real traffic. The provenance of the synthetic data and the share of real data in the mix should be disclosed too. Until then, the honest description is a fast classifier with a well-designed interface — which is already plenty useful. The diagnosis behind it is right: making an LLM do every judgment in text is wasteful. Cutting that waste and making the judgments trustworthy are still two separate problems.</p>
+<p>Before the quiz, one more pass over reading calibration by bucket. Gather 1,000 cases where the model said probability 0.8. If the promise holds, about 800 of them are correct. If only 600 are, that bucket is overconfident: the nominal error rate is 20%, but in reality 40% are wrong. Thresholds have to be set against the real error rate, because a threshold placed in an overconfident bucket lets more errors through automatically than you planned. Chow's rule sets the threshold from the cost ratio: if an error costs k times as much as abstaining, the threshold is k/(k+1), which for k=9 is 0.9. That formula only works when the probabilities are calibrated.</p>
+<h2>Code walkthrough: how to threshold a probability</h2>
+<pre><code class="language-python"># Probabilities returned by the decision model (with whether each was correct)
+samples = [(0.95, True), (0.92, True), (0.91, False), (0.88, True),
+           (0.85, False), (0.70, True), (0.62, False), (0.55, True)]
+
+def route(p, threshold=0.90):
+    return &quot;auto-handle&quot; if p &gt;= threshold else &quot;escalate to human/large model&quot;
+
+auto = [(p, ok) for p, ok in samples if p &gt;= 0.90]
+print(&quot;auto-handled share:&quot;, len(auto) / len(samples))          # coverage
+print(&quot;error rate among auto-handled:&quot;, 1 - sum(ok for _, ok in auto) / len(auto))
+
+# Calibration check: among cases claimed at 0.9 or above, the share actually correct
+claimed = sum(p for p, _ in auto) / len(auto)
+actual = sum(ok for _, ok in auto) / len(auto)
+print(f&quot;mean claimed probability {claimed:.2f} vs actual accuracy {actual:.2f}&quot;)
+</code></pre>
+<p>Run it and you get an auto-handled share of 0.375, an error rate among auto-handled cases of about 0.333, a mean claimed probability of 0.93, and an actual accuracy of 0.67. <code>route</code> is the interface this episode is about: because the model returns a probability instead of text, one threshold splits auto-handling from escalation. Move the threshold and coverage (the auto-handled share) and the error rate move in opposite directions; you cannot have both. The last lines check calibration. If the claimed probability and the actual accuracy have drifted apart, even a carefully chosen threshold does you no good.</p>
+<p>Try <code>threshold</code> at 0.80 and at 0.95, and watch how coverage and the error rate trade off.</p>
+<h2>Quiz</h2>
+<ol>
+<li>Of 1,000 cases where the model answered with probability 0.9, only 710 were correct. What goes wrong if you set auto-handling at a threshold of 0.85? Look at the left side of the figure.</li>
+<li>An error costs 4 times as much as abstaining (handing off to a human). What threshold does Chow's rule give you, and what do you have to assume about the probabilities to use it?</li>
+<li>A decision model trained only on synthetic data meets real traffic. Where does it break first, and why would an accuracy dashboard not show it?</li>
+</ol>
+<details><summary>Answer direction</summary>
+<ol>
+<li>The model is overconfident, so the threshold lets errors through automatically at a much higher rate than intended. Fix the calibration first. 2. 4/5=0.8, and it assumes the probabilities are calibrated. 3. In the tail of the distribution, among rare and ambiguous cases. Average accuracy is dominated by common cases, so the collapse in the tail stays hidden.</li>
+</ol>
+</details>
+<h2>References</h2>
+<p><strong>Starting point</strong></p>
+<ol>
+<li>Cameron R. Wolfe, "Decision Models: Jev, Kev, Mammoth, Nimble, and More", Deep Learning Focus, 2026-12-14 — where this episode starts. <a target="_blank" rel="noopener" href="https://cameronrwolfe.substack.com/p/decision-models">https://cameronrwolfe.substack.com/p/decision-models</a></li>
+</ol>
+<p><strong>Official materials</strong></p>
+<ol>
+<li>Base Labs (Baseten), "Mammoth-1 and Elephant-1: Frontier Decision Models" — the primary source on the architecture and the data ablation. <a target="_blank" rel="noopener" href="https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models">https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models</a></li>
+<li>baselabs/mammoth-1 model card (Hugging Face) — data composition, training recipe, and license. <a target="_blank" rel="noopener" href="https://huggingface.co/baselabs/mammoth-1/blob/main/README.md">https://huggingface.co/baselabs/mammoth-1/blob/main/README.md</a></li>
+</ol>
+<p><strong>Key papers</strong></p>
+<ol>
+<li>Guo et al., "On Calibration of Modern Neural Networks", ICML 2017 — the classic result that probability quality is separate from accuracy. <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1706.04599v2">https://arxiv.org/pdf/1706.04599v2</a></li>
+<li>Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023 — measured the biases of LLM judges. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2306.05685?context=cs.AI">https://arxiv.org/abs/2306.05685?context=cs.AI</a></li>
+<li>Franc et al., "Optimal Strategies for Reject Option Classifiers", JMLR 2023 — the theory behind abstention thresholds. <a target="_blank" rel="noopener" href="https://www.jmlr.org/papers/volume24/21-0048/21-0048.pdf">https://www.jmlr.org/papers/volume24/21-0048/21-0048.pdf</a></li>
+<li>Shumailov et al., model collapse (Nature 2024) explainer — how synthetic-data recursion eats the tails. <a target="_blank" rel="noopener" href="https://frontierdatareview.com/guides/model-collapse">https://frontierdatareview.com/guides/model-collapse</a></li>
+</ol>
+<p><strong>Dissenting views and limitations</strong></p>
+<ol>
+<li>explainx.ai, "Mammoth-1: #1 on Jev Index? What Checks Out" — separates vendor claims from verified facts. <a target="_blank" rel="noopener" href="https://explainx.ai/blog/base-labs-mammoth-1-elephant-1-open-decision-models-baseten-jev-index-claimed-vs-verified-2026">https://explainx.ai/blog/base-labs-mammoth-1-elephant-1-open-decision-models-baseten-jev-index-claimed-vs-verified-2026</a></li>
+<li>systemonemodels.org, mammoth-1 entry — notes that rankings move with the index version. <a target="_blank" rel="noopener" href="https://systemonemodels.org/models/mammoth-1/">https://systemonemodels.org/models/mammoth-1/</a></li>
+</ol>
+<p><strong>Code</strong></p>
+<ol>
+<li>mammoth-1 self-hosting (setup.sh / OneJev runtime in the model card) — run it yourself and look at the probabilities. <a target="_blank" rel="noopener" href="https://huggingface.co/baselabs/mammoth-1/blob/main/README.md">https://huggingface.co/baselabs/mammoth-1/blob/main/README.md</a></li>
+</ol>
+<p><strong>Supplementary materials</strong></p>
+<ol>
+<li>AICoder, summary of Baseten's open-source announcement — for cross-checking price and access routes. <a target="_blank" rel="noopener" href="https://aicoder.com/news/news-20261022-baseten-base-labs-mammoth-1-elephant-1-open-decision-models">https://aicoder.com/news/news-20261022-baseten-base-labs-mammoth-1-elephant-1-open-decision-models</a></li>
+<li>Jev (TypeSafe) primitives explainer — compares the choice, score, and noul interfaces. <a target="_blank" rel="noopener" href="https://guzli.com/blog/jev-typesafe-ai-use-cases/">https://guzli.com/blog/jev-typesafe-ai-use-cases/</a></li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>Where this episode meets your research and projects, what to read next, and questions to throw at it will appear here, personalized.</p><p>The connections change with the topics and goals in your profile.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[Personalized section] Connection to my research</strong><span>Fill in your profile to unlock</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">Join the waitlist to unlock</a></div></div>
+</article>
+<div class="prevnext"><span></span><a href="ep09.html">Next → EP.09. Leaving Data Curation to an Agent</a></div>
+</main>
+<footer><h2>All episodes</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: Stop Making an LLM Do Every Judgment in Text</a></li>
+<li><a href="ep02.html">EP.02. Someone Says They&#x27;ve Solved JEPA — Should You Believe It?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA Was Really SVD&quot; — and Collapse as Convergence</a></li>
+<li><a href="ep04.html">EP.04. Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors</a></li>
+<li><a href="ep05.html">EP.05. Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open</a></li>
+<li><a href="ep06.html">EP.06. Why JEPA Keeps Collapsing: A Genealogy of Blocking the Easy Answer</a></li>
+<li><a href="ep07.html">EP.07. When Handing Work to a Coding Agent Becomes Handing Over Judgment</a></li>
+<li><a href="ep08.html">EP.08. LLM Post-Training, Mapped: SFT, Preference Learning, and RL</a></li>
+<li><a href="ep09.html">EP.09. Leaving Data Curation to an Agent</a></li>
+<li><a href="ep10.html">EP.10. Five World-Model Camps, Five Different Scorecards</a></li>
+<li><a href="ep11.html">EP.11. The Top-Ranked Skill Was Malware: Agent Supply-Chain Security</a></li>
+<li><a href="ep12.html">EP.12. GPT-Ada: RL Wherever Results Can Be Checked</a></li>
+<li><a href="ep13.html">EP.13. Did AI Create a New Mathematical Language? Arithmetic Tensor Geometry and Formal Verification</a></li>
+<li><a href="ep14.html">EP.14. Now on GitHub: Checking the &quot;We Solved JEPA&quot; Claim Against Our Checklist</a></li>
+</ul><p><a href="../">X University</a></p></footer>
+</body></html>

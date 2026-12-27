@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-Ada: RL Wherever Results Can Be Checked | X University</title>
+<meta name="description" content="Wherever results can be scored and fixed, reinforcement learning has a way in.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/en/ep12.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep12.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep12.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep12.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="GPT-Ada: RL Wherever Results Can Be Checked">
+<meta property="og:description" content="Wherever results can be scored and fixed, reinforcement learning has a way in.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/en/ep12.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep12-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GPT-Ada: RL Wherever Results Can Be Checked", "description": "Wherever results can be scored and fixed, reinforcement learning has a way in.", "inLanguage": "en", "image": "https://2seungeun.github.io/x-university/ep12-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/en/ep12.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="../"><img src="../logo.webp" alt="X University">X University</a>
+<a class="lang" href="../ep12.html">KO</a></div></nav>
+<main>
+<p class="meta">EP.12 · LLM · Agents · About 8 min · RL · Agents · Robotics · Physical AI</p>
+<h1>GPT-Ada: RL Wherever Results Can Be Checked</h1>
+<p class="lead">Wherever results can be scored and fixed, reinforcement learning has a way in.</p>
+<article>
+<p><img alt="EP12 figure" src="../ep12-figure.png" /></p>
+<p>The GPT-Ada announcement leads with numbers, and the numbers are eye-catching. This episode looks past them at how results like those get produced. Underneath sits a simple loop: score an attempt in simulation, fix what failed, score it again. The claim here is that this loop can be installed anywhere a scorer exists.</p>
+<p>Reinforcement learning (RL) earns its keep in a specific way. Given a scorer, it pushes a model to do more often the things it can already do sometimes. Feed it a broken scorer and the model heads the wrong way, faster.</p>
+<p>Some vocabulary before going further. A verifiable reward comes from a program checking whether an answer is right or wrong, mechanically, instead of a person judging that it "looks good." RLVR means training a model with reinforcement learning where that check supplies the reward. Studying for an auto-graded exam is the right picture, as opposed to studying for a teacher's praise. Accurate grading builds real skill. A wrong answer key teaches wrong answers, thoroughly.</p>
+<h2>What OpenAI announced</h2>
+<p>On 2026-12-21, OpenAI announced Voyager, a program that gives a small number of partner companies and research institutions early access to AI capabilities still under development. GPT-Ada is the first model in it, named after Ada Lovelace [1]. The official announcement lists the application areas: chip design, kernel optimization, software engineering, animation and game development, robotics, physical engineering, forecasting and quant research, cosmology, and particle physics [1].</p>
+<p>OpenAI shared early results alongside the announcement. A "Voyager model" took a written spec, designed a RISC-V core, wrote the implementation code, and booted Linux on that core in simulation. A GPT-Ada agent raised the throughput of GPT-6.3 Astra in Codex by more than 30% at similar latency. Another "Voyager model" built a Blender rally car scene from a written description. GPT-Ada controlled robots on household and manufacturing tasks, reportedly including tasks and objects absent from training. And 2 games — CRITTERZ, a playable 3D world, and Bite Size Town in Unreal Engine — came together in 2 weeks [1]. Notice the wording in two of these: the RISC-V and Blender results credit a "Voyager model," with GPT-Ada's name nowhere in sight.</p>
+<p>The official physics page [2] introduces two preprints. De Luca, Silverstein, and Torroba say that, working with GPT-Ada, they built the simplest model so far that undergoes stable accelerating expansion in M-theory, with Casimir forces, stability checks, and numerical computation doing the heavy lifting. Nathaniel Craig presented a construction that simulates the Standard Model on a spatial lattice with continuous time, and says GPT-Ada gave a proof, at the level of principle, that unwanted opposite-handedness partner particles can be blocked [2].</p>
+<p>Reporting and the official announcement diverge in places worth keeping separate. The 9.3% drag reduction for the Mazda CX-5 is a simulation figure, attributed in reporting to a "Voyager candidate model" rather than to GPT-Ada itself [14][15]. It appears on neither of the two official pages checked [1][2]. The robot figure of 50 tasks and the piano anecdote — 12 of 59 notes wrong, then all of them right within 20 minutes — likewise come from reporting [14][15]. The official announcement [1] gives no task counts or scores for the robots; it says only "household and manufacturing tasks, tasks and objects seen for the first time." How GPT-Ada was trained, whether RLVR played a role, and which scorers in what proportions, all go unmentioned. Whether the simulated drag reduction would show up on a real car, and whether the physics preprints have passed peer review, remain unconfirmed. The official page [2] itself says "preprint" and "proof of principle."</p>
+<h2>What Voyager actually opens up</h2>
+<p>Voyager resembles a partnership program more than a model release. A small number of organizations get access to capabilities still under development, OpenAI works alongside them, and some capabilities get built specifically for a given partnership. Access depends on the problem an organization is trying to solve and the capabilities that problem needs. Deployment is iterative by design, and what OpenAI learns with partners feeds into models released to everyone, faster [1].</p>
+<p>The interfaces vary by case, but the shape repeats. A natural-language document goes in — a written spec, a written description — and something runnable and inspectable comes out. The RISC-V case runs from spec to core design and implementation code, checked by booting Linux in simulation. The Codex case shows up as a measurement: GPT-6.3 Astra's throughput up more than 30% at similar latency. Blender goes from description to scene, robotics from model to a physical robot under control, and the games get reported in time and count, 2 in 2 weeks [1].</p>
+<p>Physics looks more like collaboration. The physicists designed stability checks — nudge the dimensions slightly and see whether things settle back — and ran the numerical computations, while the model combined ideas that several research groups had accumulated over decades. In Craig's case, GPT-Ada produced a proof that something is "possible in principle," after which the work reportedly moved to execution alongside OpenAI models [2]. Nobody here is describing an autonomous researcher. The pattern is people and a model producing intermediate results that can be checked: a boot, a throughput number, a proof, a calculation.</p>
+<p>What training produced these results, the announcement does not say. The rest of this episode reads the news through the RLVR and GRPO literature — a lens for thinking about it, with no claim that GPT-Ada was trained that way.</p>
+<h2>Why the scorer becomes the bottleneck</h2>
+<p>RL training signals eventually collapse into a single reward. Policy gradient raises the probability of actions that earned high reward and lowers the probability of actions that earned low reward. Get the reward wrong and the direction of learning is wrong too. A bigger model then travels that wrong direction faster, and with more confidence.</p>
+<p>Scorer design therefore matters more than model size in RLVR. Tülu 3 coined the term for exactly this swap: keep the RLHF structure, replace the learned reward model with a verification function [3]. That function extracts the answer, checks the format, then compares against the correct answer or runs tests. Correct earns a reward; wrong earns 0.</p>
+<p>Scorers come in kinds, and each kind fails differently. Comparing a final answer, as with math problems, is precise, yet a right answer reached through broken reasoning still passes — lucky guesses get reinforced along with real skill. Executing something, through code tests or simulation, reveals actual behavior, but any gap in the tests becomes something the model learns to exploit; a simulator used as scorer lets the model optimize the simulator's quirks right alongside reality. Process rewards score each step instead of the final answer. Lightman et al. found process supervision ahead of outcome supervision on MATH, 78.2% to 72.4% [4], though labeling every step costs dearly — PRM800K took 800,000 human labels. Learned judges, meaning LLM judges and rubrics, extend scoring into areas nothing else can grade. The precision implied by "verifiable" evaporates at that point, and the judge's biases become the reward.</p>
+<p>Mapped onto the GPT-Ada cases, chips, kernels, and aerodynamics sit near the execution end, robots somewhere between execution and process scoring, and the piano anecdote close to human coaching. Lumping all of it under "RL does it all" erases distinctions that decide whether the loop works.</p>
+<h2>GRPO, with actual numbers</h2>
+<p>RLVR and GRPO operate at different layers. RLVR concerns where the reward comes from; GRPO concerns how the model updates once it has one [3][5]. Tülu 3 ran RLVR with PPO, DeepSeek-R1 with GRPO [3][6].</p>
+<p>GRPO (DeepSeekMath, 2024) drops the critic model and judges each sample against other samples drawn for the same problem [5]. Say 8 answers come back and 3 are correct — the left side of the figure works through this case. Correct answers score 1, wrong ones 0, so the group mean is 0.375 and the standard deviation 0.484. A correct answer's advantage works out to (1 − 0.375) / 0.484 = +1.29; a wrong answer's is (0 − 0.375) / 0.484 = −0.77. Token probabilities shift accordingly, up for the correct answers, down for the wrong ones.</p>
+<p>Two problems surface. First, unanimous groups teach nothing. With all 8 answers wrong, rewards are [0,0,0,0,0,0,0,0], the group mean is 0 and the standard deviation is 0, and advantage — (reward − mean)/standard deviation — has a numerator of 0 and nothing to divide by. Implementations handle this by setting the group's advantages all to 0. All-correct groups mirror the situation, mean 1 and standard deviation 0. GRPO learns from contrast within a group, so without a mix of right and wrong there is no signal about which token probabilities to raise or lower. Problems that are too easy or too hard just burn GPUs. DAPO's dynamic sampling addressed precisely this, discarding unanimous groups and filling batches with mixed ones [7].</p>
+<p>Normalization creates the second problem. Dividing by the standard deviation makes gradient size depend on problem difficulty. Dividing by response length dilutes the per-token penalty as a wrong answer grows longer. Dr. GRPO identified these as difficulty bias and a "wrong answers get longer" bias, and removed both normalizations [8]. Some of the lengthening responses seen in R1-Zero may trace back to this bias rather than to deeper reasoning. So when news says RL made a model think longer, it is worth asking whether capability grew, or whether an optimization quirk is doing the talking.</p>
+<h2>Does RLVR create new capability?</h2>
+<p>This is where the field genuinely disagrees. The right side of the figure sketches the debate conceptually; it plots no measured curve.</p>
+<p>DeepSeek-R1-Zero applied RL with rule-based rewards alone to a base model, no SFT, and long reasoning emerged [6]. That result anchors the claim that RL creates new capability.</p>
+<p>Measuring the claim needs one term. pass@k is the probability that at least one of k samples of the same problem comes out correct. pass@1 captures single-attempt accuracy — right on the first draw — while pass@256 captures reach: how far the model's sampling distribution extends across 256 draws. One asks how often the model gets it right. The other asks whether it can get there at all.</p>
+<p>Yue et al. (NeurIPS 2025) measured at large k and watched the picture flip [9]. At k=1 the RLVR model beats the base model; at large k the base model pulls ahead. Their reading: the reasoning paths RLVR appears to create already lived inside the base model's sampling distribution. RL raised the probability of rewarded paths, lifting sampling efficiency (pass@1) while narrowing the reachable range (pass@large k). Probability mass concentrates on a few paths, first-try accuracy climbs, and rare correct paths get pushed out of the distribution. Distillation, which imports patterns from a teacher model, genuinely widens the range. Current RLVR, on this evidence, does not.</p>
+<p>That distinction sharpens the GPT-Ada robot news into a concrete question. Did behavior that used to succeed occasionally start succeeding reliably, or did behavior the model could never reach before suddenly appear? Public information cannot settle it. Being able to ask the question at all, though, means the episode has done its job.</p>
+<h2>When the scorer is wrong</h2>
+<p>A scorer that passes wrong answers does damage well beyond noise. Moya et al. showed that under a fixed imperfect scorer, reward can climb while accuracy falls, and that training-time observables alone cannot even reveal the passed errors [10]. Catching them takes a separate audit and additional feedback, applied selectively.</p>
+<p>Zhou et al. found a longer shadow. A model trained against a biased scorer can recover its accuracy when retrained on correct data, yet keeps a susceptibility that collapses it again when biased RL returns [11]. Outward performance hides this completely. You have to measure how the model learns to see it.</p>
+<p>Cui & Wang offer a practical screening rule. Hacking depends on the relationship between two rates: how often the scorer passes wrong answers, and how often the policy actually solves problems [12]. The same unit test holds firm on problems the policy can solve and gets hacked on problems it cannot.</p>
+<p>For a simulation scorer, the error rate is the gap between simulator and reality. How much of the reported drag reduction is genuine aerodynamics and how much is simulator quirk stays unknown until wind-tunnel testing. Citing numbers like these well means checking three things each time: the subject, the medium, and the metric. A drag figure, in particular, never means the whole car improved by that amount.</p>
+<h2>Code as the common interface</h2>
+<p>AlphaCode reached a top 54.3% ranking in competitive programming by generating candidate programs in bulk and filtering them with example tests before submitting [13] — an early form of the generate, run, score loop. Chip design, kernel optimization, and PCB placement share the structure. Produce a candidate, score it in a simulator or against a benchmark, fix what falls short, repeat.</p>
+<p>The boundary of the approach is just as clear. Where scorers are cheap, fast, and accurate — math, code, chip simulation — the loop spins freely. Where scoring is expensive, slow, or unreliable — physical robot hardware, wind tunnels, human taste — the whole loop moves at the scorer's pace. Scaling, then, is limited less by the model than by what verification costs and how much it can be trusted. Read the title's "wherever there is a verifiable environment" accordingly: the loop extends exactly as far as verification does.</p>
+<h2>In code: computing GRPO advantage</h2>
+<pre><code class="language-python"># 8 answers to one problem, scored by the checker (1 correct, 0 wrong)
+rewards = [1, 1, 1, 0, 0, 0, 0, 0]
+
+mean = sum(rewards) / len(rewards)
+var = sum((r - mean) ** 2 for r in rewards) / len(rewards)
+std = var ** 0.5
+
+advantages = [(r - mean) / std for r in rewards]
+print(&quot;mean&quot;, mean, &quot;standard deviation&quot;, round(std, 3))
+print(&quot;correct answer advantage:&quot;, round(advantages[0], 2))
+print(&quot;wrong answer advantage:&quot;, round(advantages[-1], 2))
+
+# All correct or all wrong: standard deviation 0, nothing to learn from
+print(&quot;all correct case:&quot;, [1] * 8, &quot;-&gt; advantage undefined&quot;)
+</code></pre>
+<p>Running it gives:</p>
+<pre><code class="language-text">mean 0.375 standard deviation 0.484
+correct answer advantage: 1.29
+wrong answer advantage: -0.77
+all correct case: [1, 1, 1, 1, 1, 1, 1, 1] -&gt; advantage undefined
+</code></pre>
+<p>GRPO needs no separate value model; it compares answers to the same problem against each other and pushes up the probability of the ones beating the average. Unanimous groups, all correct or all wrong, produce a learning signal of 0. A scorable environment helps only within a band of suitable difficulty, and a wrong scorer points every advantage in the wrong direction — which is why the scorer is where verifiable environments succeed or fail. Try setting <code>rewards</code> to 7 correct answers and see how large the lone wrong answer's advantage becomes.</p>
+<h2>Quiz</h2>
+<ol>
+<li>You sample 8 answers to one problem and all of them are wrong. What learning signal does GRPO get from this group, and why?</li>
+<li>An RLVR model beats its base model at pass@1 and loses at pass@256. In one sentence, what did RL actually do?</li>
+<li>Writing the Mazda drag reduction of 9.3% as "GPT-Ada improved a real car by 9.3%" gets two things wrong. What are they?</li>
+</ol>
+<p>Answers are checked in the app's grading feature. In the free tier, only the questions are public.</p>
+<h2>References (15)</h2>
+<ol>
+<li>OpenAI, <em>Introducing OpenAI Voyager and GPT-Ada</em>, OpenAI Developer Community (2026-12-21) — the official source for Voyager's partnership structure, GPT-Ada's name, the application areas, and the early results: the RISC-V Linux boot, Codex throughput up more than 30%, the Blender scene, robot control, and 2 games in 2 weeks. The Mazda, robot 50 tasks, and piano figures do not appear on this page. <a target="_blank" rel="noopener" href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596">https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596</a></li>
+<li>OpenAI, <em>GPT-Ada helps physicists make progress on decades-old problems</em> — the official introduction to the two preprints: the M-theory accelerating-expansion model (De Luca, Silverstein, Torroba) and the Standard Model lattice simulation (Craig). <a target="_blank" rel="noopener" href="https://openai.com/index/gpt-ada-physics/">https://openai.com/index/gpt-ada-physics/</a></li>
+<li>Lambert et al., <em>Tülu 3</em>, arXiv:2411.15124 — where the name RLVR and its definition come from: a verification function in place of the reward model. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2411.15124">https://arxiv.org/abs/2411.15124</a></li>
+<li>Lightman et al., <em>Let's Verify Step by Step</em>, arXiv:2305.20050 — process supervision against outcome supervision, and PRM800K. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2305.20050">https://arxiv.org/abs/2305.20050</a></li>
+<li>Shao et al., <em>DeepSeekMath</em>, arXiv:2402.03300 — the paper that introduced GRPO. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2402.03300">https://arxiv.org/abs/2402.03300</a></li>
+<li>DeepSeek-AI, <em>DeepSeek-R1</em>, arXiv:2501.12948 — R1-Zero, where reasoning emerged from rule-based rewards with no SFT. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2501.12948">https://arxiv.org/abs/2501.12948</a></li>
+<li>Yu et al., <em>DAPO</em>, arXiv:2503.14476 — dynamic sampling, which discards groups that are all correct or all wrong. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2503.14476">https://arxiv.org/abs/2503.14476</a></li>
+<li>Liu et al., <em>Understanding R1-Zero-Like Training</em> (Dr. GRPO), arXiv:2503.20783 — the length and difficulty biases hiding in GRPO's normalization. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2503.20783">https://arxiv.org/abs/2503.20783</a></li>
+<li>Yue et al., <em>Does RL Really Incentivize Reasoning Capacity Beyond the Base Model?</em>, arXiv:2504.13837, NeurIPS 2025 — RLVR's limits as pass@k reveals them. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2504.13837">https://arxiv.org/abs/2504.13837</a></li>
+<li>Moya et al., <em>Verifier Errors in RLVR</em>, arXiv:2609.35677 — how rising reward and falling accuracy can coexist under an imperfect scorer. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.35677">https://arxiv.org/abs/2609.35677</a></li>
+<li>Zhou et al., <em>What Do Imperfect Verifiers Teach Models?</em>, arXiv:2612.10167 — hacking susceptibility that survives even after accuracy recovers. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.10167">https://arxiv.org/abs/2612.10167</a></li>
+<li>Cui & Wang, <em>Predicting and Detecting RLVR Reward Hacking from the Verifier-Truth Gap</em>, arXiv:2612.20932 — screening for hacking before it happens. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.20932">https://arxiv.org/abs/2612.20932</a></li>
+<li>Li et al., <em>Competition-Level Code Generation with AlphaCode</em>, Science 2022 — an early generate-run-score loop in action. <a target="_blank" rel="noopener" href="https://www.science.org/doi/10.1126/science.abq1158">https://www.science.org/doi/10.1126/science.abq1158</a></li>
+<li>Reporting on the OpenAI Voyager / GPT-Ada announcement — the source for the robot 50 tasks figure and the piano anecdote. <a target="_blank" rel="noopener" href="https://readtheupside.com/stories/openai-voyager-gpt-ada">https://readtheupside.com/stories/openai-voyager-gpt-ada</a></li>
+<li>The more precise side of GPT-Ada reporting — evidence that the Mazda figure is a candidate model's simulation result and that robot scores were never officially disclosed. <a target="_blank" rel="noopener" href="https://pjfp.com/openai-voyager-gpt-ada-partners/">https://pjfp.com/openai-voyager-gpt-ada-partners/</a></li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>Where this episode meets your research and projects, what to read next, and questions to try appear here, personalized for you.</p><p>The connections change to match the topics and goals in your profile.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[Personalized section] Connections to my research</strong><span>Opens when you fill in your profile</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">Join the waitlist to open</a></div></div>
+</article>
+<div class="prevnext"><a href="ep11.html">← Previous EP.11. The Top-Ranked Skill Was Malware: Agent Supply-Chain Security</a><a href="ep13.html">Next → EP.13. Did AI Create a New Mathematical Language? Arithmetic Tensor Geometry and Formal Verification</a></div>
+</main>
+<footer><h2>All episodes</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: Stop Making an LLM Do Every Judgment in Text</a></li>
+<li><a href="ep02.html">EP.02. Someone Says They&#x27;ve Solved JEPA — Should You Believe It?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA Was Really SVD&quot; — and Collapse as Convergence</a></li>
+<li><a href="ep04.html">EP.04. Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors</a></li>
+<li><a href="ep05.html">EP.05. Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open</a></li>
+<li><a href="ep06.html">EP.06. Why JEPA Keeps Collapsing: A Genealogy of Blocking the Easy Answer</a></li>
+<li><a href="ep07.html">EP.07. When Handing Work to a Coding Agent Becomes Handing Over Judgment</a></li>
+<li><a href="ep08.html">EP.08. LLM Post-Training, Mapped: SFT, Preference Learning, and RL</a></li>
+<li><a href="ep09.html">EP.09. Leaving Data Curation to an Agent</a></li>
+<li><a href="ep10.html">EP.10. Five World-Model Camps, Five Different Scorecards</a></li>
+<li><a href="ep11.html">EP.11. The Top-Ranked Skill Was Malware: Agent Supply-Chain Security</a></li>
+<li><a href="ep12.html">EP.12. GPT-Ada: RL Wherever Results Can Be Checked</a></li>
+<li><a href="ep13.html">EP.13. Did AI Create a New Mathematical Language? Arithmetic Tensor Geometry and Formal Verification</a></li>
+<li><a href="ep14.html">EP.14. Now on GitHub: Checking the &quot;We Solved JEPA&quot; Claim Against Our Checklist</a></li>
+</ul><p><a href="../">X University</a></p></footer>
+</body></html>

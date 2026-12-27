@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법 | X University</title>
+<meta name="description" content="에이전트 안에서 말하는 일과 판단하는 일을 나누자는 제안입니다. 내놓은 확률을 믿을 수 있는지가 핵심입니다.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/ep01.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep01.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep01.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep01.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법">
+<meta property="og:description" content="에이전트 안에서 말하는 일과 판단하는 일을 나누자는 제안입니다. 내놓은 확률을 믿을 수 있는지가 핵심입니다.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/ep01.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep01-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법", "description": "에이전트 안에서 말하는 일과 판단하는 일을 나누자는 제안입니다. 내놓은 확률을 믿을 수 있는지가 핵심입니다.", "inLanguage": "ko", "image": "https://2seungeun.github.io/x-university/ep01-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/ep01.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="./"><img src="./logo.webp" alt="X University">X University</a>
+<a class="lang" href="en/ep01.html">EN</a></div></nav>
+<main>
+<p class="meta">EP.01 · 데이터 선택 · 약 15분 · Agents · Model Architecture · Data Curation</p>
+<h1>Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법</h1>
+<p class="lead">에이전트 안에서 말하는 일과 판단하는 일을 나누자는 제안입니다. 내놓은 확률을 믿을 수 있는지가 핵심입니다.</p>
+<article>
+<p>에이전트 안에서 말하는 일과 판단하는 일을 나누자는 제안이 나왔습니다. 이 분리가 실제로 쓸모 있는지는 모델이 내놓은 확률을 믿을 수 있는지에 달려 있습니다. 판단 모델의 가치는 정확도 표보다 임계값을 걸 수 있는 확률, 즉 0.9라고 말한 사례 중 실제로 약 90%가 맞는지에 있습니다.</p>
+<p><strong>처음 듣는 분을 위한 세 줄</strong></p>
+<p>지금 에이전트는 라우팅, 정책 검사, 도구 선택 같은 작은 판단까지 LLM에게 문장으로 시키고, 그 문장을 다시 파싱해서 사용합니다. 계산기를 두고 소설가에게 영수증을 읽히는 모습과 비슷합니다. Decision model은 문장을 만들지 않고 상태(state)와 질문을 받아 선택지마다 확률을 한 번의 forward pass로 돌려줍니다. 그래서 싸고 빠르며 임계값을 걸 수 있지만, 확률이 실제 정답 비율과 맞지 않으면 그 장점은 모두 무너집니다.</p>
+<p><img alt="EP01 그림: 캘리브레이션과 임계값의 개념도" src="ep01-figure.png" /> <em>그림: 직접 그린 개념도입니다. 왼쪽은 reliability diagram을 읽는 법이고, 오른쪽은 coverage–selective risk 곡선입니다. 실측 데이터는 아닙니다.</em></p>
+<p>Cameron R. Wolfe의 Deep Learning Focus 글(2026-12-14)은 Jev, Kev, Mammoth, Nimble 등을 decision model이라는 범주로 묶어 정리했습니다. Baseten의 Base Labs는 mammoth-1(27B, Qwen3.5-27B 후학습)과 elephant-1(9B)을 공개했습니다. 학습 데이터는 621만 개 decision 예시이며, 핵심 판단 58.3%, 안전·기권 16.1%, judging·전문 영역 16.1%, 공개 데이터 9.5%로 구성됐고, 1 epoch와 72×GB300으로 학습했다고 보고됐습니다. 입력 형식은 공유 prefix(시스템 프롬프트와 상태) 뒤에 질문별 suffix가 붙는 구조입니다. 각 질문의 선택지 문자 토큰 위치에 있는 hidden state에서 확률을 읽으므로, 생성보다 읽기에 가깝습니다.</p>
+<p>mammoth-1이 Jev Decision Index 0.4에서 71.24로 208개 중 1위라는 수치와 추론 모델보다 최대 약 10배 빠르다는 속도는 벤더가 보고한 값입니다. Jev 인덱스는 경쟁사인 TypeSafe가 운영하고 공개 split을 사용하며, 독립 재현은 확인되지 않았습니다. 인덱스 버전(0.4.1, Full)에 따라 순위가 크게 달라진다는 지적도 있습니다. 실제 프로덕션 트래픽에서 확률이 캘리브레이션된 상태로 유지되는지, 합성 데이터로 만든 판단 능력이 분포 이동(distribution shift)에서도 버티는지는 아직 확인되지 않았습니다. 이 두 가지가 확인되지 않으면 이 범주는 마케팅 용어로 끝날 수도 있습니다.</p>
+<h2>제안의 내용</h2>
+<p>Wolfe의 글(2026-12-14)은 인터페이스, 메커니즘, 데이터 큐레이션 루프, 모델 지도와 사용 경계를 다룹니다.</p>
+<p>입력은 판단 대상인 공유 맥락인 <strong>State</strong>와, 그 state에 대해 독립적으로 병렬 답하는 <strong>Questions</strong>로 나뉩니다. State는 텍스트, JSON, 문서가 될 수 있습니다. 질문 형식은 세 가지입니다.</p>
+<table>
+<thead>
+<tr>
+<th>형식</th><th>예</th><th>출력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choice</td>
+<td>어느 팀으로 라우팅할까요?</td>
+<td>선택지별 확률 분포와 confidence</td>
+</tr>
+<tr>
+<td>Noul</td>
+<td>정책 위반인가요?</td>
+<td>True일 확률</td>
+</tr>
+<tr>
+<td>Score</td>
+<td>품질은 몇 점인가요?</td>
+<td>순서형 레벨별 확률과 가중 평균 점수</td>
+</tr>
+</tbody>
+</table>
+<p>질문을 더 넣어도 응답 시간이 거의 늘지 않으므로, 쓸지도 모르는 질문까지 한 번에 던져 보고 필요 없는 답은 버리는 방식이 권장됩니다. Jev 기준 응답 시간은 70–500ms 수준으로 보고됐습니다. 확률이 낮으면 사람이나 더 큰 LLM으로 escalate합니다.</p>
+<p>Mammoth-1(27B)과 Elephant-1(9B)은 Qwen3.5를 기반으로 합니다. 새 분류 헤드를 붙이는 대신 각 선택지에 단일 토큰 코드(A, B, C…)를 부여하고, 기존 language modeling head의 logit 중 그 토큰들만 모아 softmax를 취합니다. 자기회귀 디코딩 없이 한 스텝에 확률 분포가 나옵니다. 주의 패턴에서는 prefix(state)가 서로만 보고, suffix(질문과 선택지)는 prefix와 서로를 봅니다. 그래서 state를 한 번만 인코딩해 여러 질문에 재사용할 수 있고, 선택지끼리 비교하며 인코딩됩니다. 학습 목표는 cross-entropy에 <strong>Brier score</strong>를 더한 형태입니다. 정답을 맞히는 데서 그치지 않고 확률이 실제 정답 빈도와 맞도록 calibration을 강제하기 위해서입니다.</p>
+<p>성능은 구조보다 데이터 큐레이션의 반복 과정에서 나옵니다. 최종 믹스 약 621만 개를 만드는 루프에서는 먼저 현재 모델을 평가해 약한 영역을 찾고, 그 영역을 채울 합성 데이터를 에이전트가 생성합니다. 이어서 교사 모델 풀과 판정 모델 패널로 라벨을 검증하고 모호한 예시는 버리며, 독립 에이전트가 지름길(shortcut)이 있는 질문을 감사합니다. 작은 모델로 ablation을 돌려 다음 믹스에 넣을지 결정한 뒤 같은 과정을 반복합니다. 즉 평가 피드백이 다음 데이터 믹스를 결정합니다. 작은 모델로 ablation을 먼저 돌리면 새 데이터 구성이 실제로 도움이 되는지 적은 비용으로 확인한 뒤 큰 모델 학습에 넣을 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th><th>특징</th><th>볼 지점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jev</td>
+<td>System One 개념을 연 모델이며 비공개입니다</td>
+<td>인터페이스와 가격·지연 주장입니다</td>
+</tr>
+<tr>
+<td>Mammoth-1 / Elephant-1</td>
+<td>Qwen3.5 기반 27B/9B이며 block-bidirectional attention을 사용합니다</td>
+<td>데이터 루프와 calibration입니다</td>
+</tr>
+<tr>
+<td>Bison-1 / Groundhog-1</td>
+<td>Gemma-4 기반이며 멀티모달 입력을 받습니다</td>
+<td>soft label 비중과 Brier score입니다</td>
+</tr>
+<tr>
+<td>Bespoke Nimble</td>
+<td>Qwen3.5-9B이며 하루 만에 학습한 오픈 레시피입니다</td>
+<td>직접 만들어 보기 좋은 출발점입니다</td>
+</tr>
+<tr>
+<td>Kev</td>
+<td>0.8B–27B 패밀리이며 Apache 2.0으로 데이터와 코드를 공개했습니다</td>
+<td>state KV cache 재사용입니다</td>
+</tr>
+</tbody>
+</table>
+<p>잘 맞는 일은 라우팅, 도구 선택, 정책·안전 검사, 분류, rubric 기반 평가, 확률 임계값으로 자동화와 escalate를 나누는 중간 단계입니다. 선택지 순서와 표현 방식에 민감할 수 있으므로 학습 때 순서 shuffle과 형식 augmentation이 필요합니다. Confidence가 calibrated하다는 주장은 도메인마다 다시 검증해야 합니다. 모를 때 모른다고 답하는 abstention을 따로 가르치지 않으면 그럴듯한 확률을 내놓고 틀릴 수 있습니다. 자유로운 추론과 생성이 필요한 단계는 여전히 LLM의 몫입니다.</p>
+<h2>텍스트 인터페이스의 문제</h2>
+<p>LLM은 사람이 읽을 텍스트를 만들도록 설계됐습니다. 그런데 에이전트 안에서 판단을 받아 쓰는 쪽은 사람 대신 코드입니다. 코드가 원하는 것은 이 요청이 정책 위반인지와 그 확률이 얼마인지입니다. LLM에게 맡기면 토큰을 하나씩 디코딩하는 비용과 지연, 출력 파싱과 검증, 형식을 벗어날 위험이 따릅니다. 가장 중요한 문제는 스스로 얼마나 확신하는지 믿을 만한 숫자로 내놓지 못한다는 점입니다. "확실합니다"라고 쓰는 모델과 실제로 90% 맞는 모델은 서로 다릅니다.</p>
+<p>Decision model은 이 문제를 줄이자는 제안입니다. 선택지가 고정돼 있어 파싱이 필요 없고, 생성이 없어 비용이 낮으며, 확률 분포가 나와 임계값을 걸 수 있습니다. 그 확률이 믿을 만하면 확신할 때만 자동 처리하고 나머지는 큰 모델이나 사람에게 넘기는 에스컬레이션 설계가 가능합니다. TypeSafe의 Jev가 내세운 primitives도 choice(선택지 중 하나와 확률), score(순서 있는 등급), noul(예/아니오 확률)로 같은 그림을 보여줍니다. 이름의 System One은 Kahneman의 빠른 직관 시스템에서 왔습니다.</p>
+<p>Mammoth 방식은 질문마다 선택지를 문자(A, B, C…)로 라벨링하고, 그 위치의 logit을 정규화해 확률로 읽습니다. 질문이 여러 개면 상태 prefix를 공유하므로 질문 수에 비례해 전체를 다시 읽지 않습니다. Full-attention 층에 block-bidirectional mask를 써서 질문이 상태를 양방향으로 볼 수 있게 한 점은 causal attention 대비 개선으로 보고됐습니다. 판단은 전체를 보고 분류하는 일이므로 왼쪽에서 오른쪽으로만 보는 causal 제약이 방해가 될 수 있습니다. 이 점은 분류 모델이 인코더를 써 온 오래된 상식과 닿아 있습니다. 완전히 새 범주라기보다 LLM이 이미 가진 표현 능력을 분류 헤드처럼 쓰는 방법을 다시 찾아낸 것에 가깝습니다.</p>
+<h2>확률과 임계값</h2>
+<p>그림 왼쪽 하나만 이해해도 이 에피소드의 핵심을 잡을 수 있습니다. 캘리브레이션은 0.9라고 말한 사례들을 모아 보면 실제로 약 90%가 맞아야 한다는 약속입니다. Guo et al.(2017)은 현대 신경망이 정확도는 오르면서 캘리브레이션은 나빠졌음을 보였습니다. Temperature scaling 하나로 ECE가 CIFAR-100 ResNet-110에서 16.53%에서 1.26%로 떨어지는 예도 남겼습니다. 확률이 믿을 만한지는 정확도와 따로 재고 따로 고쳐야 합니다.</p>
+<p>Decision model이 캘리브레이션되도록 학습했다고 말할 때에는 어떤 분포에서 캘리브레이션됐는지 확인해야 합니다. 합성 데이터로 학습한 모델의 확률은 합성 분포에서는 약속을 지켜도, 실제 트래픽에서 드물고 애매한 사례가 몰린 꼬리에서는 쉽게 깨질 수 있습니다. 기권(abstention) 옵션이 있는지도 중요합니다. Mammoth 데이터의 16.1%가 안전·기권이라는 점은 고무적이지만, 모르겠다고 고르는 능력 자체도 캘리브레이션의 일부입니다. 임계값을 누가 정하는지도 중요합니다. 그림 오른쪽처럼 coverage(자동 처리 비율)를 올리면 selective risk(자동 처리 중 오류율)는 비선형으로 오릅니다. 최적 임계값은 정확도보다 비용 비율로 정해집니다. Chow의 reject rule(1970)에 따르면 오류 비용이 기권 비용의 k배일 때 확률 k/(k+1) 이상일 때만 답하는 방식이 최적입니다. 오류가 기권의 9배 비싸면 임계값은 0.9입니다. 이 계산 없이 0.8 이상이면 자동 처리한다는 숫자를 쓰면 자기 비용 구조를 모른 채 임계값을 정하는 셈입니다.</p>
+<h2>합성 데이터 621만 개의 의미</h2>
+<p>Mammoth 글에서 눈여겨볼 부분은 데이터 ablation입니다. Mix 1(결정론적 프로그램으로 답을 계산할 수 있는 합성 과제, 25.4만 개)에서는 Jev 인덱스 45.5를 기록했고, 공개 decision 데이터를 넣은 Mix 2(66.2만 개)에서는 54.3으로 올랐습니다. 데이터를 얼마나, 어떻게 섞느냐가 성능을 좌우한다는 결과가 보고됐습니다. 런칭 요약에서는 데이터 16배 확장이 약 20점, 정제가 약 8점을 기여했다는 주장도 있었습니다. 이 기여도는 벤더 주장이며 독립적으로 확인되지 않았습니다.</p>
+<p>합성 판단 데이터는 답을 프로그램으로 계산할 수 있는 과제에서 가장 싸게 만들어집니다. 프롬프트 인젝션 탐지, 형식 검사, 규칙 기반 라우팅이 그런 예입니다. 실제 판단의 어려운 부분은 답이 프로그램으로 떨어지지 않는 취향, 맥락, 전문 판단에 있습니다. 합성 데이터로 학습한 모델은 검증 가능한 판단에서는 강해지고 검증 불가능한 판단에서는 그럴듯한 확률만 내놓는 기계가 될 위험이 있습니다. LLM-as-judge 문헌도 같은 지점을 경고했습니다. Zheng et al.(2023)은 강한 LLM judge조차 위치 편향, 장황함 편향, 자기선호를 보인다고 측정했습니다. 판단 모델을 judge로 쓸 때 이 편향들은 텍스트가 사라져도 함께 사라지지 않습니다. 확률이라는 숫자를 달고 나와 더 믿음직해 보일 뿐입니다.</p>
+<p>Model collapse의 교훈도 중요합니다. Shumailov et al.(Nature 2024)은 모델 생성 데이터로 재귀 학습하면 분포의 꼬리부터 사라진다고 보였습니다. Decision model의 합성 데이터가 다른 모델의 판단으로 라벨링되면, 그 모델이 놓치는 부분이 다음 세대에서는 정답으로 굳어질 수 있습니다. 실제 데이터가 섞여 있으면 완화된다는 후속 연구도 있지만, 비율과 출처 관리가 곧 품질이라는 점은 변하지 않습니다.</p>
+<h2>어디서 무너질까요</h2>
+<p>분포가 바뀌면 확률부터 어긋납니다. 정확도 모니터링만으로는 캘리브레이션 붕괴가 보이지 않습니다. 인덱스를 운영하는 쪽과 그 인덱스로 1위를 주장하는 쪽이 같은 생태계 안에 있는 점도 문제입니다. 버전이 바뀌면 순위가 흔들리는 사례가 이미 보고됐습니다.</p>
+<p>선택지가 잘못 나뉘면 모델은 주어진 선택지 안에서만 확신합니다. 둘 다 해당하지 않는다는 선택지가 없는 choice는 틀린 답을 고르게 만들 수 있습니다. 텍스트를 만들지 않으면 감사(audit)할 근거도 없습니다. 규제나 분쟁 상황에서는 확률 0.93만으로 부족할 수 있습니다. 에이전트에서 판단이 20번 연쇄되면 각 단계의 정확도가 95%라도 전체 성공률은 0.95^20으로 약 36%입니다. 판단 모델이 싸지면 판단을 더 잘게 쪼개고 싶은 유혹도 커집니다.</p>
+<h2>앞으로 확인할 조건</h2>
+<p>Decision model이 하나의 범주로 자리 잡으려면 제3자가 재현할 수 있는 공개 벤치마크와 캘리브레이션 곡선이 공개돼야 합니다. 실제 트래픽에서의 coverage–risk 곡선도 필요합니다. 합성 데이터 출처와 실제 데이터 비율도 공개돼야 합니다. 이 셋이 나오기 전까지는 빠른 분류기에 인터페이스를 잘 붙인 것으로 보는 편이 맞으며, 그것만으로도 충분히 쓸모 있습니다. LLM에게 모든 판단을 텍스트로 시키는 현재 방식이 낭비라는 진단에는 동의합니다. 다만 낭비를 줄이는 일과 판단을 믿을 수 있게 만드는 일은 서로 다릅니다.</p>
+<p>퀴즈 전에 캘리브레이션을 구간(bucket)별로 읽는 법을 다시 확인합니다. 모델이 확률 0.8이라고 말한 사례 1,000개를 모으면 약속이 지켜질 경우 약 800개가 맞아야 합니다. 실제로 600개만 맞았다면 그 구간은 과신(overconfident) 상태이며, 명목 오류율 20%와 달리 실제 40%가 틀리는 셈입니다. 임계값은 이 실제 오류율을 기준으로 걸어야 합니다. 과신 구간에 임계값을 걸면 의도보다 많은 오류가 자동 통과합니다. Chow rule은 비용 비율로 임계값을 정합니다. 오류 비용이 기권 비용의 k배이면 임계값은 k/(k+1)이며, 앞의 k=9인 경우 0.9입니다. 이 식은 확률이 캘리브레이션돼 있을 때만 성립합니다.</p>
+<h2>코드 해설: 확률에 임계값을 거는 방법</h2>
+<pre><code class="language-python"># 판단 모델이 돌려준 확률들 (정답 여부와 함께)
+samples = [(0.95, True), (0.92, True), (0.91, False), (0.88, True),
+           (0.85, False), (0.70, True), (0.62, False), (0.55, True)]
+
+def route(p, threshold=0.90):
+    return &quot;자동 처리&quot; if p &gt;= threshold else &quot;사람/큰 모델로 넘기기&quot;
+
+auto = [(p, ok) for p, ok in samples if p &gt;= 0.90]
+print(&quot;자동 처리 비율:&quot;, len(auto) / len(samples))          # coverage
+print(&quot;자동 처리 중 오류율:&quot;, 1 - sum(ok for _, ok in auto) / len(auto))
+
+# 캘리브레이션 점검: 0.9 이상이라고 말한 것 중 실제로 맞은 비율
+claimed = sum(p for p, _ in auto) / len(auto)
+actual = sum(ok for _, ok in auto) / len(auto)
+print(f&quot;말한 확률 평균 {claimed:.2f} vs 실제 정확도 {actual:.2f}&quot;)
+</code></pre>
+<p>이 코드를 실행하면 자동 처리 비율 0.375, 자동 처리 중 오류율 약 0.333, 말한 확률 평균 0.93과 실제 정확도 0.67이 출력됩니다. <code>route</code>는 이 에피소드의 핵심 인터페이스입니다. 텍스트 대신 확률이 나오므로 임계값 하나로 자동 처리와 에스컬레이션을 나눌 수 있습니다. Coverage(자동 비율)와 오류율은 임계값을 움직이면 서로 반대 방향으로 움직입니다. 둘 다 좋게 만들 수는 없습니다. 마지막 두 줄은 캘리브레이션 점검입니다. 말한 확률과 실제 정확도가 벌어지면 임계값을 잘 잡아도 소용이 없습니다.</p>
+<p><code>threshold</code>를 0.80과 0.95로 바꿔 보시면 coverage와 오류율이 어떻게 맞바뀌는지 확인하실 수 있습니다.</p>
+<h2>퀴즈</h2>
+<ol>
+<li>모델이 확률 0.9로 답한 사례 1,000개 중 710개만 맞았습니다. 임계값 0.85로 자동 처리를 걸면 무엇이 잘못됩니까? 그림 왼쪽을 참고해 주십시오.</li>
+<li>오류 비용이 기권(사람에게 넘기기) 비용의 4배입니다. Chow rule로 구한 최적 임계값은 얼마입니까? 그 임계값을 쓰려면 확률에 대해 어떤 전제가 필요합니까?</li>
+<li>합성 데이터로만 학습한 판단 모델이 실제 트래픽에서 가장 먼저 깨질 곳은 어디입니까? 정확도 대시보드에는 왜 보이지 않습니까?</li>
+</ol>
+<details><summary>정답 방향</summary>
+<ol>
+<li>과신 상태이므로 임계값이 의도한 오류율보다 훨씬 높은 오류를 자동 통과시킵니다. 캘리브레이션 교정이 먼저 필요합니다. 2. 4/5=0.8입니다. 확률이 캘리브레이션돼 있다는 전제가 필요합니다. 3. 분포의 꼬리, 즉 드물고 애매한 사례입니다. 평균 정확도는 흔한 사례가 지배하므로 꼬리 붕괴가 가려집니다.</li>
+</ol>
+</details>
+<h2>레퍼런스</h2>
+<p><strong>출발점</strong></p>
+<ol>
+<li>Cameron R. Wolfe, "Decision Models: Jev, Kev, Mammoth, Nimble, and More", Deep Learning Focus, 2026-12-14 — 이 에피소드의 출발점입니다. <a target="_blank" rel="noopener" href="https://cameronrwolfe.substack.com/p/decision-models">https://cameronrwolfe.substack.com/p/decision-models</a></li>
+</ol>
+<p><strong>공식 자료</strong></p>
+<ol>
+<li>Base Labs (Baseten), "Mammoth-1 and Elephant-1: Frontier Decision Models" — 구조와 데이터 ablation의 1차 출처입니다. <a target="_blank" rel="noopener" href="https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models">https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models</a></li>
+<li>baselabs/mammoth-1 모델 카드 (Hugging Face) — 데이터 구성, 학습 레시피, 라이선스를 확인하는 곳입니다. <a target="_blank" rel="noopener" href="https://huggingface.co/baselabs/mammoth-1/blob/main/README.md">https://huggingface.co/baselabs/mammoth-1/blob/main/README.md</a></li>
+</ol>
+<p><strong>핵심 논문</strong></p>
+<ol>
+<li>Guo et al., "On Calibration of Modern Neural Networks", ICML 2017 — 확률의 질은 정확도와 별개라는 고전입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1706.04599v2">https://arxiv.org/pdf/1706.04599v2</a></li>
+<li>Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023 — judge 편향을 측정한 연구입니다. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2306.05685?context=cs.AI">https://arxiv.org/abs/2306.05685?context=cs.AI</a></li>
+<li>Franc et al., "Optimal Strategies for Reject Option Classifiers", JMLR 2023 — 기권 임계값의 이론입니다. <a target="_blank" rel="noopener" href="https://www.jmlr.org/papers/volume24/21-0048/21-0048.pdf">https://www.jmlr.org/papers/volume24/21-0048/21-0048.pdf</a></li>
+<li>Shumailov et al., model collapse (Nature 2024) 해설 — 합성 데이터 재귀의 꼬리 소실을 다룹니다. <a target="_blank" rel="noopener" href="https://frontierdatareview.com/guides/model-collapse">https://frontierdatareview.com/guides/model-collapse</a></li>
+</ol>
+<p><strong>반대 의견과 한계</strong></p>
+<ol>
+<li>explainx.ai, "Mammoth-1: #1 on Jev Index? What Checks Out" — 벤더 주장과 검증된 사실을 분리합니다. <a target="_blank" rel="noopener" href="https://explainx.ai/blog/base-labs-mammoth-1-elephant-1-open-decision-models-baseten-jev-index-claimed-vs-verified-2026">https://explainx.ai/blog/base-labs-mammoth-1-elephant-1-open-decision-models-baseten-jev-index-claimed-vs-verified-2026</a></li>
+<li>systemonemodels.org, mammoth-1 항목 — 인덱스 버전에 따라 순위가 달라진다는 지적입니다. <a target="_blank" rel="noopener" href="https://systemonemodels.org/models/mammoth-1/">https://systemonemodels.org/models/mammoth-1/</a></li>
+</ol>
+<p><strong>코드</strong></p>
+<ol>
+<li>mammoth-1 셀프호스팅 (모델 카드 내 setup.sh / OneJev 런타임) — 직접 돌려 확률을 확인할 수 있는 경로입니다. <a target="_blank" rel="noopener" href="https://huggingface.co/baselabs/mammoth-1/blob/main/README.md">https://huggingface.co/baselabs/mammoth-1/blob/main/README.md</a></li>
+</ol>
+<p><strong>보조 자료</strong></p>
+<ol>
+<li>AICoder, Baseten 오픈소스 발표 정리 — 가격과 접근 경로를 교차 확인하는 자료입니다. <a target="_blank" rel="noopener" href="https://aicoder.com/news/news-20261022-baseten-base-labs-mammoth-1-elephant-1-open-decision-models">https://aicoder.com/news/news-20261022-baseten-base-labs-mammoth-1-elephant-1-open-decision-models</a></li>
+<li>Jev(TypeSafe) primitives 해설 — choice, score, noul 인터페이스를 대조하는 자료입니다. <a target="_blank" rel="noopener" href="https://guzli.com/blog/jev-typesafe-ai-use-cases/">https://guzli.com/blog/jev-typesafe-ai-use-cases/</a></li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>이 에피소드가 당신의 연구·프로젝트와 만나는 지점, 다음에 읽을 것, 던져볼 질문이 여기에 개인화되어 나타납니다.</p><p>프로필의 주제와 목표에 맞춰 연결이 달라집니다.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[개인화 구간] 내 연구와의 연결</strong><span>프로필을 채우면 열립니다</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">대기자 등록하고 열기</a></div></div>
+</article>
+<div class="prevnext"><span></span><a href="ep09.html">다음 → EP.09. 데이터 큐레이션을 에이전트에게 맡기면</a></div>
+</main>
+<footer><h2>전체 에피소드</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: LLM에게 모든 판단을 텍스트로 시키지 않는 방법</a></li>
+<li><a href="ep02.html">EP.02. JEPA를 풀었다는 주장, 당신은 신뢰하나요?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA는 사실 SVD였다&quot;는 해석과 collapse의 수렴</a></li>
+<li><a href="ep04.html">EP.04. LLM이 비디오 디퓨전을 대체할까: 코드는 구조를, 디퓨전은 priors를</a></li>
+<li><a href="ep05.html">EP.05. 3DGS에 물리를 얹으면 왜 안 됩니까: 사진이 정하지 못하는 영공간</a></li>
+<li><a href="ep06.html">EP.06. 붕괴의 계보: JEPA는 왜 자꾸 무너지는가</a></li>
+<li><a href="ep07.html">EP.07. 에이전트에게 맡길수록 판단은 어디에 남는가</a></li>
+<li><a href="ep08.html">EP.08. LLM 포스트트레이닝 지도: SFT에서 RL까지</a></li>
+<li><a href="ep09.html">EP.09. 데이터 큐레이션을 에이전트에게 맡기면</a></li>
+<li><a href="ep10.html">EP.10. 월드모델 다섯 파벌: 정의가 다르면 평가도 다릅니다</a></li>
+<li><a href="ep11.html">EP.11. 인기 1위 스킬이 악성코드였습니다: 에이전트 공급망 보안</a></li>
+<li><a href="ep12.html">EP.12. 검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장</a></li>
+<li><a href="ep13.html">EP.13. AI가 새 수학 언어를 만들었습니까: 산술 텐서 기하와 형식 검증</a></li>
+<li><a href="ep14.html">EP.14. GitHub에 공개됐습니다: &quot;JEPA를 풀었다&quot;는 주장, 체크리스트로 다시 보기</a></li>
+</ul><p><a href="./">X University</a></p></footer>
+</body></html>

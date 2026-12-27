@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors | X University</title>
+<meta name="description" content="Code fixes the structure; diffusion fills in how the scene looks.">
+<link rel="canonical" href="https://2seungeun.github.io/x-university/en/ep04.html">
+<link rel="alternate" hreflang="ko" href="https://2seungeun.github.io/x-university/ep04.html">
+<link rel="alternate" hreflang="en" href="https://2seungeun.github.io/x-university/en/ep04.html">
+<link rel="alternate" hreflang="x-default" href="https://2seungeun.github.io/x-university/ep04.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X University">
+<meta property="og:title" content="Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors">
+<meta property="og:description" content="Code fixes the structure; diffusion fills in how the scene looks.">
+<meta property="og:url" content="https://2seungeun.github.io/x-university/en/ep04.html">
+<meta property="og:image" content="https://2seungeun.github.io/x-university/ep04-figure.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors", "description": "Code fixes the structure; diffusion fills in how the scene looks.", "inLanguage": "en", "image": "https://2seungeun.github.io/x-university/ep04-figure.png", "author": {"@type": "Person", "name": "Seungeun Lee"}, "publisher": {"@type": "Organization", "name": "X University", "logo": {"@type": "ImageObject", "url": "https://2seungeun.github.io/x-university/logo.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://2seungeun.github.io/x-university/en/ep04.html"}, "isPartOf": {"@type": "WebSite", "name": "X University", "url": "https://2seungeun.github.io/x-university/"}}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#111;--mut:#5f5a52;--line:#ddd6c9;--vio:#c2410c;--bg:#f4f1ea}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--vio)}img,video{max-width:100%;height:auto;border-radius:12px}
+nav{position:sticky;top:0;background:rgba(244,241,234,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
+.lang{margin-left:auto;font-weight:700;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+.meta{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:12px 0}
+.lead{font-size:18px;color:#33302a}
+article h2{font-family:"Noto Serif KR",serif;margin-top:2em;line-height:1.35}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+article pre{background:#111;color:#f4f1ea;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+article code{font-family:"IBM Plex Mono",monospace}
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:2em;background:#fff8}
+.locked-blur{filter:blur(3px);opacity:.6}
+.btn{display:inline-block;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
+footer li{margin:4px 0}
+</style></head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="../"><img src="../logo.webp" alt="X University">X University</a>
+<a class="lang" href="../ep04.html">KO</a></div></nav>
+<main>
+<p class="meta">EP.04 · Video Generation and World Models · About 14 min · Video Generation · Diffusion · LLM Agents · World Models</p>
+<h1>Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors</h1>
+<p class="lead">Code fixes the structure; diffusion fills in how the scene looks.</p>
+<article>
+<p>If an LLM can write code that makes video, do we still need video diffusion models? This episode looks at what each approach is actually good at, and where each one struggles. The short answer: splitting the work between them makes more sense than either replacing the other. Code decides how many objects there are, where they move from and to, and what path the camera takes. Diffusion fills in how the scene actually looks — the materials, the lighting, the texture. When you look at a generated result, it helps to ask which parts of the scene could be verified, and which parts were filled in because they looked plausible.</p>
+<p>An analogy, for anyone meeting this for the first time. Video diffusion is like a painter who has learned extremely well how to make pixels look plausible. Whether there are three balls, or whether a ball is still there after something passes in front of it, is not really what the painter worries about. Code written by an LLM sits near the opposite end. It can count, plot coordinates, and pin down a camera path, but the texture of a single strand of hair or a wisp of smoke is hard to write as code. So the question this episode asks is which layer each side should be responsible for.</p>
+<p><img alt="EP04 conceptual diagram: the division of labor between code and diffusion, and a PSNR comparison" src="../ep04-figure.png" /> <em>Figure 1. A conceptual diagram drawn by the author. The PSNR bars below are figures the blog reported from comparing the same scene; this is not a copy of the original figure.</em></p>
+<h2>The starting point and the experiments</h2>
+<p>The central piece is the blog <em>Can LLMs Replace Video Diffusion Models?</em> (2026) by Cao, Liu, Ye, Bian, Han, and Xie (NVIDIA Labs), which surfaced via NoaX's (@noahatwhere) X post of 2026-12-12. The blog discloses costs, times, and evaluation figures, though the evaluation rests on agent grading (Claude and Astra) over a small number of cases, so keep that scope in mind while reading the results. The comparison where Gaussian recorded a PSNR of 31.9dB and mesh 23.4dB on the same scene is likewise a figure reported by this blog; details such as the dataset, resolution, training iterations, and mesh extraction method are hard to confirm from the piece. We will come back to that number later.</p>
+<p>The experiments fall broadly into reconstruction and generation. Given an input video, the LLM (Fable 5.2) reconstructs the structure of the scene layer by layer rather than copying pixels. Scene geometry and camera trajectory, materials, game rules, even the editing timeline become a reusable program. Camera and depth estimation accuracy was reported at a level similar to the dedicated model VGGT, and for game video the reconstruction recovered the rules and event timing well enough to be playable, responding to new input. The important choice is what representation holds the scene. Explicit scene modeling (mesh) is strong on editing and lighting control, while primitive fitting (Gaussian and brushstroke) gives higher visual fidelity. The PSNR comparison above is that difference showing up in numbers.</p>
+<p>On text-prompt tasks, the code side followed the requested actions and timing more accurately. It carried out each of several events — a paper boat tipping over at the edge of a drain, ice sinking, a lemon spinning, water droplets flowing — where diffusion (MiniMax H3) missed some of them. In a six-shot short scenario, code kept the storyline and shot composition together, while diffusion looked realistic shot by shot but let the consistency of characters and events break down. On realism, diffusion is ahead: water and foam, lighting, complex materials, and natural objects all came out more naturally. Across four action tasks — action compliance, spatial consistency, multi-view consistency, and motion control — code held the scene state explicitly, so consistency held up, while diffusion broke down differently at each viewpoint or inserted elements nobody had asked for.</p>
+<p>The boundary between the two shows up most clearly where information was never observed. Asked to produce a side view from a single frontal photo, code could not get a plausible side view no matter how many times it revised its work. Extra data reduced the geometric error, but visual priors like skin and hair stayed hard to reproduce in code, and reviewers picked out the real photo from the generated result in every comparison. Diffusion fills in the unseen parts plausibly, using priors it has learned, but precise viewpoint control and consistency are weak. Code is good at preserving and controlling information it was given; diffusion is good at inventing plausible information that was never there.</p>
+<p>Costs differ a lot by task, too. Structured work like geometry reconstruction or game generation runs to tens of dollars and a few hours, while face reconstruction or turning a scenario into a film grows to hundreds of dollars and tens of hours. Where errors can be measured and parameters adjusted, spending more test-time compute pays off. Where the visual priors themselves are missing, more compute runs into a wall. Hence the natural conclusion: a hybrid where code supplies the camera trajectory, action, and staging as a guide, and diffusion does the rendering. Bear in mind that any geometric error in the guide survives into the final video. The reverse direction was also tried — using diffusion rendering as visual feedback for the code loop.</p>
+<h2>Why this question comes up</h2>
+<p>Video diffusion usually fails not because it cannot draw. It often draws well and still gets things wrong: three balls become four, an occluded object disappears, three spheres that should fall simultaneously from different heights each fall in their own way. The Video-Coder paper points at exactly this spot. A model that matches pixel and latent distributions does not explicitly model the 3D world underneath, and a constraint like three spheres falling simultaneously from different heights can be written unambiguously as a short program, while a pixel model struggles with it. Video-Coder proposes having an LLM agent write and run Blender code to produce a white-model draft video, then passing that structure and motion signal to a downstream video generator. SceneCraft works in a similar direction, converting text into Python that runs in Blender and refining the scene with a scene graph, numerical constraints, and VLM feedback.</p>
+<p>Video made from code alone hits a different wall. A Blender scene is precise, but it feels somehow cold. The statistics of appearance — skin and hair, smoke, waves, the fine wrinkles in cloth — do not yield to writing out rules one by one. That is where a prior learned from millions of hours of video earns its keep. OpenAI's Sora technical report itself notes that object permanence holds "often, though not always" and that the model does not accurately capture basic physical interactions such as glass shattering.</p>
+<p>The SANA family adds cost to the discussion, because if diffusion is expensive, arguing about the division of labor is a luxury. SANA's design aims at cutting the number of tokens. Raising autoencoder compression from 8× to 32× shrinks the latent tokens, and attention cost falls quadratically with them. Swapping vanilla attention's O(N²) for linear attention's O(N) is also decisive at high resolution. For the text encoder, SANA uses a small decoder-only LLM in place of T5 — and here the LLM is the condition interpreter, reading the prompt more carefully and handing it to diffusion, rather than the generator. With this design, SANA generates up to 4096×4096, and reports SANA-0.6B as 20 times smaller than Flux-12B with over 100 times the throughput.</p>
+<p>SANA-Video extends the same philosophy along the time axis. A Linear DiT with a constant-memory block KV cache targets generation at 720×1280 and lengths on the order of minutes, trained for about 12 days on 64 H100s, with deployment on an RTX 5090 reported. The key point is that memory stays fixed as length grows. In the 2-stage inference the blog describes, a highly compressed base model finds the structure and a step-distilled refiner adds the high-frequency detail. The "bet small" framing — that a small model with 2-stage refinement beats scaling up one large model — should be read within its benchmark conditions. Notice, though, how this structure repeats the episode's division of labor inside the model itself, separating the side in charge of structure from the side in charge of texture.</p>
+<p><img alt="EP04 figure 2: token cost and compression" src="../ep04-figure2.png" /> <em>Figure 2. A schematic drawn by the author. The left side is a rough sketch of relative cost, not a measurement; the right is the reported compression factor.</em></p>
+<h2>How the division of labor works</h2>
+<p>The code layer locks in the count and relative positions of objects, the camera trajectory, the timing of contact, and the functional form of trajectories. Its output can be run, which means it can be verified: put an assert in before rendering, and a failure raises an error. A diffusion sample raises nothing. Even a wrong sample comes out unmarked. What the diffusion layer fills in is materials and lighting, fine texture, and the statistics of shapeless motion — smoke, water, hair. Its output cannot be verified, only evaluated: you judge whether it looks plausible and consistent.</p>
+<p>Between the two layers sits an interface. Video-Coder's draft video, SceneCraft's scene graph, and the depth, segmentation, and edge conditions of the Cosmos Transfer family all occupy that spot. The question is what representation carries the structure across. Too coarse, and diffusion ignores the structure; too detailed, and diffusion has nothing left to do. How detailed the interface is determines how much freedom the system has.</p>
+<p>Some numbers help. The Physics-IQ benchmark consists of 396 real filmed videos and 66 scenarios, and the best score among the early models was 29.5 points out of 100 on the physical-variation scale, with visual realism and physical understanding not significantly correlated. Scores have risen since, but the conclusion that realism and physics are separate axes still stands.</p>
+<p>The PSNR figures read the same way. PSNR is defined as $10\log_{10}(MAX^2/MSE)$, so a difference of ΔdB corresponds to an MSE ratio of $10^{Δ/10}$ — a 10dB difference, for example, is a 10-fold difference in MSE. The 8.5dB gap between 31.9 and 23.4 works out to about 7.1-fold in MSE terms ($10^{8.5/10}$). The Gaussian representation is far ahead of mesh on rendering fidelity, then, but that does not make mesh useless. Mesh is easy for editing, collision, and physics solvers to work with; Gaussian suits rendering. PSNR scores the rendering axis, so rank the two by ease of editing and the order could flip — which is why mesh-Gaussian hybrids such as GaMeS exist. Read the figure for what it is: a value the blog reported from comparing the same scene.</p>
+<h2>Where does it break down?</h2>
+<p>On the code side, the problem is missing assets and missing common sense. As SceneCraft itself acknowledges, LLMs often get common sense wrong, asset scale included — a human model and a skyscraper model imported at the same height, for instance. Code can run without error while the scene is plainly wrong. Being verifiable and being correct are different things. On the diffusion side, even with a draft to follow, the downstream model can change the count or smear out trajectories. Conditioning strength and freedom of appearance trade off against each other.</p>
+<p>The interface brings its own bottleneck. A white model cannot convey contact, material, or mass, so if the structural signal is impoverished, physics is once again left for diffusion to imagine on its own. Cost cuts the other way as well: code generation, execution, and the feedback loop each add expense at every turn, and the agent loop can eat back the inference savings SANA worked to win. Evaluation needs care, too. Rising VBench-style scores guarantee nothing about count, permanence, or physics. That was Physics-IQ's lesson.</p>
+<h2>Questions to think about</h2>
+<p>Three questions remain open. First, where should the boundary of ownership be drawn? A split where code locks in count, trajectory, and camera while materials and smoke go to the prior will look different for different scene categories, and whether any criterion can set that boundary automatically is unresolved. Second, where does verification happen? The code layer is verified by execution; the diffusion layer allows only after-the-fact evaluation. When the final video violates a structural constraint, someone has to build the checker that catches it — and if the checker is itself a VLM, what happens when the checker is wrong? Third, where does the prior actually live? Compress hard, as SANA does, and a considerable part of the prior moves to the autoencoder decoder side: fewer tokens mean less work for the DiT and more for the decoder. Saying diffusion owns the priors then needs a closer look at which module, exactly, owns them.</p>
+<h2>Structure and texture, in code</h2>
+<pre><code class="language-python">import math
+
+# The part code determines: the positions of the camera and objects (structure)
+scene = {&quot;camera&quot;: (0, 0, 5), &quot;box&quot;: (0, 0, 0), &quot;ball&quot;: (1.5, 0.5, 0)}
+
+def project(point, camera):
+    x, y, z = point
+    cx, cy, cz = camera
+    depth = cz - z
+    return (x - cx) / depth, (y - cy) / depth   # Perspective projection
+
+for name in [&quot;box&quot;, &quot;ball&quot;]:
+    print(name, project(scene[name], scene[&quot;camera&quot;]))
+
+# The part diffusion fills in: the texture and lighting of faces that were not visible (priors)
+# The code does not contain what color the back of the box is. That blank is where the priors belong.
+
+def psnr(mse, peak=1.0):
+    return 10 * math.log10(peak ** 2 / mse)
+
+print(&quot;MSE 0.001 -&gt; PSNR&quot;, round(psnr(0.001), 1), &quot;dB&quot;)
+</code></pre>
+<p>Running it prints <code>box (0.0, 0.0)</code>, <code>ball (0.3, 0.1)</code>, and <code>MSE 0.001 -&gt; PSNR 30.0 dB</code>. Geometry-determined parts like projection, code computes exactly, and if the camera moves, the box stays where the box is. The color of the back of the box and the softness of its shadow are nowhere in the code; filling those in plausibly is the job of learned priors. And since PSNR is a logarithmic transform of pixel error, it comes out low when the texture differs even if the structure is right — one more reason not to judge the division of labor by a single number. Try moving the camera to <code>(2, 0, 5)</code> and check whether the two objects shift on screen the way geometry says they should.</p>
+<h2>Quiz</h2>
+<ol>
+<li>What role does the LLM play in SANA? (a) Video generator (b) Text encoder / condition interpreter (c) Autoencoder</li>
+<li>The 8.5dB difference between PSNR 31.9 and 23.4 corresponds to how many-fold a difference in MSE? And what should you check before citing this pair of figures?</li>
+<li>What did Physics-IQ conclude about realism and physics?</li>
+<li>Give the decisive difference between the code layer's output and the diffusion layer's output in one word.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>(b). It is a text encoder that replaces T5 with a small decoder-only LLM.</li>
+<li>About 7.1-fold. The figures come from the blog's comparison of the same scene, so make that clear when you cite them.</li>
+<li>Visual realism and physical understanding are not significantly correlated. Drawing well and moving correctly are separate axes.</li>
+<li>Verifiability. Code is verified by execution and asserts; a diffusion sample allows only after-the-fact evaluation.</li>
+</ol>
+</details>
+<h2>References (14)</h2>
+<h3>Starting points 3</h3>
+<ol>
+<li>Cao, Liu, Ye, Bian, Han, Xie (NVIDIA Labs), Can LLMs Replace Video Diffusion Models? — <a target="_blank" rel="noopener" href="https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/">https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/</a> — the starting point of this episode, and the source for the reconstruction and generation experiments, the unobserved-information boundary, the cost figures, and the same-scene comparison of Gaussian 31.9dB versus mesh 23.4dB.</li>
+<li>NoaX (@noahatwhere) X post, 2026-12-12 — <a target="_blank" rel="noopener" href="https://x.com/noahatwhere/status/2131512672613265428">https://x.com/noahatwhere/status/2131512672613265428</a> — where this piece was found.</li>
+<li>Video-Coder: Reinforcing Agentic Coding for Video Generation — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2611.09894">https://arxiv.org/html/2611.09894</a> — a code agent locking in structure with a draft video.</li>
+</ol>
+<h3>Official 3</h3>
+<ol>
+<li>SANA-Video Technical Report (NVIDIA NVlabs blog) — <a target="_blank" rel="noopener" href="https://nvlabs.github.io/Sana/Video/bet-small-win-big/blog.html">https://nvlabs.github.io/Sana/Video/bet-small-win-big/blog.html</a> — the official account of the division of labor inside the model: a base in charge of structure, a refiner for detail.</li>
+<li>NVIDIA Cosmos (official repo) — <a target="_blank" rel="noopener" href="https://github.com/NVIDIA/cosmos">https://github.com/NVIDIA/cosmos</a> — the official window onto the world foundation platform that generates video from structural conditions (depth/segmentation, etc.).</li>
+<li>OpenAI, Video generation models as world simulators — <a target="_blank" rel="noopener" href="https://openai.com/index/video-generation-models-as-world-simulators/">https://openai.com/index/video-generation-models-as-world-simulators/</a> — the official technical report that states the limits on object permanence and physics itself.</li>
+</ol>
+<h3>Key papers 5</h3>
+<ol>
+<li>SANA: Efficient High-Resolution Image Synthesis with Linear Diffusion Transformers — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2410.10629v1">https://arxiv.org/html/2410.10629v1</a> — the original paper on 32× compression, linear DiT, and the LLM text encoder.</li>
+<li>SANA-Video: Efficient Video Generation with Block Linear Diffusion Transformer — <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.24695?context=cs">https://arxiv.org/abs/2509.24695?context=cs</a> — the extension aiming at long video with a constant-memory KV cache.</li>
+<li>SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2403.01248">https://arxiv.org/html/2403.01248</a> — converting text into Blender code, with a scene graph and numerical constraints.</li>
+<li>3D Gaussian Splatting for Real-Time Radiance Field Rendering — <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2308.04079">https://arxiv.org/abs/2308.04079</a> — why the Gaussian representation is strong on the rendering axis.</li>
+<li>GaMeS: Mesh-Based Adapting and Modification of Gaussian Splatting — <a target="_blank" rel="noopener" href="https://arxiv.org/html/2402.01459v3">https://arxiv.org/html/2402.01459v3</a> — a hybrid connecting mesh editability with Gaussian rendering.</li>
+</ol>
+<h3>Counterarguments / limitations 2</h3>
+<ol>
+<li>Physics-IQ: Do generative video models understand physical principles? — <a target="_blank" rel="noopener" href="https://paperlayer.ai/abs/2501.09038v3">https://paperlayer.ai/abs/2501.09038v3</a> — the benchmark that measured realism and physical understanding as uncorrelated.</li>
+<li>SANA pipeline documentation (Hugging Face Diffusers) — <a target="_blank" rel="noopener" href="https://huggingface.co/docs/diffusers/v0.36.0/en/api/pipelines/sana.md">https://huggingface.co/docs/diffusers/v0.36.0/en/api/pipelines/sana.md</a> — official documentation for actual conditions of use and limitations.</li>
+</ol>
+<h3>Code 1</h3>
+<ol>
+<li>NVlabs/Sana — <a target="_blank" rel="noopener" href="https://github.com/nvlabs/sana">https://github.com/nvlabs/sana</a> — the official code for SANA and SANA-Video.</li>
+</ol><div class="locked"><div class="locked-blur" aria-hidden="true"><p>Where this episode meets your research and projects, what to read next, and questions to try asking appear here, personalized for you.</p><p>The connections change to match the topics and goals in your profile.</p></div><div class="locked-face"><div class="lock-ico">🔒</div><strong>[Personalized section] Connections to my research</strong><span>Opens when you fill in your profile</span><a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScQP-Erdad6DIun-1w47SDyTv5ff1cfbu-G_HJUQxiLUev6NQ/viewform" target="_blank" rel="noopener">Join the waitlist to open</a></div></div>
+</article>
+<div class="prevnext"><a href="ep10.html">← Previous EP.10. Five World-Model Camps, Five Different Scorecards</a><a href="ep05.html">Next → EP.05. Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open</a></div>
+</main>
+<footer><h2>All episodes</h2><ul>
+<li><a href="ep01.html">EP.01. Decision Models: Stop Making an LLM Do Every Judgment in Text</a></li>
+<li><a href="ep02.html">EP.02. Someone Says They&#x27;ve Solved JEPA — Should You Believe It?</a></li>
+<li><a href="ep03.html">EP.03. &quot;JEPA Was Really SVD&quot; — and Collapse as Convergence</a></li>
+<li><a href="ep04.html">EP.04. Can LLMs Replace Video Diffusion Models? Code Handles Structure, Diffusion Handles Priors</a></li>
+<li><a href="ep05.html">EP.05. Why Physics on 3DGS Goes Wrong: The Null Space Photographs Leave Open</a></li>
+<li><a href="ep06.html">EP.06. Why JEPA Keeps Collapsing: A Genealogy of Blocking the Easy Answer</a></li>
+<li><a href="ep07.html">EP.07. When Handing Work to a Coding Agent Becomes Handing Over Judgment</a></li>
+<li><a href="ep08.html">EP.08. LLM Post-Training, Mapped: SFT, Preference Learning, and RL</a></li>
+<li><a href="ep09.html">EP.09. Leaving Data Curation to an Agent</a></li>
+<li><a href="ep10.html">EP.10. Five World-Model Camps, Five Different Scorecards</a></li>
+<li><a href="ep11.html">EP.11. The Top-Ranked Skill Was Malware: Agent Supply-Chain Security</a></li>
+<li><a href="ep12.html">EP.12. GPT-Ada: RL Wherever Results Can Be Checked</a></li>
+<li><a href="ep13.html">EP.13. Did AI Create a New Mathematical Language? Arithmetic Tensor Geometry and Formal Verification</a></li>
+<li><a href="ep14.html">EP.14. Now on GitHub: Checking the &quot;We Solved JEPA&quot; Claim Against Our Checklist</a></li>
+</ul><p><a href="../">X University</a></p></footer>
+</body></html>
