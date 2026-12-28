@@ -55,7 +55,7 @@ footer li{margin:4px 0}
 <p><img alt="EP08 개념도" src="ep08-figure.png" /></p>
 <h2>출발점이 된 가이드</h2>
 <p>출발점은 Shani Singh의 LLM 포스트트레이닝·RL 가이드(2026-12-15)입니다. 이 가이드는 포스트트레이닝 전체를 한눈에 볼 수 있게 정리했고, 핵심은 "움직이는 부품(moving parts)"이라는 관점입니다. 어느 단계에서 무엇이 잘못됐는지를 부품별로 나눠 보자는 제안입니다 [2][3]. 저자의 작은 실험 결과는 본인이 보고한 것으로, 재현 여부는 확인되지 않았습니다. 그 실험에서 자주 인용되는 관찰은 그룹이 같은 점수를 받으면 페널티가 무의미해진다는 것입니다 [2]. 왜 그런지는 뒤에서 GRPO의 advantage 정의를 보며 설명합니다.</p>
-<p>이 편에서 뒤에 나오는 논문 근거와 신호의 축이라는 구분, 비용 구조, LLM 판정자 논의는 Singh 가이드에 없던 내용입니다. 2차 글 [2][3]의 평가 원칙, 예를 들어 같은 예산과 같은 평가셋으로 비교하자는 제안도 Singh 본인의 주장이 아니라 그 글을 쓴 사람들의 것입니다. 프런티어 랩의 실제 레시피 비율과 순서는 공개되어 있지 않으며, 공개된 것은 Tülu 3 같은 오픈 레시피뿐입니다. 아래 지도는 실제 절차가 섞이고 반복되는 현실을 이해하기 쉽게 단순화한 것입니다.</p>
+<p>이 편에서 뒤에 나오는 논문 근거와 신호의 축이라는 구분, 비용 구조, LLM 판정자 논의는 Singh 가이드에 없던 내용입니다. 2차 글 [2][3]의 평가 원칙, 예를 들어 같은 예산과 같은 평가셋으로 비교하자는 제안도 Singh 본인의 주장이 아니라 그 글을 쓴 사람들의 것입니다. 프런티어 랩의 실제 레시피 비율과 순서는 공개되어 있지 않으며, 공개된 것은 Tülu 3 같은 오픈 레시피뿐입니다. [12] 아래 지도는 실제 절차가 섞이고 반복되는 현실을 이해하기 쉽게 단순화한 것입니다.</p>
 <h2>지도의 축은 신호입니다</h2>
 <p>포스트트레이닝은 단계마다 다루는 데이터와 받는 신호가 다릅니다. 사전학습은 텍스트에서 다음 토큰을 신호로 받아 지식과 언어를 배우고, 대표적인 실패는 조수답지 않은 출력입니다. SFT는 시연 $(x, y)$의 토큰 우도를 신호로 받아 형식과 역할을 배우며, 표면만 흉내 내는 실패가 생길 수 있습니다. 보상모델을 쓰는 선호 단계는 쌍 $(y^+ \succ y^-)$의 비교 우도를 신호로 받아 취향의 대리 지표를 배우고, 보상 해킹이 대표적인 실패입니다. DPO는 같은 쌍을 직접 분류 손실로 학습하며, 오프라인이라 탐색이 없습니다. RLVR은 프롬프트와 채점기를 써서 0/1 보상을 받으며 검증 가능한 정확성을 배우고, 채점기의 빈틈이 실패로 이어질 수 있습니다.</p>
 <p>SFT의 손실은 사전학습과 같은 교차 엔트로피입니다. 차이는 마스킹에 있습니다. 프롬프트 토큰은 손실에서 빼고 답변 토큰만 학습합니다 [1]. 그래서 SFT가 가르치는 내용은 새 지식보다 어떻게 행동해야 하는지에 가깝습니다. LIMA가 잘 고른 예제 1,000개만으로 지시를 꽤 잘 따랐다는 결과가 이를 뒷받침합니다 [8]. 지식은 사전학습에서 오고, SFT는 그 지식을 어떤 형식으로 꺼내 쓸지를 정합니다.</p>
@@ -155,7 +155,7 @@ function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays|
 el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
 render();})();
 </script>
-<h2>레퍼런스 (13개)</h2>
+<h2>레퍼런스 (12개)</h2>
 <ol>
 <li>"How LLMs Are Trained After Pretraining: SFT, Reward Models, and RL Without the Alphabet Soup", HackerNoon입니다. 지도형 설명의 출발점입니다. <a target="_blank" rel="noopener" href="https://hackernoon.com/how-llms-are-trained-after-pretraining-sft-reward-models-and-rl-without-the-alphabet-soup">https://hackernoon.com/how-llms-are-trained-after-pretraining-sft-reward-models-and-rl-without-the-alphabet-soup</a></li>
 <li>Kalaris Labs, "LLM Post-Training: How to Evaluate RLVR and GRPO"입니다. Shani Singh 가이드를 인용하며 평가 규율을 정리한 글입니다. <a target="_blank" rel="noopener" href="https://kalarislabs.com/blog/llm-post-training-rl-evaluation">https://kalarislabs.com/blog/llm-post-training-rl-evaluation</a></li>
@@ -189,5 +189,6 @@ render();})();
 <li><a href="ep12.html">EP.12. 검증 가능한 환경마다 RL: GPT-Ada가 보여주는 다음 확장</a></li>
 <li><a href="ep13.html">EP.13. AI가 새 수학 언어를 만들었습니까: 산술 텐서 기하와 형식 검증</a></li>
 <li><a href="ep14.html">EP.14. GitHub에 공개됐습니다: &quot;JEPA를 풀었다&quot;는 주장, 체크리스트로 다시 보기</a></li>
+<li><a href="ep15.html">EP.15. 사람 영상 한 개로 휴머노이드가 일할 수 있을까요: ATLAS의 하네스</a></li>
 </ul><p><a href="./">X University</a></p></footer>
 </body></html>
