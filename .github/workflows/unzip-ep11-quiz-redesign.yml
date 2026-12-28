@@ -1,0 +1,25 @@
+name: unzip-ep11-quiz-redesign
+on:
+  push:
+    paths: ['.github/workflows/unzip-ep11-quiz-redesign.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack into docs and commit
+        run: |
+          Z=docs/ep11-quiz-redesign-upload-2026-12-28.zip
+          ls -l "$Z"
+          unzip -l "$Z"
+          unzip -o "$Z" -d docs
+          rm "$Z" .github/workflows/unzip-ep11-quiz-redesign.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "ep11 quiz redesign (interactive click grading) (unpacked) [skip ci]"
+          git push
