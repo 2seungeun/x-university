@@ -1,0 +1,26 @@
+name: Unpack EP.16 conclusion
+
+on:
+  push:
+    paths:
+      - '.github/workflows/unpack-ep16-conclusion.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack EP.16 conclusion and clean up
+        run: |
+          set -euo pipefail
+          unzip -o docs/ep16-conclusion-upload-2026-12-29.zip -d docs
+          rm docs/ep16-conclusion-upload-2026-12-29.zip
+          rm .github/workflows/unpack-ep16-conclusion.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Strengthen EP.16 conclusion highlight"
+          git push
