@@ -116,26 +116,70 @@ print(&quot;C:&quot;, round(render(0.2, 0.3, 0.971, 1.0), 3))
 print(&quot;B:&quot;, round(render(0.5, 0.5, 0.98, 1.0), 3))
 </code></pre>
 <p>Run it and A, C, and B all print 0.74. Three different interiors, one pixel value, and no way to tell from the photograph which interior is real. That ambiguity is the null space. A physics simulation consumes the interior — the mass and density distribution — as input, so feeding it values the photographs never determined makes the result depend on choices nobody validated. The central question is what should fill those undetermined degrees of freedom. As an exercise, find one more combination where <code>render</code> returns 0.74. Infinitely many exist.</p>
-<h2>Quiz</h2>
-<ol>
-<li>What happens during optimization to a parameter direction in the null space of the photometric loss?</li>
-<li>What topology advantage does MPM have over a mesh, and why does that advantage leave the identifiability problem untouched?</li>
-<li>Which two limitations did PhysGaussian state?</li>
-<li>In one sentence: why can the simulation be wrong while rendering PSNR stays high?</li>
-<li>How do gradients express the fact that material parameters $(E, \rho, \nu)$ escape the photometric loss, and why does video still leave no unique solution?</li>
-<li>Why can continuous-deformation-field 4DGS not represent cutting accurately, and why does the category-error verdict go too far?</li>
-</ol>
-<details>
-<summary>Answers</summary>
-<ol>
-<li>The gradient there is nearly 0, so optimization ignores it. Initialization, chance, and regularization decide the value.</li>
-<li>MPM has no connectivity, so cutting, fracture, separation, and merging come naturally. Photographs still fail to determine which particles sit where, with what mass and material, so the solver can simulate a wrong state very accurately.</li>
-<li>It does not model shadow evolution over time, and material parameters are set manually.</li>
-<li>PSNR scores the rendering axis, while mass, material, and internal structure live in the photometric null space and never reach the score.</li>
-<li>Material parameters never appear in rendering, so $\partial L_{\text{photo}}/\partial E = 0$ and the gradient is identically 0. With video, the compatible triples $(E, \rho, \nu)$ form a surface — scaling $E$ and $\rho$ together preserves the natural frequency — so the problem stays underdetermined and needs a prior for a unique answer.</li>
-<li>A homeomorphism preserves the number of connected components and the boundary topology, while cutting splits a component and exposes a new surface. Fading opacity can imitate the look, but the new surface's appearance and material state have to be created from nothing. The category-error verdict goes too far because Gaussian particles plus MPM form a legitimate discretization of continuum mechanics; the accurate diagnosis is missing state variables that observation cannot determine.</li>
-</ol>
-</details>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"a": 2, "link": "The same null-space structure returns in EP.06, where regularization cannot reach certain directions.", "o": ["Gaussians behind an opaque surface still contribute strongly to pixels, so more photos stamp the interior onto the surface.", "With enough Gaussians and varied viewpoints, total opacity alone determines the interior mass uniquely.", "Low transmittance past the front surface drives rear contributions near zero, so changing the interior barely moves the loss.", "The MPM grid automatically measures interior particles from the photos, recovering the initial mass distribution.", "Spherical-harmonic color also encodes density, so fixing material values separately settles the interior structure."], "q": "A solid ball and a hollow shell mixed with floaters render identically from the captured viewpoints. What mechanism keeps photo training from pinning down the interior mass distribution?", "tag": "Reading structure", "why": "Under alpha compositing, Gaussians behind an opaque surface contribute almost nothing, so swapping the interior set leaves the render and the photometric loss nearly unchanged. Opacity and size describe rendering contribution, not mass, so summing them cannot determine mass."}, {"a": 0, "link": "EP.06 has the matching trap: a collapsed model's training loss can look better than a healthy one's.", "o": ["Both numbers measure rendering and numerical stability; mass, material, and interior structure need separate checking.", "High PSNR exposes interior-structure error as pixel error, so the scene state can be taken as correct as well.", "Stability at a 20x larger time step shows the initial-state identification problem was solved along the way.", "An accurate solver corrects wrongly filled blanks back toward measured values during its integration steps.", "A demo that also reproduces changing shadows removes any effect of hand-set material parameters."], "q": "A demo reports high PSNR and implicit MPM that stays stable at a 20x larger time step, then claims the physical state itself is validated. Why does that claim overreach?", "tag": "Judging evidence", "why": "PSNR measures pixel error, so wrong mass, material, and interior structure in the null space never reach the score, and implicit-MPM stability only means the computation stops blowing up. Solver accuracy and state accuracy are separate axes."}, {"a": 4, "link": "Measuring the null space versus guessing it with a prior is the distinction running through EP.05.", "o": ["Video separates E, ρ, and ν uniquely, so the fitted value counts as a verified material property.", "If motion from a video-generation prior looks plausible, values inverted from that prior can be taken as matching reality.", "The gradient is zero for stills, but one video shrinks the surface of compatible combinations to a single point.", "Scaling E and ρ by the same factor changes natural frequency a lot, so frequency alone separates the two.", "Compatible triples form a surface: scaling E and ρ together preserves the natural frequency."], "q": "Someone fits Young's modulus E to the wobble frequency in a video and calls the result the material's actual value. Why is that hard to defend?", "tag": "Limits", "why": "Triples consistent with observed motion generally form a surface of solutions, and jointly scaling E and ρ leaves the natural frequency unchanged, so motion alone cannot separate them. Plausible-looking motion and correct material values are different achievements."}, {"a": 1, "link": "MPM's topology advantage and state identifiability stay separate problems here too.", "o": ["Does computing the deformation field faster also determine the cut surface's material automatically?", "Where did the appearance and material of the newly exposed interior surface come from?", "Does adding more Gaussians let a homeomorphic deformation split connected components on its own?", "Since the representation has no connectivity, like MPM, was the new surface information there all along?", "If rendering PSNR holds up, is the newly exposed surface's material state validated as well?"], "q": "A continuous-deformation-field 4DGS demo shows jelly being cut, faked by fading opacity in and out over time. What is the sharpest question to ask?", "tag": "Applying it", "why": "A homeomorphic deformation field preserves the number of connected components and the boundary topology, while cutting splits a component and exposes a surface that never existed. Opacity fading only imitates the look; the new surface's appearance and material state have to be invented."}, {"a": 3, "link": "As with verification design in EP.07, deciding what would count as grounds to trust stays a human call.", "o": ["Fill interior and material with the single most plausible prior, and hand planning one fixed trajectory as the answer.", "Apply strong isotropic regularization to remove needles, treat the null space as gone with them, and proceed.", "Keep rendering and simulation in one representation to avoid synchronization cost, prioritizing that in every case.", "Label what filled each blank, direction by direction, and carry uncertainty into planning as a distribution.", "Once floaters are removed and Gaussians surface-aligned, leave contact and mass judgments to the solver."], "q": "You want to use a photo-only scene for robot planning, where being wrong has consequences. Which way forward is most defensible by this episode's standards?", "tag": "Decision", "why": "The episode asks which tool fills which null-space direction, wants each filled blank labeled as an assumption, and treats carrying uncertainty through as a distribution as the honest output where errors matter. Fixing blanks with one prior or one regularizer removes any way to notice being wrong."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep05')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep05',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References (12)</h2>
 <h3>Starting Point 1</h3>
 <ol>

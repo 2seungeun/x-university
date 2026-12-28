@@ -91,24 +91,70 @@ loss = -math.log(sigmoid(margin))
 print(&quot;Margin:&quot;, round(margin, 3), &quot;DPO loss:&quot;, round(loss, 3))
 </code></pre>
 <p>It prints a margin of 0.09 and a DPO loss of 0.649. No reward model is involved; the loss directly encodes raising the good answer's relative probability over the bad one's. Notice that everything is measured against the reference policy (ref) — how far the policy has moved, rather than absolute probability. beta sets how strongly that movement is penalized. Too small and the model overfits to the preferences; too large and it barely moves. Try raising <code>logp_bad</code> to -2.1, where the bad answer also looks plausible, and watch the loss grow.</p>
-<h2>Quiz</h2>
-<ol>
-<li>"We did RLHF with GRPO" mixes up the axes. Why, and how would you say it correctly?</li>
-<li>The reward-model score keeps rising while actual quality turns down. Explain this using Gao et al.'s result, and say what the KL penalty does.</li>
-<li>You picked the checkpoint with the highest SFT score, ran RL, and got a worse result. Give two possible mechanisms.</li>
-<li>How do the signals in SFT and RL differ, in terms of the unit of data and what gets graded?</li>
-<li>Why does preference data selection matter so much? Connect your answer to the range over which the reward model approximates preferences.</li>
-</ol>
-<details>
-<summary>Answers</summary>
-<ol>
-<li>GRPO is an update algorithm, while RLHF names the reward source — a reward model learned from human preferences. Said properly, the two are stated separately: optimizing with GRPO using a human-preference reward model as the signal. RLVR+GRPO and RLHF+PPO are both possible combinations.</li>
-<li>A reward model approximates real preferences and carries generalization error. As the policy moves away in KL distance, it finds regions where the model overestimates quality and concentrates there, so the proxy score rises while the real score bends down. Gao et al. showed the bending follows a scaling law in KL distance. The KL penalty acts as a brake that delays this overoptimization.</li>
-<li>Variance collapse is one: pushing SFT up on similar data narrows the output distribution, reward variance inside RL groups disappears, and advantage becomes 0. Memorization is the other: fitting the surface of the demonstrations worsens held-out generalization, so RL starts from a worse distribution.</li>
-<li>SFT's signal is the answer-token likelihood of a demonstration $(x, y)$, trained with cross-entropy and prompt masking, so under teacher forcing it always predicts after correct tokens. RL's signal is a reward on trajectories the policy actually sampled, which covers behavior in states where the model has already made a mistake.</li>
-<li>The reward model fits preferences with Bradley–Terry only where preference pairs exist; elsewhere it guesses. Which pairs you collect therefore decides where the policy heads and where overoptimization can occur. Selecting preference data is itself a form of reward design.</li>
-</ol>
-</details>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"a": 4, "link": "The RLVR and GRPO failure modes EP.12 covers in depth only become visible once the axes are separated.", "o": ["RLHF is the update algorithm and GRPO is the reward source, so swapping the names keeps the meaning.", "DPO explores online, so it can discover and learn behaviors missing from the preference-pair data.", "RLVR names the critic that estimates value, and GRPO names the grader returning 0/1 rewards.", "PPO and GRPO say where the reward comes from, while RLHF and RLVR say how the model updates.", "GRPO and PPO are update algorithms; RLHF and RLVR name the signal source, so state combinations."], "q": "When these post-training terms go on one map, which classification keeps the axes unmixed?", "tag": "Reading structure", "why": "PPO and GRPO are algorithms saying how the model updates; RLHF and RLVR describe where the reward signal comes from. Stating them separately — optimizing with GRPO using a human-preference reward model as the signal — allows combinations like RLVR+GRPO and RLHF+PPO."}, {"a": 2, "link": "As in EP.12's RLVR discussion, the signal is clean only when the grader is accurate.", "o": ["Long reasoning demonstrably emerged on its own, proving the reachable range itself expanded.", "With no SFT, the numbers establish that RL created the underlying knowledge from scratch.", "Sampling efficiency in verifiable domains clearly rose; new paths versus likelier old paths is contested.", "Rule-based rewards make failures from gaps in the grader impossible in principle, by construction.", "Rising pass@1 makes pass@large-k, whether a correct path exists in the distribution, irrelevant."], "q": "DeepSeek-R1-Zero reportedly took AIME 2024 pass@1 from 15.6% to 71.0% with rule-based rewards and no SFT. Which interpretation does this episode support?", "tag": "Judging evidence", "why": "The careful claim on the map is that RLVR greatly improves sampling efficiency where correctness is verifiable; whether it expands what the model can reach at all remains unsettled. A wrong grader can also send the model confidently in the wrong direction."}, {"a": 1, "link": "Like EP.05's PSNR and EP.06's training loss, a rising proxy is not the same as improving reality.", "o": ["The KL penalty is a matter of taste, so removing it lets real scores keep rising with the proxy.", "The policy concentrates where the proxy overestimates quality; the KL penalty brakes that turning point.", "A Bradley–Terry reward model approximates preferences accurately even where no pairs cover the behavior.", "Which preference data gets collected has no bearing on where the policy heads or on reward design.", "Switching to DPO removes staleness when preferences shift, precisely because DPO works offline."], "q": "The reward-model score keeps climbing while actual quality peaks and turns down. Which mechanism and role for the KL penalty are right?", "tag": "Limits", "why": "The reward model is a proxy with generalization error, and as the policy drifts from the reference it finds regions scored generously relative to reality. Gao et al. showed this overoptimization follows a scaling law in KL distance, and the KL penalty delays the bend."}, {"a": 3, "link": "As with collapse in EP.06, when variance disappears the learning signal does too; it also continues EP.12's GRPO thread.", "o": ["Strengthen the penalty so relative advantage appears in the group, starting with more elaborate rewards.", "A high SFT score means a broad output distribution with plenty to explore, so keep the checkpoint.", "An accurate grader produces gradients even without within-group variance, so recheck grader accuracy.", "Variance collapse may zero the advantage; check prompt mix, pass@large-k, and held-out generalization.", "Switching to an offline method like DPO automatically explores behavior missing from the pair data."], "q": "You run RLVR+GRPO from the checkpoint with the highest SFT score, but group rewards keep coming out all 1s or all 0s and learning barely moves. Which diagnosis and next check fit this episode?", "tag": "Applying it", "why": "Identical group rewards mean zero variance and zero advantage, and no penalty, however strong, changes that. Pushing SFT up on similar data narrows the distribution until RL has nothing to compare, which is why pass@large-k and held-out generalization loss were proposed as alternative indicators."}, {"a": 0, "link": "As with verification design in EP.07, deciding what counts as a good answer remains a judgment call.", "o": ["Diagnose the missing signal, compare final behavior at equal budget and eval set, and flag judge bias.", "Run the most expensive RL first, since exploration fills in blanks even where there is no signal.", "Rank checkpoints by whichever stage metric — SFT accuracy, reward score, or RLVR curve — is highest.", "For hard-to-define tasks like creativity and taste, providing a 0/1 grader settles the signal problem.", "Preference labeling is expensive, so build DPO data once and keep using it as preferences shift."], "q": "A team facing a mix of format problems, taste problems, and verifiable-correctness problems is allocating a post-training budget. Which decision is most defensible by this episode's standards?", "tag": "Decision", "why": "Format problems call for SFT, taste for the preference stage, verifiable correctness for RLVR, and running RL where there is no signal is the most expensive waste. Stage metrics are all proxies whose rankings can reverse, so checkpoints should be judged by final behavior under the same budget and evaluation set."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep08')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep08',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References (12)</h2>
 <ol>
 <li>"How LLMs Are Trained After Pretraining: SFT, Reward Models, and RL Without the Alphabet Soup," HackerNoon. Starting point for the map-style explanation. <a target="_blank" rel="noopener" href="https://hackernoon.com/how-llms-are-trained-after-pretraining-sft-reward-models-and-rl-without-the-alphabet-soup">https://hackernoon.com/how-llms-are-trained-after-pretraining-sft-reward-models-and-rl-without-the-alphabet-soup</a></li>

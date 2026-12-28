@@ -89,13 +89,70 @@ for camp, table in scores.items():
           min(table, key=table.get))
 </code></pre>
 <p>Running it gives Representation (JEPA) an average of 0.75, weakest on planning possible; video generation 0.68, weakest on long-term consistency; 3D/spatial 0.75, weakest on new viewpoint; action/robot 0.55, weakest on control success rate; and code 0.88, weakest on executable. A claim that the world model problem is solved means little until someone says which scorecard they mean, because the items being measured differ by camp. The weakest item often tells you more than the average: image quality of 0.95 alongside long-term consistency of 0.4 describes a model that makes video without maintaining a world. With any new claim, ask which scorecard produced it and where the weakest item sits. You could also add an item from a camp you care about and watch how the average moves.</p>
-<h2>Quiz</h2>
-<ol>
-<li>You are trying to use the model ranked number one on a video quality benchmark for robot planning. What additional evidence is needed?</li>
-<li>Neither JEPA nor MuZero reconstructs pixels. Why, then, did we divide them into different camps?</li>
-<li>Explain why the fact that Marble is strong on geometric consistency does not guarantee an ability to predict dynamics.</li>
-</ol>
-<p>(You can check the answers in the app's grading feature. In the free section, only the questions are public.)</p>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"tag": "Reading structure", "q": "A new model builds a persistent 3D scene exportable as a Gaussian splat, with accurate rendering from new viewpoints. In this episode's frame, what do you ask first?", "o": ["Its rank on video-quality benchmarks and how plausible and temporally consistent its generated frames look over time", "Whether state is 3D geometry and grading stops at geometry and viewpoint consistency", "How well reward, value, and policy predictions guide its search", "How exactly executable code reproduces counterfactual outcomes", "Whether distance to a goal representation shrinks without collapse"], "a": 1, "why": "Splats, meshes, and novel-view rendering are the 3D/spatial camp's material and scorecard. Claims must not extend past what that grading reaches, such as dynamics.", "link": "As in the EP.02/EP.14 JEPA discussion, what you predict decides how you are graded."}, {"tag": "Judging evidence", "q": "What extra evidence does the episode require before using the top video-quality model for robot planning?", "o": ["A longer real-time demo holding scene consistency for several minutes while the camera moves through the generated world", "Press coverage showing enough funding and development resources", "Planning and control success on a shared task with the same start, actions, and criteria", "Internal metrics showing pixel error below representation prediction error", "Announced figures for interactive generation at 720p and 24fps"], "a": 2, "why": "The correlation between video metrics and robot planning has barely been measured. A shared task under identical conditions is what can settle a cross-camp claim.", "link": "EP.04 video plausibility sits on a different axis from embodied closed-loop evidence."}, {"tag": "Limits", "q": "Neither JEPA nor MuZero reconstructs pixels. Why does the episode still place them in different camps?", "o": ["JEPA writes the world as code while MuZero builds it as 3D geometry", "JEPA is graded only on closed-loop success on a real robot while MuZero is graded on generated video quality and consistency", "JEPA predicts only rewards while MuZero must match future observation representations", "JEPA is graded on matching observation representations; MuZero on reward, value, and policy", "Both share one scorecard and differ only in training data scale"], "a": 3, "why": "JEPA's latent state is graded against masked or future observation representations, with goal distance as planning cost. MuZero need not match observations; it summarizes only what decisions require.", "link": "What grades the latent state separates the camps more than dropping pixels unites them."}, {"tag": "Applying it", "q": "A 3D model keeps the scene perfectly stable as the camera moves, yet cannot predict how a cup moves when pushed. Which diagnosis fits the episode?", "o": ["Geometry can be strong while mass, friction, and contact are absent, so dynamics need another model", "Accurate rendering means the physical state, including mass and friction, is right, so the controller must be at fault for motion failures", "This is representation collapse, with every state converging to one vector", "Autoregressive exposure bias is compounding errors across generated frames", "Code rules have diverged from reality and counterfactuals no longer reproduce"], "a": 0, "why": "A splat or mesh records what is where; it is not a transition rule for applied force. Building a stationary world and predicting a moving one are different jobs.", "link": "Adding a physics solver to 3D structure is a reach for the embodied scorecard."}, {"tag": "Decision", "q": "Which experiment design best matches the episode's idea of a fair cross-camp comparison?", "o": ["Collect each camp's best benchmark score and rank the averages", "Use demo immersion and funding size as proxies for technical maturity", "Convert video quality, rendering error, representation error, and execution accuracy into one common number and rank all five camps", "Generalize one representative model's success figure to the whole camp", "Measure success, planning time, and data on the same task, start state, and criteria"], "a": 4, "why": "Fair comparison starts from a common task. Transplanting metrics, demos, or funding are the three misreadings to avoid, and one representative figure cannot rank entire camps.", "link": "Ask which scorecards a system has passed, not which camp wins."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep10')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep10',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References (13)</h2>
 <ol>
 <li>loveCD (@loveCDaily), the satirical post on the five world-model camps. Source of the camp framing; its mention of solving JEPA is treated here as an unverified claim.</li>

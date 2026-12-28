@@ -95,13 +95,70 @@ print(&quot;Tasks to keep next round:&quot;, select(tasks))
 # Loop: select -&gt; train -&gt; re-measure success rate -&gt; the range shifts -&gt; select again
 </code></pre>
 <p>Run it and the tasks to keep are the moderate task and the hard task. The easy, impossible, and broken tasks get dropped. Next round, only the hard task remains. The judgment that matters in curation is whether a task sits at a level this model can learn from right now. At 95% success, the model already knows it. At 2%, there is almost no signal to learn from. Either way, training time is wasted. An agent can judge that range and generate the tasks, though where to set the range in the first place is still a human design decision. Try raising <code>lo</code> to 0.4, so the hard task drops out, and see what changes.</p>
-<h2>Quiz</h2>
-<ol>
-<li>Why must 39.7% and 98.0% not be compared directly? What is the fair comparison pair?</li>
-<li>Give two examples of a successful demonstration that is not a learnable demonstration, and explain what failure each creates in policy learning.</li>
-<li>Explain how this loop structurally resembles RLVR, and the risk that resemblance creates.</li>
-</ol>
-<p>(You can check the answers in the app's grading feature. In the free section, only the questions are public.)</p>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"tag": "Reading structure", "q": "Why is it an overstatement to read the 98.0% result as the effect of cleaning the data alone?", "o": ["The agent redesigned the policy architecture each round and kept the best one", "Held-out scenes were placed directly into training to raise the success rate", "Teacher code, demonstration distribution, and recipe changed; only the architecture stayed fixed", "Privileged code also ran on the real robot, reading ground-truth state live", "A human analyzed every failure and specified each revision for the agent"], "a": 2, "why": "The episode says the policy architecture and training algorithm stayed fixed while the agent optimized teacher code, data distribution, and recipe around them. The gain cannot be credited to filtering alone.", "link": "EP.01 data selection, extended from choosing examples to rewriting the rules that generate them."}, {"tag": "Judging evidence", "q": "What is wrong with placing 39.7% beside 98.0% and claiming a 58.3-point gain over public data?", "o": ["39.7% averages only the 9 tasks with public data, so the fair pair is 31.3% to 98.0% on the same 11 tasks", "39.7% is the privileged-code ceiling, so the fair pair is 99.1% to 98.0%", "98.0% is a multitask average over 50 scenes per task and cannot sit beside single-task figures from a different evaluation setup", "Both figures share the same tasks; only the scene counts differ, so avoid subtraction", "39.7% comes from the abstract and should always be read below body figures"], "a": 0, "why": "The denominators differ: 39.7% covers 9 tasks with public data, while 98.0% covers 11 single tasks. The central comparison is initial code at 31.3% versus post-curation at 98.0% on those same 11 tasks.", "link": "Read every number with its denominator and comparison conditions attached."}, {"tag": "Limits", "q": "Which pairing matches the episode's examples of demonstrations that succeed for the teacher yet teach the student poorly?", "o": ["Short pauses and one consistent strategy make the policy converge too quickly", "Long pauses teach staying still as correct, and mixed strategies average into an action that fails", "Full contact information and object poses in the camera make the policy memorize the teacher's reasons and repeat them in new scenes", "Overly robust motions let small errors return to the original trajectory too easily", "A wide initial-state distribution makes the policy generalize too far to new layouts"], "a": 1, "why": "Long pauses reward inaction, and ambiguous strategies produce an averaged action matching neither option. Consistent strategies and wide distributions are not the flaws named in the episode.", "link": "Observability, consistency, and robustness separate successful data from learnable data."}, {"tag": "Applying it", "q": "With the code example's keep-range of 0.15 to 0.85, which tasks at success rates 0.95, 0.55, 0.25, and 0.02 should stay for the next round?", "o": ["Only 0.95 and 0.55, because tasks already going well give the cleanest signal", "Only 0.02, because the most failures must carry the most learning signal", "All four tasks, because dropping any task narrows the distribution too much", "The 0.55 and 0.25 tasks, because they sit in the learnable range", "The 0.95 and 0.02 tasks, because mixing easy and hard keeps balance"], "a": 3, "why": "The example keeps only what the current model can plausibly learn from. At 0.95 the model already knows it; at 0.02 there is almost no signal, so both waste training time.", "link": "EP.01's selection question shifts from 'is it good data?' to 'can this model learn from it now?'"}, {"tag": "Decision", "q": "Before trusting this loop on new objects and environments, what evidence should you ask for first?", "o": ["More held-out scenes from the same distribution, pushing 98.0% closer to the 99.1% ceiling", "The same figure after swapping π0.5 for a different policy architecture", "A higher agent budget so collection, training, and submission repeat more often", "Videos of simulation successes that look plausible to a human viewer", "Repeated runs per task plus generalization to new objects, layouts, and environments"], "a": 4, "why": "Evaluation used held-out scenes from the same distribution, with one run per task. A score-maximizing loop can exploit its proxy, so out-of-distribution generalization and run-to-run variance come first.", "link": "EP.12 RLVR: optimizing a grader's score can pull the proxy away from the real goal."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep09')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep09',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References (11)</h2>
 <ol>
 <li>Zhu et al., <em>Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</em>, arXiv:2612.06252. The central paper here, and the source of the key figures. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.06252v1">https://arxiv.org/abs/2612.06252v1</a></li>

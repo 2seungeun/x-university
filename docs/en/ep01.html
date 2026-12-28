@@ -157,17 +157,70 @@ print(f&quot;mean claimed probability {claimed:.2f} vs actual accuracy {actual:.
 </code></pre>
 <p>Run it and you get an auto-handled share of 0.375, an error rate among auto-handled cases of about 0.333, a mean claimed probability of 0.93, and an actual accuracy of 0.67. <code>route</code> is the interface this episode is about: because the model returns a probability instead of text, one threshold splits auto-handling from escalation. Move the threshold and coverage (the auto-handled share) and the error rate move in opposite directions; you cannot have both. The last lines check calibration. If the claimed probability and the actual accuracy have drifted apart, even a carefully chosen threshold does you no good.</p>
 <p>Try <code>threshold</code> at 0.80 and at 0.95, and watch how coverage and the error rate trade off.</p>
-<h2>Quiz</h2>
-<ol>
-<li>Of 1,000 cases where the model answered with probability 0.9, only 710 were correct. What goes wrong if you set auto-handling at a threshold of 0.85? Look at the left side of the figure.</li>
-<li>An error costs 4 times as much as abstaining (handing off to a human). What threshold does Chow's rule give you, and what do you have to assume about the probabilities to use it?</li>
-<li>A decision model trained only on synthetic data meets real traffic. Where does it break first, and why would an accuracy dashboard not show it?</li>
-</ol>
-<details><summary>Answer direction</summary>
-<ol>
-<li>The model is overconfident, so the threshold lets errors through automatically at a much higher rate than intended. Fix the calibration first. 2. 4/5=0.8, and it assumes the probabilities are calibrated. 3. In the tail of the distribution, among rare and ambiguous cases. Average accuracy is dominated by common cases, so the collapse in the tail stays hidden.</li>
-</ol>
-</details>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"tag": "Reading structure", "q": "Why does adding more questions to a decision model barely increase response time?", "o": ["Each question re-encodes the whole state from scratch, in parallel", "Option tokens are generated one by one and stacked in a cache", "The shared state prefix is encoded once and question suffixes attend to it", "The model switches to a smaller classification head as questions pile up", "All questions are merged into one long prompt for the LLM to narrate"], "a": 2, "why": "The state is encoded once as a shared prefix, and probabilities are read off the option-letter tokens for each question. Nothing is re-read per question or decoded as text, so extra questions cost little.", "link": "Like EP.04's division of labor, splitting the interface changes where the cost sits."}, {"tag": "Judging evidence", "q": "What is the most accurate way to read mammoth-1 ranking 1st of 208 on the Jev Decision Index?", "o": ["Vendor-reported, on a competitor-run index with a public split; a claim until reproduced", "Beating 208 models means its probabilities stay calibrated on real production traffic", "A top ranking means judgment learned from synthetic data survives distribution shift", "Rankings may move across versions, but being first is a fixed fact either way", "Being faster than reasoning models means the quality of judgment is verified too"], "a": 0, "why": "The episode labels the score and speed as vendor-reported, and flags who runs the index, the public split, and version sensitivity. Speed and rank do not prove calibration on real traffic.", "link": "The same claim-versus-verified split as EP.02: check for an artifact and a reproduction first."}, {"tag": "Limits", "q": "Of 1,000 cases where the model said 0.8, only 620 were right. What happens if you auto-process everything at or above 0.8?", "o": ["Real errors run below the nominal 20%, so you can safely widen automation", "High average accuracy makes this bucket's mismatch irrelevant to thresholding", "Adding an abstention option automatically aligns this bucket with reality", "The bucket is overconfident, so about 38% errors pass, not the intended 20%", "Rewriting every probability as 0.62 calibrates all buckets at once"], "a": 3, "why": "Saying 0.8 promises roughly 800 of 1,000 correct; 620 means overconfidence. Thresholds must be set against the actual error rate, not the stated probability.", "link": "As in EP.03, a healthy-looking number can hide a broken state underneath."}, {"tag": "Applying it", "q": "In a review step, an error costs 3× as much as abstaining and handing off to a person. What threshold does Chow's rule give, and on what premise?", "o": ["0.25, assuming accuracy exceeds the cost ratio", "0.75, assuming the probabilities are calibrated", "0.67, assuming the option order stays fixed", "0.90, assuming enough synthetic data was used", "0.33, assuming a third of cases are abstentions"], "a": 1, "why": "When an error costs k times an abstention, the threshold is k/(k+1), here 3/4 = 0.75. That arithmetic only holds if stated probabilities match actual frequencies.", "link": "Like EP.02's compounding success rates, check the premise before trusting the formula."}, {"tag": "Decision", "q": "Decision calls just got cheap, so you want to split an agent's judgment into 20 steps at 95% accuracy each. What should you weigh first?", "o": ["Whether more steps cancel each other's errors and raise overall accuracy", "Whether producing no text automatically leaves enough audit evidence", "Whether fixed options keep end-to-end success flat as steps multiply", "Whether lowering the threshold cuts chained errors and risk together", "Without recovery, overall success falls to about 36%, so weigh that against the gain"], "a": 4, "why": "0.95^20 is about 0.36, so cheap judgments still compound into failure when chained. Raising coverage raises selective risk; you cannot improve both at once.", "link": "The same multiplication as EP.02's robot, where one step's error feeds the next input."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep01')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep01',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References</h2>
 <p><strong>Starting point</strong></p>
 <ol>

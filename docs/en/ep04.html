@@ -99,22 +99,70 @@ def psnr(mse, peak=1.0):
 print(&quot;MSE 0.001 -&gt; PSNR&quot;, round(psnr(0.001), 1), &quot;dB&quot;)
 </code></pre>
 <p>Running it prints <code>box (0.0, 0.0)</code>, <code>ball (0.3, 0.1)</code>, and <code>MSE 0.001 -&gt; PSNR 30.0 dB</code>. Geometry-determined parts like projection, code computes exactly, and if the camera moves, the box stays where the box is. The color of the back of the box and the softness of its shadow are nowhere in the code; filling those in plausibly is the job of learned priors. And since PSNR is a logarithmic transform of pixel error, it comes out low when the texture differs even if the structure is right — one more reason not to judge the division of labor by a single number. Try moving the camera to <code>(2, 0, 5)</code> and check whether the two objects shift on screen the way geometry says they should.</p>
-<h2>Quiz</h2>
-<ol>
-<li>What role does the LLM play in SANA? (a) Video generator (b) Text encoder / condition interpreter (c) Autoencoder</li>
-<li>The 8.5dB difference between PSNR 31.9 and 23.4 corresponds to how many-fold a difference in MSE? And what should you check before citing this pair of figures?</li>
-<li>What did Physics-IQ conclude about realism and physics?</li>
-<li>Give the decisive difference between the code layer's output and the diffusion layer's output in one word.</li>
-</ol>
-<details>
-<summary>Answers</summary>
-<ol>
-<li>(b). It is a text encoder that replaces T5 with a small decoder-only LLM.</li>
-<li>About 7.1-fold. The figures come from the blog's comparison of the same scene, so make that clear when you cite them.</li>
-<li>Visual realism and physical understanding are not significantly correlated. Drawing well and moving correctly are separate axes.</li>
-<li>Verifiability. Code is verified by execution and asserts; a diffusion sample allows only after-the-fact evaluation.</li>
-</ol>
-</details>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"tag": "Reading structure", "q": "In the code–diffusion split, what happens if the interface between the layers is too coarse?", "o": ["Diffusion may ignore the structural signal, and counts or trajectories drift again", "Diffusion runs out of work, so code ends up specifying texture too", "Asserts in the code layer automatically verify the final video's physics", "A fixed camera path guarantees multi-view consistency on its own", "Finer structure automatically conveys contact and material information"], "a": 0, "why": "Interfaces like a draft video or scene graph fail both ways: too coarse and diffusion ignores the structure, too fine and diffusion has nothing left to do. A white model also carries no contact, material, or mass.", "link": "Like EP.01's option design, where you draw the boundary sets what the model can be confident about."}, {"tag": "Judging evidence", "q": "What is the right way to cite the PSNR pair — Gaussian 31.9dB, mesh 23.4dB?", "o": ["An 8.5dB gap means about 8.5× the MSE, so mesh is useless", "A blog-reported same-scene rendering figure; on editability the ranking can flip", "Higher PSNR means count, permanence, and physics understanding improved too", "Dataset and resolution are confirmed, so it can be cited as a general law", "Mesh is strong at lighting control, so the PSNR figure itself must be wrong"], "a": 1, "why": "8.5dB is about 7.1× in MSE terms and shows a rendering-fidelity advantage only. Mesh suits editing, collision, and physics solvers, so changing the axis changes the verdict — and the detailed conditions are hard to confirm from the post.", "link": "Like EP.01's index ranking, one axis's score is not overall quality."}, {"tag": "Limits", "q": "Applying Physics-IQ's lesson to evaluating a new video model, which conclusion follows?", "o": ["As realism rises, physics understanding rises in the same proportion", "A higher VBench-style score guarantees better count and permanence", "Early models scored low, so later models' physics need no evaluation", "A benchmark built on real footage cannot be used for generative models", "Looking right and moving right are separate axes and must be measured separately"], "a": 4, "why": "In Physics-IQ, visual realism and physics understanding did not significantly correlate. One evaluation score therefore does not guarantee improvements in count, permanence, or physics.", "link": "As EP.02 separated offline accuracy from robot success, plausible output and correct motion differ."}, {"tag": "Applying it", "q": "You need three spheres at different heights to drop simultaneously, with smoke curling through the scene. Which division of labor fits best?", "o": ["Hand everything to diffusion and state the simultaneous drop firmly in the prompt", "Write rules for the smoke's texture in code and drop diffusion entirely", "Code locks count, heights, and contact timing; diffusion fills in smoke and materials", "Let SANA's LLM text encoder generate the spheres' trajectories directly", "Picking the higher-PSNR representation makes the drop constraint hold automatically"], "a": 2, "why": "A simultaneous-drop constraint is unambiguous in a short program but hard for a pixel model, while smoke statistics belong to learned priors. Geometry errors in the guide still carry into the final video, so that needs its own check.", "link": "As EP.02's JEPA drops detail to predict meaning, each layer owns different information."}, {"tag": "Decision", "q": "Your code-guided, diffusion-rendered video violates a structural constraint. Which open question from the episode applies?", "o": ["Who builds the checker, and if the checker is a VLM, what happens when it is wrong?", "Diffusion samples raise no errors, so is checking impossible in principle?", "The code layer is verified by execution, so can final-video checks be skipped?", "If cost rises to hundreds of dollars, do constraint violations disappear on their own?", "Does stronger compression remove the priors and with them the violations?"], "a": 0, "why": "The code layer is verified by execution and asserts; the diffusion layer only allows after-the-fact evaluation. Who catches final-video violations, and how that checker's own errors are handled, remains open.", "link": "Like EP.01's judge biases, the checking model can carry position and verbosity bias too."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep04')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep04',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References (14)</h2>
 <h3>Starting points 3</h3>
 <ol>

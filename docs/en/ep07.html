@@ -90,24 +90,70 @@ for week in range(1, 13):
         print(f&quot;Week {week}: acceptance rate {accept_rate:.2f}, cumulative undetected errors {undetected:.2f}&quot;)
 </code></pre>
 <p>Running it, week 4 shows an acceptance rate of 0.78 with cumulative undetected errors at 0.15. By week 8 those numbers are 0.86 and 0.31, and by week 12, 0.94 and 0.49. Nobody decided to surrender; the acceptance rate crept up, errors accumulated quietly, and because few errors surfaced, accepting felt safer still. Random-sample reviews, decision records, and asking for counterexamples all insert friction into that loop. Try adding a line that resets the acceptance rate to 0.70 every 4 weeks and see how much the cumulative errors drop.</p>
-<h2>Quiz</h2>
-<ol>
-<li>When the AI was wrong, accuracy dropped below the no-AI level. Why does that count as evidence of surrender, and why does the confidence result matter?</li>
-<li>An agent wrote the code and the tests, and the tests pass. What has that green light failed to prove?</li>
-<li>The METR experiment (−19%) and the Copilot experiment (+55.8%) seem to contradict each other. Explain why they do not, in terms of task conditions.</li>
-<li>How do offloading and surrender differ? Can you tell them apart by how much someone uses AI?</li>
-<li>Name two kinds of friction that protect judgment. Why does friction help?</li>
-</ol>
-<details>
-<summary>Answers</summary>
-<ol>
-<li>It shows people accepting AI advice without checking it. When the AI was wrong, accuracy fell to −15%p relative to the baseline, yet confidence rose. That confidence removes the reason to check next time, and the loop carries deferral into surrender.</li>
-<li>If the implementation and the tests rest on the same assumptions, passing may only mean the assumption was written twice. A check that is not independent proves very little.</li>
-<li>METR timed experienced developers on complex tasks in a familiar codebase, verification included (−19%). The Copilot experiment timed unfamiliar, simple implementation tasks (+55.8%). With different difficulty, familiarity, and checking costs, opposite signs are unsurprising.</li>
-<li>With offloading you delegate the work but keep ownership and verification. With surrender you accept output you have not really looked at, and it becomes your own thinking. Usage volume does not separate them; explainability does. If you cannot say why something is right, you have surrendered it, however much help you took.</li>
-<li>Writing down your hypothesis and criteria before seeing the result, asking for a counterexample, and letting the agent quiz you are all examples. Checking costs more than generating now, so people skip it for understandable reasons. Friction builds checking into the workflow instead of relying on willpower, which slows the drift.</li>
-</ol>
-</details>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"a": 3, "link": "Like EP.01's thresholds, small deferrals accumulate until judgment has quietly crossed over.", "o": ["Offloading: the AI does the work while the human keeps ownership and verification, a healthy division of labor.", "Normal progress up the abstraction ladder, like programming without knowing compiler internals.", "Automatically surrender, because heavy usage volume is itself the criterion that separates the stages.", "Deferral: unchecked output feeds the next step, and a guess gradually hardens into treated-as-fact.", "System 2 deliberation, with slow thinking relocated into an external system."], "q": "An agent's hypothesis goes into the next design step unchecked, and a few weeks later the team cites it as fact. Where does that sit on Osmani's spectrum?", "tag": "Reading structure", "why": "Deferral is exactly unchecked output entering the next step until a hypothesis is treated as fact. The dividing line is not usage volume but explainability — whether you can still say why the result is right."}, {"a": 1, "link": "As in EP.11's skill security, the trusting side's confidence replacing verification is the danger point.", "o": ["The accuracy drop came from harder tasks, and the confidence rise is a separate, unrelated effect.", "Following wrong advice below baseline while growing more confident removes the reason to check next time.", "+25%p outweighs −15%p, so skipping verification always wins on average by simple arithmetic.", "Time pressure, incentives, and feedback made the pattern disappear, so it is about conditions, not structure.", "Surrender was smallest among people who trusted AI most and enjoyed thinking things through least."], "q": "In Shaw and Nave's experiment, accurate AI advice raised accuracy +25%p over baseline, wrong advice lowered it −15%p, and confidence rose even when the AI was wrong. Why does that combination read as evidence of surrender?", "tag": "Judging evidence", "why": "Falling below baseline on wrong-AI trials is the behavioral signal of accepting advice without checking it. Rising confidence then erases the need to verify, so correct answers reduce checking and missed errors strengthen the belief that the AI is always right."}, {"a": 4, "link": "As with EP.11's skill security, the maker's own explanation must not stand in for verification.", "o": ["Fluent explanations raise both acceptance and team performance, so explanation quality alone justifies trust.", "On tasks outside the boundary, the AI group still scored 19%p higher than the group without AI.", "Passing tests guarantees that the implementation's and the tests' assumptions are independent of each other.", "The competence boundary is easy to see, so crossing it stays noticeable even after judgment is handed over.", "Explanations can raise acceptance regardless of correctness, and performance can drop outside the boundary."], "q": "The agent's explanation is fluent and the tests pass, but the task may sit outside AI's competence boundary. What does this episode's evidence say to watch most carefully?", "tag": "Limits", "why": "Bansal et al. found AI explanations did not improve team performance further but raised acceptance whether the AI was right or wrong, and Dell'Acqua et al. found scores 19%p lower outside the boundary. The boundary is invisible, so once the judgment needed to locate it is handed over, crossing it goes unnoticed."}, {"a": 0, "link": "As in EP.11's skill security, when maker and grader share assumptions, the check is mostly decoration.", "o": ["Measured time including verification, and check independence: one misunderstanding may sit in code and tests alike.", "Trust the felt speed and cut approval steps, since perception and measurement matched in the METR experiment.", "Assume the same sign as the 55.8% speedup on simple tasks, extending it to complex work in a familiar codebase.", "Skip reading the diff when the explanation is smooth, because a fluent account is evidence of understanding.", "Have the same agent write more tests, since a larger count automatically secures the checks' independence."], "q": "An experienced team hands both code and tests to an agent in a complex codebase they know well, and it feels faster. What should be checked first?", "tag": "Applying it", "why": "In METR's trial developers were 19% slower while estimating they were 20% faster, and Copilot's +55.8% timed unfamiliar, simple tasks; difficulty, familiarity, and checking cost flip the sign. When one agent writes code and tests, a green light may only mean the same assumption got written twice."}, {"a": 2, "link": "Like EP.01's thresholds, once failure cost crosses a line, the way you delegate has to change.", "o": ["Delegate problem definition, success criteria, verification design, and boundary judgment; keep only the approve button.", "Understand every internal structure, so stopping agent use entirely is the only option for high-cost decisions.", "Keep problem definition, independent verification design, and boundary and failure-cost judgments human; offload low-risk execution.", "Run a willpower campaign to check more often, which fixes the structure even when generation costs nearly zero.", "Just reduce usage volume, since explainability then recovers on its own without any deliberate friction."], "q": "You are using an agent on a decision where being wrong is expensive. Which allocation keeps judgment where this episode says it remains?", "tag": "Decision", "why": "Judgment remains in problem definition, verification design, and boundary judgment; low cost can be handed over, high cost means holding the reasoning yourself. When checking costs more than producing, people rationally check less, so the remedy is structure that makes verification happen, not willpower."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep07')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep07',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References (11)</h2>
 <ol>
 <li>Addy Osmani, "Critical thinking when agents do the work" (X article, 2026-11-03), a reprint. Source for the spectrum and the suggested habits. <a target="_blank" rel="noopener" href="https://www.bytewoops.com/en/articles/content-f4348ddff4c5">https://www.bytewoops.com/en/articles/content-f4348ddff4c5</a></li>

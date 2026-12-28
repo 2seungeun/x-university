@@ -149,6 +149,70 @@ footer li{margin:4px 0}
 <p>Three things to watch for in the next release: success rates broken down by task, how much performance drops in an ablation that swaps in a different representation, and how well it holds up when the object, background, and room change. V-JEPA 2-AC is a good model for reporting this — 65% for picking up a cup, 25% for picking up a box, numbers split by task.</p>
 <p>The GitHub release has happened, and by the author's account it shows a JEPA representation crossing over to a real robot. What remains is checking the details, and how far the result extends.</p>
 
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"tag": "What a one-take proves", "q": "Given what the author means by “one-shot,” why is a long uncut take stronger evidence than a short clip of a clean success?", "o": ["It means the robot succeeded on its first try, so the success rate is effectively 100%.", "One mistake changes the input to the next movement and errors compound, yet the run continues to the end with hesitation, drops, and regrasping left in.", "A longer video implies more simulated trajectories were used for training.", "An unedited video means friction in simulation and on the real robot are identical.", "In a long recording, camera position and lighting are automatically held fixed."], "a": 1, "why": "Here “one-shot” means a continuous recording from start to finish, not success on the first attempt. Because each mistake changes the next input in robot control, finishing a long take with recovery visible is stronger evidence than a brief clean success.", "link": "EP.02 — why errors compound in a closed loop"}, {"tag": "Fact vs. claim", "q": "After the December 23 GitHub release, which split between what can be stated as fact and what remains a claim is correct?", "o": ["Fact: code and weights are public, so anyone can reproduce it / Claim: the tasks in the videos happened on a real robot", "Fact: whether 18M is the whole policy or only the encoder has been confirmed / Claim: the official page and videos went up on GitHub", "Fact: a comparison table establishing benchmark SOTA has been released / Claim: 500–1,000 simulated trajectories were used per task", "Fact: the official page and real-robot videos are public / Claim: an ~18M policy was trained only on simulated trajectories and deployed zero-shot on a real robot", "Fact: the input has been confirmed as vision only / Claim: the videos contain regrasping and error correction"], "a": 3, "why": "What went public is the official page and the real-robot videos; code, a paper, and weights are still missing. Training on simulation alone and deploying zero-shot remains the team's claim, and neither the 18M breakdown nor the input conditions have been confirmed.", "link": "EP.02 checklist — artifacts, comparisons, failures"}, {"tag": "The missing denominator", "q": "One-take videos exist, so why does “how far does real-robot zero-shot go?” still rate only △ Partial?", "o": ["There is no denominator — no count of attempts and successes — and no stated scope for unseen positions, objects, or rooms.", "Only five videos were released, so too few tasks are covered.", "Regrasping appears in the videos, so it cannot be said that no failure ever occurred.", "An ~18M policy is too small in principle to perform contact-rich tasks.", "500–1,000 simulated trajectories is more than the roughly 10 demonstrations in the leaked story."], "a": 0, "why": "Showing successful runs is different from showing how often the policy succeeds. Without attempts and successes there is no success rate, and without knowing which axes — position, object, room — were varied, the scope of “zero-shot” cannot be pinned down.", "link": "EP.02 — what V-JEPA 2-AC success rates actually scope"}, {"tag": "Demonstrations vs. trajectories", "q": "A new case: another team releases a video claiming “learned from 10 demonstrations, succeeded on a real robot,” but the training data turn out to be 800 simulated trajectories and the video shows evaluation runs. Applying EP.14's distinction, which reading needs correcting first?", "o": ["10 demonstrations and 800 trajectories are the same data in different units, so the numerical difference does not matter.", "The more simulated trajectories there are, the more real-robot demonstration collection must have cost.", "Once evaluation video is public, whether training data came from simulation or reality no longer needs distinguishing.", "How trajectories were made — planner-generated or filtered to successes only — matters less when data are scarce.", "Demonstrations and trajectories differ in unit and source, and “demonstration” in an evaluation video must not be read as training demonstrations."], "a": 4, "why": "A demonstration is usually an expert showing the task, while a trajectory is one record of states and actions; the unit and the source both differ. The “demonstration” label on evaluation footage is not training data, and how trajectories were generated and selected defines the range of worlds the model has seen.", "link": "EP.09 — successful data vs. learnable data"}, {"tag": "Isolating JEPA's contribution", "q": "To judge the author's claim that JEPA is why it works, separately from the observation that the robot policy runs well, which combination in a future release would be most decisive?", "o": ["Longer success videos, a smaller model, and faster inference numbers", "More real-robot videos and a sharper Real/Sim split screen", "Disclosing where JEPA-style representation learning sits in the policy and how it connects to the action output, plus how much performance drops in an ablation that swaps in a different representation", "Applying the Apache-2.0 license to the code as well and writing fuller repository documentation", "Publishing one averaged success rate across tasks, along with more failure footage"], "a": 2, "why": "Where JEPA-style representation learning sits inside the policy, and how it connects to the part that outputs actions, has not been disclosed. Revealing that architecture and measuring the drop when the representation is swapped is what would turn the contribution of representation learning into a number.", "link": "EP.06 — non-collapse evidence vs. causal contribution"}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep14')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep14',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>Related episodes</h2>
 <ul>
 <li><a href="ep02.html">EP.02. Someone Claims to Have Solved JEPA — Do You Believe It?</a></li>

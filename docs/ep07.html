@@ -90,24 +90,70 @@ for week in range(1, 13):
         print(f&quot;{week}주차 수용률 {accept_rate:.2f}, 누적 미탐지 오류 {undetected:.2f}&quot;)
 </code></pre>
 <p>실행하면 4주차 수용률 0.78, 누적 미탐지 오류 0.15가 나오고, 8주차에는 0.86과 0.31, 12주차에는 0.94와 0.49가 나옵니다. 맡기기에서 미루기를 거쳐 넘기기로 가는 과정은 한 번의 결정으로 일어나지 않습니다. 수용률이 오를수록 오류가 쌓이고, 오류가 보이지 않을수록 수용률은 더 오릅니다. 무작위 표본 검토와 결정 기록, 반례 요구 같은 장치는 이 고리 중간에 마찰을 끼워 넣는 일입니다. 4주차마다 수용률을 0.70으로 되돌리는 줄을 넣어 누적 오류가 얼마나 줄지 확인해 보셔도 좋습니다.</p>
-<h2>퀴즈</h2>
-<ol>
-<li>AI가 틀렸을 때 정확도가 AI 없을 때보다 낮아지는 현상을 넘기기의 증거로 보는 이유는 무엇입니까? 자신감 데이터는 왜 중요합니까?</li>
-<li>에이전트가 코드와 테스트를 모두 썼고 테스트가 통과했습니다. 이 초록불이 증명하지 못하는 것은 무엇입니까?</li>
-<li>METR 실험(−19%)과 Copilot 실험(+55.8%)이 모순이 아닌 이유를 과제 조건으로 설명해 보십시오.</li>
-<li>맡기기와 넘기기의 차이는 무엇입니까? 사용량으로 구분할 수 있습니까?</li>
-<li>판단을 유지하는 마찰의 예를 두 가지 들어 보십시오. 그 마찰은 왜 넘기기를 막습니까?</li>
-</ol>
-<details>
-<summary>정답</summary>
-<ol>
-<li>AI 조언을 검증 없이 받아들였다는 행동 신호이기 때문입니다. AI가 틀린 시행에서 정확도가 기준선보다 −15%p까지 떨어졌는데도 자신감은 오히려 올랐습니다. 확신은 다음 검증의 필요성을 지워 미루기를 넘기기로 밀어붙이는 자기강화 고리를 만듭니다.</li>
-<li>구현과 테스트가 같은 가정을 공유하면 초록불은 같은 가정을 두 번 썼다는 뜻일 수 있습니다. 검사가 독립적이지 않으면 검사는 장식에 가까워집니다.</li>
-<li>METR은 숙련 개발자가 익숙한 실제 코드베이스의 복잡한 과제를 검증 비용을 포함해 수행한 측정(−19%)이고, Copilot 실험은 낯설고 단순한 구현 과제의 완성 속도 측정(+55.8%)입니다. 과제 난이도와 숙련도, 검증 비용이 다르면 부호가 바뀔 수 있습니다.</li>
-<li>맡기기는 일은 맡기되 소유권과 검증을 사람이 쥐는 분업이고, 넘기기는 결과를 보지 않고 받아들여 AI 출력이 곧 내 생각이 되는 상태입니다. 구분 기준은 사용량보다 설명 가능성입니다. 도움을 받아서라도 왜 맞는지 설명할 수 없으면 이미 넘긴 것입니다.</li>
-<li>결과를 받기 전에 가설과 기준을 적어 두기, 반례 하나 요구하기, 에이전트에게 퀴즈 받기가 그 예입니다. 검증 비용이 생성 비용보다 비싸지면 사람은 합리적으로 검증을 줄이므로, 마찰은 의지력에 기대지 않고 구조로 검증을 일으켜 미끄러짐을 막습니다.</li>
-</ol>
-</details>
+<h2>퀴즈 — 개념 연결 5문제</h2><p>한 문제씩 채점하고, 틀린 문제는 마지막에 다시 나옵니다. 끝나면 복습 날짜를 정할 수 있어요.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "채점하기", "next": "다음 문제 →", "good": "맞았어요.", "bad": "아쉬워요. 정답을 확인해 보세요.", "link": "개념 연결", "retry": "틀린 문제 다시 풀기", "perfect": "완벽해요. 개념이 서로 이어졌습니다.", "nice": "좋아요. 틀린 개념만 복습하면 됩니다.", "againmsg": "괜찮아요. 아래 복습 날짜를 정하고 다시 만나요.", "record": "내 기록 (이 브라우저에만 저장)", "best": "최고", "plays": "회 완료", "nextrev": "다음 복습:", "q": [{"a": 3, "link": "EP.01의 임계값처럼, 작은 미루기가 쌓여 어느 지점부터 판단이 넘어간 상태가 됩니다.", "o": ["맡기기입니다. 일은 AI가 하지만 결과의 소유권과 검증은 사람이 쥐고 있는 건강한 분업이기 때문입니다.", "추상화 수준이 올라간 정상적인 진보입니다. 컴파일러 내부를 몰라도 프로그래밍할 수 있는 것과 같기 때문입니다.", "사용량이 많으므로 자동으로 넘기기입니다. 에이전트를 자주 쓰는 것 자체가 구분 기준이기 때문입니다.", "미루기입니다. 검증 안 된 출력이 다음 단계 입력으로 들어가 가설이 사실처럼 굳어 가기 때문입니다.", "System 2의 숙고입니다. 느리게 생각하는 과정이 외부 시스템으로 옮겨 간 상태이기 때문입니다."], "q": "에이전트가 내놓은 가설을 검토 없이 다음 설계 단계의 입력으로 쓰고, 몇 주 뒤 그 내용을 사실처럼 인용하게 됐습니다. Osmani의 스펙트럼에서 이 상태는 무엇입니까?", "tag": "구조 읽기", "why": "미루기는 AI 결과가 검증 없이 다음 단계의 입력이 되는 상태로, 가설이 사실처럼 굳어 버리는 것이 특징입니다. 구분 기준은 사용량이 아니라 설명 가능성, 즉 왜 맞는지 말할 수 있는가입니다."}, {"a": 1, "link": "EP.11의 스킬 보안처럼, 믿는 쪽의 확신이 검증을 대신해 버리는 지점이 위험합니다.", "o": ["정확도 하락은 과제가 어려워진 탓이고, 자신감 상승은 그와 무관하게 나타난 별개의 현상이기 때문입니다.", "틀린 조언을 따라 기준선 아래로 떨어지면서 확신까지 올라, 다음 검증을 할 이유가 줄어들기 때문입니다.", "+25%p가 −15%p보다 크므로, 검증을 생략하는 쪽이 평균적으로 항상 이득이라는 계산이 서기 때문입니다.", "시간 압박과 인센티브, 피드백을 주면 이 패턴이 사라졌으므로, 구조가 아니라 조건의 문제이기 때문입니다.", "AI를 신뢰할수록, 스스로 생각하려는 욕구가 낮을수록 넘기기가 작게 나타났기 때문입니다."], "q": "Shaw와 Nave의 실험에서 AI가 맞으면 정확도가 기준선보다 +25%p 올랐고, 틀리면 −15%p 떨어졌으며, 틀릴 때도 자신감은 올랐습니다. 이 조합이 넘기기의 증거로 읽히는 이유는 무엇입니까?", "tag": "증거 판정", "why": "AI가 틀린 시행에서 정확도가 기준선 아래로 떨어진 것은 조언을 검증 없이 받아들였다는 행동 신호입니다. 자신감까지 오르면 다음 검증의 필요성이 지워져, 맞았던 경험이 검증을 줄이고 오류를 못 잡는 고리가 강해집니다."}, {"a": 4, "link": "EP.11의 스킬 보안과 마찬가지로, 만든 쪽의 설명이 검증을 대신하면 안 됩니다.", "o": ["설명이 유창하면 수용률과 팀 성과가 함께 오르므로, 설명의 질만으로 결과를 믿어도 된다는 점입니다.", "역량 경계 밖 과제에서도 AI를 쓴 그룹이 쓰지 않은 그룹보다 정답률이 19%p 높았다는 점입니다.", "테스트가 통과하면 구현과 테스트의 가정이 서로 독립적임이 그 자체로 보장된다는 점입니다.", "역량 경계는 눈에 잘 보이므로, 판단을 넘긴 뒤에도 경계를 넘었는지 쉽게 알아챌 수 있다는 점입니다.", "설명은 정오와 무관하게 수용만 높일 수 있고, 경계 밖에서는 성과가 오히려 낮아질 수 있다는 점입니다."], "q": "에이전트의 설명은 유창하고 테스트도 통과했지만, 과제가 AI 역량 경계 밖에 있을 수 있습니다. 본문의 근거로 가장 조심해야 할 점은 무엇입니까?", "tag": "한계", "why": "Bansal et al.은 AI 설명이 성과를 추가로 올리지 못하고 정오와 무관하게 수용률을 높였다고 보였고, Dell'Acqua et al.은 경계 밖에서 정답률이 19%p 낮았습니다. 경계는 눈에 보이지 않으므로, 경계를 확인할 판단이 넘어간 뒤에는 위험을 알아채기 어렵습니다."}, {"a": 0, "link": "EP.11의 스킬 보안처럼 만든 쪽과 채점하는 쪽이 같은 가정을 공유하면 검사는 장식에 가까워집니다.", "o": ["검증 비용 포함 실측과 검사의 독립성입니다. 같은 오해가 구현과 테스트에 함께 들어갔을 수 있기 때문입니다.", "체감 속도를 믿고 승인 단계를 줄이는 것입니다. METR 실험에서도 체감과 실측이 일치했기 때문입니다.", "단순 과제에서 55.8% 빨라진 결과가 있으므로, 복잡한 과제에서도 같은 부호를 가정하는 것입니다.", "설명이 매끄러우면 diff 검토를 생략하는 것입니다. 유창한 설명이 이해했다는 증거가 되기 때문입니다.", "같은 에이전트에게 테스트 개수를 늘리게 하는 것입니다. 개수가 늘면 검사의 독립성이 자동으로 확보되기 때문입니다."], "q": "숙련된 팀이 오래 기여한 복잡한 코드베이스에서 에이전트에게 코드와 테스트를 모두 맡겼고, 체감상 빨라졌다고 느낍니다. 가장 먼저 확인해야 할 것은 무엇입니까?", "tag": "새 상황 적용", "why": "METR에서는 실제로 19% 느렸는데 본인들은 20% 빨라졌다고 추정했고, Copilot의 +55.8%는 낯설고 단순한 과제의 완성 속도였습니다. 과제 난이도와 숙련도, 검증 비용에 따라 부호가 바뀌며, 코드와 테스트를 모두 맡기면 초록불이 같은 가정을 두 번 썼다는 뜻일 수 있습니다."}, {"a": 2, "link": "EP.01의 임계값처럼, 실패 비용이 어느 선을 넘으면 맡기기의 방식이 달라져야 합니다.", "o": ["문제 정의와 성공 기준, 검증 설계, 경계 판단까지 에이전트에 맡기고 사람은 승인 버튼만 누릅니다.", "모든 내부 구조를 이해해야 하므로, 고비용 결정에서는 에이전트 사용을 중단하는 것만이 유일한 방법입니다.", "문제 정의와 독립적인 검증 설계, 역량 경계와 실패 비용의 판단은 사람이 쥐고, 저위험 실행은 맡깁니다.", "의지력을 다잡는 캠페인으로 검증 횟수를 늘리면, 생성 비용이 0에 가까운 시대에도 구조 문제가 해결됩니다.", "에이전트 사용량만 줄이면 설명 가능성이 자동으로 회복되므로, 별도의 마찰 장치는 필요 없습니다."], "q": "틀렸을 때 비용이 큰 결정에서 에이전트를 쓰려 합니다. 본문이 말하는 '판단이 남는 자리'를 지키는 배분은 무엇입니까?", "tag": "판단 결정", "why": "판단은 문제 정의, 검증 설계, 경계 판단 세 곳에 남고, 비용이 싸면 전부 맡겨도 되지만 비싸면 추론 과정을 사람이 쥐어야 합니다. 검증 비용이 만드는 비용보다 비싸지면 사람은 합리적으로 검증을 줄이므로, 처방은 의지력이 아니라 검증이 자연스럽게 일어나는 구조입니다."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">어려웠어요 · 내일</button><button type="button" data-d="3">보통 · 3일 뒤</button><button type="button" data-d="7">쉬웠어요 · 7일 뒤</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">처음부터 다시</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep07')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep07',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>레퍼런스 (11개)</h2>
 <ol>
 <li>Addy Osmani, "Critical thinking when agents do the work" (X 아티클, 2026-11-03) 전재본입니다. 스펙트럼과 처방의 원전입니다. <a target="_blank" rel="noopener" href="https://www.bytewoops.com/en/articles/content-f4348ddff4c5">https://www.bytewoops.com/en/articles/content-f4348ddff4c5</a></li>

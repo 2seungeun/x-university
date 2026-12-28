@@ -111,13 +111,70 @@ wrong answer advantage: -0.77
 all correct case: [1, 1, 1, 1, 1, 1, 1, 1] -&gt; advantage undefined
 </code></pre>
 <p>GRPO needs no separate value model; it compares answers to the same problem against each other and pushes up the probability of the ones beating the average. Unanimous groups, all correct or all wrong, produce a learning signal of 0. A scorable environment helps only within a band of suitable difficulty, and a wrong scorer points every advantage in the wrong direction — which is why the scorer is where verifiable environments succeed or fail. Try setting <code>rewards</code> to 7 correct answers and see how large the lone wrong answer's advantage becomes.</p>
-<h2>Quiz</h2>
-<ol>
-<li>You sample 8 answers to one problem and all of them are wrong. What learning signal does GRPO get from this group, and why?</li>
-<li>An RLVR model beats its base model at pass@1 and loses at pass@256. In one sentence, what did RL actually do?</li>
-<li>Writing the Mazda drag reduction of 9.3% as "GPT-Ada improved a real car by 9.3%" gets two things wrong. What are they?</li>
-</ol>
-<p>Answer feedback will be available through our upcoming quiz grading feature. For now, only the questions are public.</p>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"tag": "Reading structure", "q": "Which pairing of RLVR and GRPO matches the episode?", "o": ["RLVR is the update rule and GRPO decides where rewards come from", "Both name kinds of scorers, so the terms can be swapped freely", "GRPO is process scoring and RLVR means execution-based scoring", "RLVR concerns where reward comes from; GRPO concerns how the model updates from it", "Tülu 3 ran RLVR with GRPO and DeepSeek-R1 ran it with PPO, and the two differ only in the kind of scorer they use"], "a": 3, "why": "RLVR replaces the reward model with a verification function, while GRPO updates by comparing samples within a group, without a critic. Tülu 3 used PPO; R1 used GRPO.", "link": "EP.08 post-training: keep reward design and update rule as separate choices."}, {"tag": "Judging evidence", "q": "Where exactly does 'GPT-Ada improved a real car by 9.3%' overstate what the episode reports?", "o": ["The drag figure appears in the official announcement, and only reading it as whole-car improvement creates the overstatement", "It was reported as a candidate model's simulated drag result, not a real whole-car gain", "It is GPT-Ada's own wind-tunnel result, but drag and fuel economy differ", "It appears on the official page but was mixed up with the 50 robot tasks", "9.3% is a throughput gain that was mistakenly moved to drag reduction"], "a": 1, "why": "The episode separates reporting from the official pages: the Mazda figure is a simulation result attributed to a Voyager candidate model. Simulated drag reduction also does not mean the whole car improved by that amount.", "link": "Check subject, medium, and metric separately, as with EP.09's numbers."}, {"tag": "Limits", "q": "Eight sampled answers to one problem are all wrong. Why does GRPO's learning signal vanish?", "o": ["All-zero rewards automatically make the policy gradient grow in a negative direction and push every wrong token probability down at once", "An execution scorer cannot grade the steps of wrong answers one by one", "Group mean and standard deviation are both 0, so relative advantage is undefined and set to 0", "Answers grow too long, diluting per-token penalties into a length bias", "The critic model overvalues unanimous groups and blocks the update"], "a": 2, "why": "GRPO learns from contrast within a group; without a mix of right and wrong, no direction emerges for raising or lowering token probabilities. DAPO's dynamic sampling discards such groups.", "link": "Like EP.09's learnable range, problems that are too easy or too hard carry no signal."}, {"tag": "Applying it", "q": "An RLVR model beats its base at pass@1 and loses at pass@256. Applied to robot news, what question should you ask?", "o": ["Did occasionally successful behavior become reliable, or did unreachable behavior newly appear?", "Whether the success rate's denominator and comparison conditions change between execution scoring and process scoring for robot tasks", "Did responses lengthen from deeper reasoning or from normalization bias?", "Does the scorer pass wrong answers more often than the policy solves problems?", "Has distillation from a teacher widened the reachable range, as confirmed?"], "a": 0, "why": "Yue et al. read this as RL raising the probability of rewarded paths, lifting pass@1 while narrowing the reachable range. So separate 'more often' from 'newly reachable.'", "link": "pass@1 asks how often; pass@large-k asks whether it can get there at all."}, {"tag": "Decision", "q": "When a scorer passes wrong answers, which judgment does the episode warn against most?", "o": ["Assuming rising reward means rising accuracy and pushing training further", "Treating outcome scoring as enough because process labels cost too much", "Assuming an LLM judge and rubric widen the verifiable area while preserving the precision that 'verifiable' originally implied", "Noting that a simulator scorer can optimize quirks alongside reality, so audits are needed", "Noting that the same test can hold firm on problems the policy can solve"], "a": 3, "why": "Under a fixed imperfect scorer, reward can climb while accuracy falls, and training-time observables alone cannot reveal the passed errors. A separate audit with added feedback is required.", "link": "The same proxy risk as EP.09's loop: the scorer is the bottleneck."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep12')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep12',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References (15)</h2>
 <ol>
 <li>OpenAI, <em>Introducing OpenAI Voyager and GPT-Ada</em>, OpenAI Developer Community (2026-12-21) — the official source for Voyager's partnership structure, GPT-Ada's name, the application areas, and the early results: the RISC-V Linux boot, Codex throughput up more than 30%, the Blender scene, robot control, and 2 games in 2 weeks. The Mazda, robot 50 tasks, and piano figures do not appear on this page. <a target="_blank" rel="noopener" href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596">https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596</a></li>

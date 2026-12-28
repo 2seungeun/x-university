@@ -122,17 +122,70 @@ footer li{margin:4px 0}
 <p>If every input collapses to the same vector, the prediction error approaches 0. The loss curve looks beautiful and the model is dead. That is representation collapse, and EP03 covers it. If the prediction is optimistic in the wrong direction, the planner finds the best action inside a world that does not exist. That is how you succeed in simulation and fail in reality.</p>
 <p>Getting close to the goal image in representation space is not the same as actually achieving the goal. Shortcuts appear — cover the cup, and the representation looks right even though nothing was grasped. One step ahead can be accurate while a rollout of 50 steps drifts off course. That is where the compounding error on the left side of the figure comes from.</p>
 <p>Before the quiz, let us redo the arithmetic behind a robot succeeding all the way through. If each step succeeds with probability p and the steps are nearly independent, success over n steps is p^n. With p=0.99 and n=50, 0.99^50 comes to about 0.61 — the same calculation behind the 1% error becoming about 60% on the left side of the figure. Treat that multiplication as a rough upper bound for a robot with no recovery. Real controllers correct themselves after a wrong move, so the per-step probability is not constant. Success rates therefore have to be read alongside the task, the environment, and the number of attempts, not as a standalone measure of understanding. Offline accuracy counts single predictions. On a robot, a wrong action changes the next input itself, so errors feed back into the system. That is why we ask for artifacts and comparison tables, and why a success rate means little without the attempts and failures behind it.</p>
-<h2>Quiz</h2>
-<ol>
-<li>A controller succeeds with 98% probability at each step and attempts a 100-step task. Roughly what is the chance it makes it all the way through, and why should that number be read differently from 98% offline accuracy?</li>
-<li>To check a claim of having solved JEPA, what artifact and what comparison table do you need at minimum? Pick two items from the table above and say why.</li>
-<li>Why do V-JEPA 2-AC's numbers — 65% for picking up a cup, 25% for picking up a box — tell us more than the sentence "it works zero-shot"?</li>
-</ol>
-<details><summary>Answer direction</summary>
-<ol>
-<li>With no recovery and nearly independent steps, 0.98^100, about 13%. Real controllers correct themselves, so the per-step probability is not constant; read the number as a rough upper bound, and judge success rates together with the task, the environment, and the number of attempts. 2. Code or weights let others check whether they can redo it. A comparison table under the same conditions shows whether the improvement really comes from this method. 3. The attempts and failures are visible, so you can tell how far it works and where it stops working.</li>
-</ol>
-</details>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"tag": "Reading structure", "q": "Why does JEPA predict inside a representation instead of reconstructing the masked pixels?", "o": ["Drawing pixels removes the need for an encoder, so the model gets smaller", "It skips unpredictable detail like rustling leaves and focuses on meaningful change", "Representation prediction always converges to zero loss, so collapse is no concern", "Without language input, the robot can plan from body sensation alone", "It matches next-token prediction, so LLM weights can be reused as-is"], "a": 1, "why": "The encoder learns to drop trivia so the predictor deals only with meaningful change, like where an object moves. But if every input maps to the same vector, loss looks fine while the representation is dead — collapse needs separate scrutiny.", "link": "EP.03 explains, in spectral terms, why that representation can fall into one direction."}, {"tag": "Judging evidence", "q": "Which of these is closest to a verified fact in the public record so far?", "o": ["An 18M vision-only model succeeding zero-shot on a real robot", "The advisor's WeChat reaction and the contents of chat screenshots", "A third-party reimplementation from screenshots matching the official release", "INTACT and SADL reporting simulation results as preprints with public code", "LeCun's reaction counting as verification that JEPA is solved"], "a": 3, "why": "INTACT and SADL are separate, public preprints with code; nothing matching the December 13 claim — paper, code, or weights — had appeared. Relayed numbers and reactions stay unverified.", "link": "As with EP.01's vendor numbers, separate who reported it from whether an artifact exists."}, {"tag": "Limits", "q": "Why do V-JEPA 2-AC's numbers — 65% picking up a cup, 25% a box — tell you more than 'it works zero-shot'?", "o": ["Success varies by task and object, so the numbers reveal where it works and where it stops", "Their average is 45%, which pins down overall robot performance in one score", "Real-robot numbers make comparison with simulation results unnecessary", "Lower success means a more abstract representation, which is easier to interpret", "They imply a same-conditions comparison against the claimed benchmark SOTA"], "a": 0, "why": "Success rates must be read with the task, environment, and number of attempts; the split by object shows the scope. Averaging them away, or assuming same-condition SOTA comparison, has no basis here.", "link": "Like EP.01's average accuracy hiding tail failure, an average success rate hides where it breaks."}, {"tag": "Applying it", "q": "A controller succeeds with 99% probability per step and runs a 100-step task with no recovery. Roughly what is end-to-end success?", "o": ["Each step is 99%, so the whole task is about 99%", "A 1% failure chance times 100 steps makes success about 0%", "It is the same as offline accuracy, so task length does not matter", "Recovery control always exists, so the multiplication is meaningless", "0.99^100, about 37% — and recovery would change that picture"], "a": 4, "why": "With near-independent steps and no recovery, overall success is p^n, so 0.99^100 ≈ 0.37. Real controllers do recover, so step probabilities are not constant; read it as an upper-bound intuition.", "link": "The same multiplication as EP.01's 20 chained judgments — except here it also changes the next input."}, {"tag": "Decision", "q": "If a 'JEPA solved' release appears, what combination should you check first?", "o": ["The model name, release date, and whether famous researchers reacted", "One simulation success rate and whether planning beats prior methods on speed", "What exactly was solved, a reproducible artifact, same-condition comparisons, and failure cases", "If it is small and vision-only, scope and denominators can be skipped", "A real-robot demo video counts as verification even without code or weights"], "a": 2, "why": "'Solved' needs an object, plus an artifact others can rerun, comparisons under the same conditions, and failures with denominators. Videos and screenshots are trailers, not evidence.", "link": "EP.03 adds one more question: which subspace did it actually converge to?"}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep02')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep02',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References</h2>
 <p><strong>Origin of the claim</strong></p>
 <ol>

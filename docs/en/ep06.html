@@ -135,26 +135,70 @@ print(&quot;Penalty for a normal representation:&quot;, round(variance_hinge(Z),
 print(&quot;Penalty for a collapsed representation:&quot;, round(variance_hinge([[0.5, 0.5]] * 5), 3))
 </code></pre>
 <p>Run it: the healthy representation draws a penalty of 0.35, the collapsed one 0.99. That single hinge is VICReg's variance term in full — any dimension spreading less than the threshold pays. Each generation, in the end, chose a different place and form for collecting the demand to stay spread out: contrastive learning through negative samples, BYOL through asymmetric structure, VICReg through an explicit term. Move the collection point and the failure mode moves with it; sensitivity to batch size and attention to cross-dimension correlation are where the methods part ways. Try raising <code>gamma</code> to 2.0 and see whether even the healthy representation starts paying. It does: the penalty becomes 1.35.</p>
-<h2>Quiz</h2>
-<ol>
-<li>In one sentence: why does the JEPA loss hit 0 for a constant representation?</li>
-<li>Which two devices let BYOL and SimSiam avoid collapse without negative samples?</li>
-<li>Which of VICReg's three terms directly forbids constant output?</li>
-<li>Where is the blind spot in SIGReg-style endpoint regularization that SADL identified, and what numbers support it?</li>
-<li>What happens to SimSiam when stop-gradient is removed, and why?</li>
-<li>How does SADL's one-sided design avoid blocking necessary compression? Name two holes that remain.</li>
-</ol>
-<details>
-<summary>Answers</summary>
-<ol>
-<li>The target representation comes from the same encoder, so identical vectors for every input make the prediction error 0.</li>
-<li>Predictor asymmetry and stop-gradient. BYOL adds an EMA target on top.</li>
-<li>The variance term, which penalizes any dimension whose standard deviation falls below the target.</li>
-<li>The encoder representation $H$. At initialization its between-sample variation share is about 0.01%, and after endpoint regularization $H$ stays at 3–5% while $Z$ rises to 30–42%. The BatchNorm projector erases the shared component, so no gradient reaches the entrance.</li>
-<li>It collapses. With gradients flowing to both views, drifting together toward a constant vector is the easiest path to a loss of 0; stop-gradient blocks that path by fixing one side as the answer.</li>
-<li>When supply exceeds demand, SADL does not intervene, so necessary compression such as convergence to a higher subspace stays allowed. Remaining holes include scalar demand and supply hiding per-direction shortages, and circularity when demand is read from the current $Z$, letting a collapsed output declare low demand. Batch-statistics dependence and the missing convergence guarantee also remain.</li>
-</ol>
-</details>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"a": 1, "link": "Like EP.05's null space, directions the loss cannot see go uncontrolled.", "o": ["A large enough predictor turns the target into pixels, so the loss stays low even when the representation drops scene information.", "The target comes from the same encoder, so one vector for every input is a zero-error solution inside the objective.", "Without negative samples the loss is pinned at 0 regardless, so the encoder receives no training signal at all.", "Dimensional collapse appears immediately as a large spike in the loss curve, so watching the curve cannot miss it.", "An EMA target removes the constant solution from the loss minima, leaving collapse as a mere implementation bug."], "q": "JEPA training loss keeps falling while the representation becomes useless. Which reading of the objective's structure explains that most accurately?", "tag": "Reading structure", "why": "Because the same encoder produces the target, a constant function is one of the global optima with loss 0. Asymmetry does not remove that minimum; it makes the constant solution unreachable as a fixed point of the update rule."}, {"a": 3, "link": "The same location problem as EP.05, where the interior behind the surface sits in the photometric null space.", "o": ["A healthy Z means its input H must be healthy too, and the gap is only a difference in where things were measured.", "The roughly 0.01% variation share in H at initialization is measurement error; the encoder was well spread from the start.", "BatchNorm amplifies the shared component c, sending an even stronger gradient from exit regularization back into H.", "BatchNorm subtracts the shared component c, so Z can look spread while no gradient along c reaches the entrance.", "If SIGReg guarantees an isotropic Gaussian, downstream semantic structure and action sensitivity come with it."], "q": "After 1 epoch of endpoint regularization alone, between-sample variation in the projector output Z climbs to 30–42% while the encoder representation H stays at 3–5%. What is the soundest interpretation?", "tag": "Judging evidence", "why": "Writing H = c + δ, BatchNorm subtracts the batch mean, c vanishes from Z, and the gradient along c is 0. Guaranteeing the exit's shape therefore does not guarantee a healthy encoder at the entrance."}, {"a": 0, "link": "As with EP.03's spectrum view, a scalar summary and a direction-by-direction spectrum comparison guarantee different things.", "o": ["Scalar demand and supply can hide per-direction shortages, and circularity, batch dependence, and scale remain open.", "A 0% rate over 10 seeds also establishes a convergence theorem ruling out collapse, plus multimodal alignment.", "Matching scalar demand and supply automatically reveals which directions are short, making per-direction checks unnecessary.", "The one-sided design stays out when supply exceeds demand, which also dissolves the circularity of reading demand from Z.", "Encoder effective rank rising 3.4–6.4x guarantees the representation now carries action-sensitive dynamics."], "q": "SADL reports collapse rates falling from 50% to 0% across 10 seeds in LeWM and INTACT experiments. Why should that not be read as 'JEPA collapse is completely solved'?", "tag": "Limits", "why": "The diagnosis is right, but the episode reads SADL as plugging one hole, the null space. A scalar summary cannot name missing directions, an already-collapsed Z can declare low demand, batch statistics wobble, and the guarantee so far is empirical and small-scale."}, {"a": 4, "link": "The same metric-versus-guarantee gap as EP.05, where high PSNR coexists with a wrong physical state.", "o": ["If the distribution shape is right, planning-relevant information must be present, so look only at the planner for the failure.", "A good training loss rules out dimensional collapse, so representation diagnostics during training are unnecessary.", "Adding negative samples guarantees freedom from complete collapse, dimensional collapse, and semantic gaps at once.", "Healthy VICReg variance and covariance guarantee distribution shape and meaning, so swapping the regularizer suffices.", "Preventing collapse is only necessary; check representation diagnostics, action sensitivity, and downstream use separately."], "q": "A world model's embeddings follow an isotropic Gaussian and training loss looks good, yet planning keeps failing and the agent's own position seems missing from the representation. Which diagnosis fits this episode?", "tag": "Applying it", "why": "Each generation guaranteed something narrower or elsewhere, and an isotropic Gaussian embedding can still omit information planning needs. Loss alone can mistake collapse for success, which is why the representation itself has to be inspected."}, {"a": 2, "link": "It continues this episode's genealogy: where the cost of preventing collapse gets collected keeps moving.", "o": ["Always force an isotropic Gaussian to undo the compression; that is how collapse and needed convergence get told apart.", "Read demand off the current Z and switch intervention off when it is low; that is the safest way around circularity.", "Stay out while supply suffices, allowing needed compression, but check whether demand has an externally guaranteed floor.", "Remove stop-gradient so both views move together; that pushes the constant solution off the update's fixed point.", "Smaller batches estimate effective rank more accurately, so demand–supply judgments should bite hardest there."], "q": "The encoder's supply exceeds demand, and the representation is undergoing compression it genuinely needs, converging toward a higher subspace. Which SADL-style judgment is right?", "tag": "Decision", "why": "The one-sided design's point is not intervening when supply exceeds demand, so necessary compression survives. The remaining hole is that demand read from the current Z lets an already-collapsed output declare low demand, unless a floor is guaranteed externally."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep06')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep06',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References (12)</h2>
 <h3>Starting Point 1</h3>
 <ol>

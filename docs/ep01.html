@@ -157,17 +157,70 @@ print(f&quot;말한 확률 평균 {claimed:.2f} vs 실제 정확도 {actual:.2f}
 </code></pre>
 <p>이 코드를 실행하면 자동 처리 비율 0.375, 자동 처리 중 오류율 약 0.333, 말한 확률 평균 0.93과 실제 정확도 0.67이 출력됩니다. <code>route</code>는 이 에피소드의 핵심 인터페이스입니다. 텍스트 대신 확률이 나오므로 임계값 하나로 자동 처리와 에스컬레이션을 나눌 수 있습니다. Coverage(자동 비율)와 오류율은 임계값을 움직이면 서로 반대 방향으로 움직입니다. 둘 다 좋게 만들 수는 없습니다. 마지막 두 줄은 캘리브레이션 점검입니다. 말한 확률과 실제 정확도가 벌어지면 임계값을 잘 잡아도 소용이 없습니다.</p>
 <p><code>threshold</code>를 0.80과 0.95로 바꿔 보시면 coverage와 오류율이 어떻게 맞바뀌는지 확인하실 수 있습니다.</p>
-<h2>퀴즈</h2>
-<ol>
-<li>모델이 확률 0.9로 답한 사례 1,000개 중 710개만 맞았습니다. 임계값 0.85로 자동 처리를 걸면 무엇이 잘못됩니까? 그림 왼쪽을 참고해 주십시오.</li>
-<li>오류 비용이 기권(사람에게 넘기기) 비용의 4배입니다. Chow rule로 구한 최적 임계값은 얼마입니까? 그 임계값을 쓰려면 확률에 대해 어떤 전제가 필요합니까?</li>
-<li>합성 데이터로만 학습한 판단 모델이 실제 트래픽에서 가장 먼저 깨질 곳은 어디입니까? 정확도 대시보드에는 왜 보이지 않습니까?</li>
-</ol>
-<details><summary>정답 방향</summary>
-<ol>
-<li>과신 상태이므로 임계값이 의도한 오류율보다 훨씬 높은 오류를 자동 통과시킵니다. 캘리브레이션 교정이 먼저 필요합니다. 2. 4/5=0.8입니다. 확률이 캘리브레이션돼 있다는 전제가 필요합니다. 3. 분포의 꼬리, 즉 드물고 애매한 사례입니다. 평균 정확도는 흔한 사례가 지배하므로 꼬리 붕괴가 가려집니다.</li>
-</ol>
-</details>
+<h2>퀴즈 — 개념 연결 5문제</h2><p>한 문제씩 채점하고, 틀린 문제는 마지막에 다시 나옵니다. 끝나면 복습 날짜를 정할 수 있어요.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "채점하기", "next": "다음 문제 →", "good": "맞았어요.", "bad": "아쉬워요. 정답을 확인해 보세요.", "link": "개념 연결", "retry": "틀린 문제 다시 풀기", "perfect": "완벽해요. 개념이 서로 이어졌습니다.", "nice": "좋아요. 틀린 개념만 복습하면 됩니다.", "againmsg": "괜찮아요. 아래 복습 날짜를 정하고 다시 만나요.", "record": "내 기록 (이 브라우저에만 저장)", "best": "최고", "plays": "회 완료", "nextrev": "다음 복습:", "q": [{"tag": "구조 읽기", "q": "판단 모델에 질문을 여러 개 던져도 응답 시간이 거의 늘지 않는 구조적 이유는 무엇입니까?", "o": ["질문마다 상태 전체를 처음부터 다시 인코딩해 병렬로 처리하기 때문입니다", "선택지 토큰을 자기회귀 디코딩으로 하나씩 생성해 캐시에 쌓기 때문입니다", "공유 상태 prefix를 한 번 인코딩하고 질문 suffix들이 이를 함께 보기 때문입니다", "질문이 늘수록 모델이 더 작은 분류 헤드로 자동 전환되기 때문입니다", "모든 질문을 하나의 긴 문장으로 합쳐 LLM이 한 번에 서술하기 때문입니다"], "a": 2, "why": "상태는 공유 prefix로 한 번 인코딩되고, 각 질문의 선택지 문자 토큰 위치에서 확률을 읽습니다. 질문마다 상태를 다시 읽거나 문장을 디코딩하는 방식이 아니므로 추가 질문의 비용이 작습니다.", "link": "EP.04의 분업처럼, 인터페이스를 나누면 비용이 어디서 생기는지가 달라집니다."}, {"tag": "증거 판정", "q": "mammoth-1이 Jev Decision Index에서 208개 중 1위라는 수치를 읽는 가장 정확한 태도는 무엇입니까?", "o": ["경쟁사 운영 인덱스의 공개 split에서 나온 벤더 보고 값이라 재현 전에는 주장으로 둡니다", "208개 모델을 이겼으므로 실제 프로덕션 트래픽에서도 확률이 캘리브레이션됐다고 봅니다", "인덱스 순위가 높으면 합성 데이터로 배운 판단이 분포 이동에서도 버틴다고 봅니다", "버전마다 순위가 달라질 수 있어도 1위라는 사실 자체는 변하지 않는다고 봅니다", "속도가 추론 모델보다 빠르므로 판단의 질도 그만큼 검증됐다고 봅니다"], "a": 0, "why": "본문은 이 수치와 속도를 벤더 보고 값으로 구분하고, 인덱스 운영 주체와 공개 split, 버전 민감성을 함께 지적합니다. 속도와 순위는 실제 트래픽에서의 캘리브레이션을 대신 증명하지 못합니다.", "link": "EP.02의 주장/미검증 구분과 같은 기준으로, 실물과 재현이 있는지를 먼저 봅니다."}, {"tag": "한계", "q": "확률 0.8이라고 답한 사례 1,000개 중 620개만 맞았습니다. 임계값 0.8로 자동 처리하면 어떤 일이 생깁니까?", "o": ["명목 오류율 20%보다 실제 오류가 적어 자동 처리 범위를 더 넓혀도 됩니다", "평균 정확도가 높으면 이 구간의 어긋남은 임계값 운용에 영향을 주지 않습니다", "기권 옵션을 추가하면 이 구간의 확률이 자동으로 실제 비율과 맞아집니다", "과신 구간이라 의도한 20%가 아니라 약 38%의 오류가 자동 통과합니다", "확률을 0.62로 일괄 교체하면 모든 구간이 캘리브레이션된 상태가 됩니다"], "a": 3, "why": "0.8이라는 약속이면 약 800개가 맞아야 하는데 620개만 맞았으므로 과신 상태입니다. 임계값은 명목 확률이 아니라 실제 오류율을 기준으로 걸어야 합니다.", "link": "EP.03에서 손실 곡선이 좋아 보여도 표현이 무너질 수 있듯, 숫자 하나가 상태를 보장하지 않습니다."}, {"tag": "새 상황 적용", "q": "오류 비용이 사람에게 넘기는 기권 비용의 3배인 검수 단계가 있습니다. Chow rule의 최적 임계값과 그 전제는 무엇입니까?", "o": ["0.25이며, 정확도가 비용 비율보다 높다는 전제가 필요합니다", "0.75이며, 확률이 캘리브레이션돼 있다는 전제가 필요합니다", "0.67이며, 선택지 순서가 고정돼 있다는 전제가 필요합니다", "0.90이며, 합성 데이터 비율이 충분하다는 전제가 필요합니다", "0.33이며, 기권 사례가 전체의 3분의 1이라는 전제가 필요합니다"], "a": 1, "why": "오류 비용이 기권 비용의 k배이면 임계값은 k/(k+1)이므로 3/4=0.75입니다. 이 계산은 말한 확률이 실제 정답 빈도와 맞는다는 전제 위에서만 성립합니다.", "link": "EP.02의 성공 확률 곱셈처럼, 식보다 그 식이 성립하는 전제를 먼저 확인해야 합니다."}, {"tag": "판단 결정", "q": "판단 모델이 싸졌다는 이유로 에이전트 판단을 20단계로 잘게 쪼개려 합니다. 각 단계 정확도가 95%라면 무엇을 먼저 따져야 합니까?", "o": ["단계가 많을수록 각 판단의 확률이 서로 상쇄돼 전체가 더 정확해지는지 봅니다", "텍스트를 만들지 않으므로 감사 근거가 자동으로 충분해지는지 봅니다", "선택지가 고정돼 있으면 단계 수와 무관하게 전체 성공률이 유지되는지 봅니다", "확률 임계값을 낮추면 연쇄 오류가 줄어 coverage와 오류가 함께 좋아지는지 봅니다", "복구가 없다면 전체 성공률이 약 36%로 떨어지므로 쪼개는 이득과 맞바꿔 봅니다"], "a": 4, "why": "0.95의 20제곱은 약 0.36이라, 싼 판단도 연쇄되면 전체 성공률이 크게 떨어집니다. coverage를 올리면 selective risk도 오르므로 둘을 함께 좋게 만들 수는 없습니다.", "link": "EP.02 로봇 제어에서 한 걸음의 오차가 다음 입력으로 되먹임되는 문제와 같은 곱셈입니다."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">어려웠어요 · 내일</button><button type="button" data-d="3">보통 · 3일 뒤</button><button type="button" data-d="7">쉬웠어요 · 7일 뒤</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">처음부터 다시</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep01')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep01',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>레퍼런스</h2>
 <p><strong>출발점</strong></p>
 <ol>

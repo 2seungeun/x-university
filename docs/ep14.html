@@ -149,6 +149,70 @@ footer li{margin:4px 0}
 <p>다음 공개에서 봐야 할 것은 세 가지입니다. 과제별 성공률을 나눠 공개하는지, 다른 표현으로 바꾼 비교 실험(ablation)에서 얼마나 무너지는지, 물건·배경·방을 바꿨을 때 어디까지 유지되는지입니다. V-JEPA 2-AC가 컵 집기 65%, 상자 집기 25%처럼 숫자를 나눠 공개한 방식이 좋은 본보기입니다.</p>
 <p>GitHub 공개는 됐고, 저자의 설명대로라면 JEPA 표현이 실제 로봇까지 건너간 장면입니다. 남은 것은 그 디테일과 범위를 확인하는 일입니다.</p>
 
+<h2>퀴즈 — 개념 연결 5문제</h2><p>한 문제씩 채점하고, 틀린 문제는 마지막에 다시 나옵니다. 끝나면 복습 날짜를 정할 수 있어요.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "채점하기", "next": "다음 문제 →", "good": "맞았어요.", "bad": "아쉬워요. 정답을 확인해 보세요.", "link": "개념 연결", "retry": "틀린 문제 다시 풀기", "perfect": "완벽해요. 개념이 서로 이어졌습니다.", "nice": "좋아요. 틀린 개념만 복습하면 됩니다.", "againmsg": "괜찮아요. 아래 복습 날짜를 정하고 다시 만나요.", "record": "내 기록 (이 브라우저에만 저장)", "best": "최고", "plays": "회 완료", "nextrev": "다음 복습:", "q": [{"tag": "원테이크의 증거력", "q": "저자가 말한 “one-shot”의 뜻을 전제로 할 때, 긴 원테이크 영상이 짧은 성공 장면보다 강한 증거인 이유는 무엇입니까?", "o": ["첫 시도에 성공했다는 뜻이라 성공률이 100%임을 보여주기 때문입니다", "영상이 길수록 학습에 쓴 시뮬레이션 궤적이 많았다는 뜻이기 때문입니다", "실수가 다음 움직임의 입력을 바꿔 오차가 쌓이는데도, 머뭇거림과 재파지를 포함해 끝까지 이어가기 때문입니다", "편집이 없으면 시뮬레이션과 실제 로봇의 마찰이 완전히 같다는 뜻이기 때문입니다", "긴 영상에서는 카메라 위치와 조명이 자동으로 고정되기 때문입니다"], "a": 2, "why": "여기서 one-shot은 첫 시도 성공이 아니라 시작부터 끝까지 끊지 않은 연속 촬영입니다. 로봇 제어에서는 한 번의 실수가 다음 입력까지 바꾸므로, 놓침과 재파지·오류 수정이 남은 채 끝까지 가는 모습이 짧은 성공 장면보다 강한 증거가 됩니다.", "link": "EP.02 — 닫힌 고리에서 오차가 누적되는 이유"}, {"tag": "사실과 주장 구분", "q": "12월 23일 GitHub 공개 이후, ‘사실’로 말할 수 있는 것과 아직 ‘주장’에 머무는 것을 바르게 나눈 것은 무엇입니까?", "o": ["사실: 공식 페이지와 실제 로봇 영상이 공개됐다 / 주장: 약 18M 정책이 시뮬레이션 궤적만으로 학습돼 실제 로봇에 zero-shot으로 배포됐다", "사실: 코드와 가중치가 공개돼 누구나 다시 해볼 수 있다 / 주장: 영상 속 작업이 실제 로봇에서 일어났다", "사실: 18M이 정책 전체인지 인코더만인지 확인됐다 / 주장: 공식 페이지와 영상이 GitHub에 올라갔다", "사실: benchmark SOTA를 보여 주는 비교표가 공개됐다 / 주장: 태스크당 시뮬레이션 궤적 500–1,000개를 썼다", "사실: 입력이 시각뿐이라는 점이 확인됐다 / 주장: 재파지와 오류 수정 장면이 영상에 들어 있다"], "a": 0, "why": "공개된 것은 공식 페이지와 실제 로봇 영상이고, 코드·논문·가중치는 아직 없습니다. 시뮬레이션만으로 학습해 zero-shot으로 배포했다는 설명은 연구팀의 주장이며, 18M의 구성 요소별 내역과 입력 조건도 아직 확인되지 않았습니다.", "link": "EP.02 체크리스트 — 실물·비교·실패 사례"}, {"tag": "성공률의 분모", "q": "원테이크 영상이 있는데도 ‘실제 로봇 zero-shot은 어디까지입니까’라는 판정이 △ 부분에 머무는 핵심 이유는 무엇입니까?", "o": ["공개된 영상이 다섯 편뿐이라 다룬 태스크 수가 적기 때문입니다", "재파지 장면이 들어 있어 실패가 한 번도 없었다고 볼 수 없기 때문입니다", "약 18M 정책은 너무 작아 접촉이 많은 작업을 원리적으로 해낼 수 없기 때문입니다", "시도 횟수와 성공 횟수라는 분모가 없고, 처음 보는 위치·물건·방 중 어디까지 시험했는지 범위가 없기 때문입니다", "시뮬레이션 궤적이 500–1,000개로, 유출 이야기의 시범 10여 개보다 많기 때문입니다"], "a": 3, "why": "성공 장면이 있다는 것과 얼마나 자주 성공하는지는 다른 질문입니다. 시도·성공 횟수가 없으면 성공률을 계산할 수 없고, 위치·물건·방 같은 축을 어디까지 바꿔 시험했는지도 알 수 없어 zero-shot의 범위를 정할 수 없습니다.", "link": "EP.02 — V-JEPA 2-AC 성공률이 말해 주는 범위"}, {"tag": "시범과 궤적 적용", "q": "새 상황입니다. 다른 팀이 “시범 10개로 배워 실제 로봇에서 성공했다”는 영상을 공개했는데, 자세히 보니 학습 데이터는 시뮬레이션 궤적 800개였고 영상은 실제 로봇의 평가 장면이었습니다. EP.14의 구분법을 적용하면 가장 먼저 바로잡아야 할 해석은 무엇입니까?", "o": ["시범 10개와 궤적 800개는 단위만 다를 뿐 같은 데이터라 숫자 차이는 중요하지 않다고 보는 해석", "시범과 궤적은 단위와 출처가 다르고, 평가 영상의 demonstration을 학습 시범으로 읽으면 안 된다는 해석", "시뮬레이션 궤적이 많을수록 실제 로봇 시범을 모으는 비용도 함께 늘었다고 보는 해석", "평가 영상이 공개됐으므로 학습 데이터가 시뮬레이션인지 실제인지 구분할 필요가 없다는 해석", "궤적을 플래너로 만들었는지, 성공한 것만 골랐는지는 데이터가 적을수록 덜 중요하다는 해석"], "a": 1, "why": "시범은 보통 사람이나 전문가가 작업을 보여 준 기록이고, 궤적은 상태와 행동이 이어진 한 번의 기록이라 단위와 출처가 다릅니다. 평가 영상을 가리키는 demonstration을 학습 시범으로 읽으면 안 되며, 궤적을 어떤 방식으로 만들고 골랐는지가 모델이 배우는 세상의 범위를 정합니다.", "link": "EP.09 — 배울 수 있는 데이터와 성공한 데이터의 구분"}, {"tag": "JEPA 기여 판정", "q": "“성공의 이유는 JEPA”라는 저자 주장을 “로봇 정책이 잘 돈다”는 관찰과 분리해 판정하려면, 다음 공개에서 가장 결정적인 조합은 무엇입니까?", "o": ["더 긴 성공 영상과 더 작은 모델 크기, 더 빠른 추론 속도를 공개하는 것", "실제 로봇 영상 편수를 늘리고 Real/Sim 분할 화면을 더 선명하게 공개하는 것", "Apache-2.0 라이선스를 코드에도 적용하고 저장소 설명을 더 자세히 공개하는 것", "태스크별 성공률을 하나의 평균으로 합쳐 공개하고 실패 장면을 더 많이 공개하는 것", "정책 안에서 JEPA 표현이 어디에 들어가 행동 부분과 어떻게 연결되는지 밝히고, 다른 표현으로 바꾼 ablation에서 성능이 얼마나 무너지는지 보이는 것"], "a": 4, "why": "지금은 JEPA 방식의 표현 학습이 정책 안에서 어디에 있고 행동 출력과 어떻게 연결되는지 공개되지 않았습니다. 구조를 밝히고 다른 표현으로 바꾼 비교 실험에서 하락 폭을 보여야 표현 학습의 기여가 숫자로 갈립니다.", "link": "EP.06 — 표현이 무너지지 않았다는 증거와 기여의 구분"}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">어려웠어요 · 내일</button><button type="button" data-d="3">보통 · 3일 뒤</button><button type="button" data-d="7">쉬웠어요 · 7일 뒤</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">처음부터 다시</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep14')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep14',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>함께 읽을 에피소드</h2>
 <ul>
 <li><a href="ep02.html">EP.02. JEPA를 풀었다는 주장, 당신은 신뢰하나요?</a></li>

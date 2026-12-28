@@ -96,17 +96,70 @@ for step in range(8):
 </code></pre>
 <p>Run it and the vector converges step by step, from [0.831, 0.554, 0.055] to [0.875, 0.485, 0.0]. Each multiplication amplifies the component along the largest eigenvalue the most, and normalization pulls the vector onto that direction. That is the core of the spectral viewpoint: representation learning with weak regularization has dynamics that ultimately leave only the top singular directions standing. It is the basis for reading collapse as the natural endpoint of those dynamics rather than a failure — and for seeing that preventing it means changing the dynamics themselves.</p>
 <p>Try raising <code>A[2][2]</code> to 3.0. The third eigenvalue then exceeds the previous largest, about 2.64, and the direction of convergence flips to the third axis. At 2.5 it still falls short of 2.64, and nothing flips.</p>
-<h2>Quiz</h2>
-<ol>
-<li>Run an iteration with σ2/σ1=0.5 10 times. What is the relative size of the 2nd direction, and how does that connect to complete collapse?</li>
-<li>Translate Barlow Twins and BYOL into spectral language, one sentence each. Does where the orthogonalization is made explicit explain the difference between them?</li>
-<li>In a representation meant for robot control, collapse along which directions might actually be desirable? Where does that conflict with the isotropic Gaussian target?</li>
-</ol>
-<details><summary>Answer guide</summary>
-<ol>
-<li>It is 0.5^10, about 0.001. Iteration without orthogonalization converges to the 1st direction, and complete collapse is its extreme. 2. Barlow Twins is explicit orthogonalization, pushing the correlation matrix toward the identity matrix. BYOL can be read as implicit orthogonalization through asymmetry and EMA. 3. The directions carrying unpredictable texture and noise. A flat spectrum keeps even those alive, which puts it in tension with selecting task-relevant directions.</li>
-</ol>
-</details>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"tag": "Reading structure", "q": "With σ2/σ1 = 0.7 and no orthogonalization, what happens to the second direction's relative size after 10 iterations?", "o": ["It becomes 0.7 divided by 10, about 0.07, shrinking slowly", "It grows by the same ratio each step and eventually overtakes the top direction", "Normalization keeps both directions the same size even though the ratio is below 1", "It becomes 0.7^10, about 0.028, effectively disappearing", "After 10 steps the directions mix and the ratio stops meaning anything"], "a": 3, "why": "The second direction shrinks by σ2/σ1 each iteration, reaching 0.7^10 ≈ 0.028. Iteration without orthogonalization converges to the top direction alone; its extreme is complete collapse.", "link": "This convergence is why EP.02's loss could look healthy while the representation died."}, {"tag": "Judging evidence", "q": "What does the result that a PMI-spectrum-spanning representation suffices for downstream prediction not guarantee?", "o": ["That such a representation can be determined by the data distribution alone", "That a linear head on top can be enough, given the right representation", "That a nonlinear encoder actually reaches it under finite samples and SGD noise", "A frame for reorganizing methods by parameterization and objective", "A starting point for rereading collapse as convergence"], "a": 2, "why": "Sufficiency says such a representation exists, not that training reaches it. Finite samples, nonconvex optimization, and architectural inductive bias govern the actual path.", "link": "As in EP.02's claim check, an existence proof and real-robot success are different evidence."}, {"tag": "Limits", "q": "When does forcing the spectrum flat do more harm than good?", "o": ["When noise directions are amplified, so the representation looks rich while downstream performance drops", "When top directions survive, effective rank grows, and distinctions are preserved", "When orthogonalization is applied at a layer the regularization actually reaches", "When the data's spectral shape is followed without letting it fold shut", "When all directions are kept as insurance because the downstream task is unknown"], "a": 0, "why": "The episode calls this over-orthogonalization. A flat spectrum is insurance when the downstream task is unknown, but preserving texture and noise directions fights task-relevant selection.", "link": "Like EP.01's threshold without a cost ratio, flatness should not be chosen without a task."}, {"tag": "Applying it", "q": "One team pushes the correlation matrix toward identity; another uses a predictor, stop-gradient, and EMA asymmetry. What is the right spectral translation?", "o": ["Both make orthogonalization explicit in the objective, in the same way", "The first is explicit orthogonalization; the second reads as implicit orthogonalization", "The first is implicit orthogonalization; the second reads as explicit", "Both merely copy a target, unrelated to orthogonalization", "The asymmetric method sits outside the spectral frame and cannot be compared"], "a": 1, "why": "Barlow Twins-style decorrelation states orthogonalization in the objective, the most transparent form; BYOL-style asymmetry has been read as implicit decorrelation. Where the orthogonalization lands matters too, per SADL.", "link": "EP.02's SADL shows a remedy is useless at a layer it cannot reach."}, {"tag": "Decision", "q": "When designing a representation for robot control, which collapse is closer to a choice than a failure?", "o": ["The direction encoding the cup's position folds, so planning cannot tell targets apart", "Every input becomes the same vector and only prediction error looks low", "Action-relevant and texture directions vanish together and rank collapses", "Distinctions already disappear in an encoder layer regularization cannot reach", "Unpredictable, task-irrelevant directions like wallpaper texture fold away"], "a": 4, "why": "With a known downstream task, keeping action-relevant directions alive matters more than flatness. The open question is who decides which directions may fold, and by what criterion.", "link": "EP.02's real-robot test is where reality reveals whether that choice was right."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep03')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep03',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References</h2>
 <p><strong>Starting points</strong></p>
 <ol>

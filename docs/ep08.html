@@ -91,24 +91,70 @@ loss = -math.log(sigmoid(margin))
 print(&quot;마진:&quot;, round(margin, 3), &quot;DPO 손실:&quot;, round(loss, 3))
 </code></pre>
 <p>실행하면 마진 0.09, DPO 손실 0.649가 나옵니다. DPO의 핵심은 보상모델을 따로 만들지 않고, 좋은 답의 상대 확률을 나쁜 답보다 올리라는 요구를 직접 손실로 쓰는 데 있습니다. 기준 정책(ref)과의 차이가 중요합니다. 절대 확률보다 기준 대비 얼마나 움직였는지를 잽니다. beta는 그 움직임에 매기는 벌금의 세기입니다. 작으면 선호에 과하게 맞추고, 크면 거의 움직이지 않습니다. <code>logp_bad</code>를 -2.1로 올려 나쁜 답도 그럴듯한 경우에 손실이 어떻게 커지는지 확인해 보셔도 좋습니다.</p>
-<h2>퀴즈</h2>
-<ol>
-<li>"GRPO로 RLHF를 했다"는 문장이 축을 섞은 이유는 무엇입니까? 올바르게 다시 쓰면 어떻게 됩니까?</li>
-<li>보상모델 점수가 계속 오르는데 실제 품질이 꺾이는 현상을 Gao et al.의 결과로 설명해 보십시오. KL 페널티의 역할은 무엇입니까?</li>
-<li>SFT 점수가 가장 높은 체크포인트를 골라 RL을 걸었더니 결과가 나빠졌습니다. 가능한 메커니즘 두 가지를 들어 보십시오.</li>
-<li>SFT와 RL의 신호 차이는 무엇입니까? 데이터 단위와 채점 대상을 들어 설명해 보십시오.</li>
-<li>선호 데이터 선택이 왜 중요합니까? 보상모델의 근사 범위와 연결해 설명해 보십시오.</li>
-</ol>
-<details>
-<summary>정답</summary>
-<ol>
-<li>GRPO는 업데이트 알고리즘이고 RLHF는 보상의 출처, 곧 사람 선호에서 학습한 보상모델을 말하므로 축이 다릅니다. 올바르게 쓰면 사람 선호 보상모델을 신호로 GRPO로 최적화했다는 식으로 신호와 알고리즘을 분리해야 합니다. RLVR+GRPO, RLHF+PPO 같은 조합이 가능합니다.</li>
-<li>보상모델은 실제 선호의 대리 지표라 일반화 오차가 있고, 정책이 KL 거리로 멀어질수록 과대평가 영역을 찾아 몰리므로 대리 점수는 오르지만 실제 점수는 꺾입니다. Gao et al.은 이 꺾임이 KL 거리의 스케일링 법칙을 따른다고 보였습니다. KL 페널티는 이 과최적화를 늦추는 브레이크입니다.</li>
-<li>첫째, 분산 소멸입니다. 비슷한 데이터로 SFT를 올리면 출력 분포가 좁아져 RL 그룹 내 보상 분산이 사라지고 advantage가 0이 됩니다. 둘째, 암기와 과적합입니다. 시연의 겉모습을 외우면 held-out 일반화가 나빠져 RL의 출발 분포가 나빠집니다.</li>
-<li>SFT의 신호는 시연 $(x, y)$의 답변 토큰 우도이며, 교차 엔트로피에 프롬프트 마스킹을 적용합니다. teacher forcing이라 정답 토큰 뒤에서 예측합니다. RL의 신호는 정책이 실제로 샘플링한 궤적에 대한 보상이라, 자기 실수 상태에서의 행동까지 신호가 닿습니다.</li>
-<li>보상모델은 Bradley–Terry로 선호 쌍 범위 안에서만 실제 선호를 근사하고 쌍이 없는 영역에서는 어림짐작으로 값을 매깁니다. 어떤 쌍을 모으는지가 정책이 향할 방향과 과최적화가 일어날 영역을 정하므로, 선호 데이터 선택이 곧 보상 설계입니다.</li>
-</ol>
-</details>
+<h2>퀴즈 — 개념 연결 5문제</h2><p>한 문제씩 채점하고, 틀린 문제는 마지막에 다시 나옵니다. 끝나면 복습 날짜를 정할 수 있어요.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "채점하기", "next": "다음 문제 →", "good": "맞았어요.", "bad": "아쉬워요. 정답을 확인해 보세요.", "link": "개념 연결", "retry": "틀린 문제 다시 풀기", "perfect": "완벽해요. 개념이 서로 이어졌습니다.", "nice": "좋아요. 틀린 개념만 복습하면 됩니다.", "againmsg": "괜찮아요. 아래 복습 날짜를 정하고 다시 만나요.", "record": "내 기록 (이 브라우저에만 저장)", "best": "최고", "plays": "회 완료", "nextrev": "다음 복습:", "q": [{"a": 4, "link": "EP.12에서 깊이 다룬 RLVR·GRPO의 실패 양상도 이 두 축을 나눠야 보입니다.", "o": ["RLHF는 업데이트 알고리즘이고 GRPO는 보상의 출처이므로, 둘을 바꿔 말해도 뜻이 같습니다.", "DPO는 온라인 탐색 방식이라, 선호 쌍 데이터에 없는 행동도 스스로 찾아 학습할 수 있습니다.", "RLVR은 가치 추정을 맡는 critic의 이름이고, GRPO는 0/1 보상을 내는 채점기의 이름입니다.", "PPO와 GRPO는 보상이 어디서 오는지를, RLHF와 RLVR은 어떻게 업데이트하는지를 말합니다.", "GRPO·PPO는 업데이트 알고리즘, RLHF·RLVR은 보상 신호의 출처라 조합으로 말해야 합니다."], "q": "포스트트레이닝 용어를 지도 위에 올려놓을 때, 축을 섞지 않는 분류는 무엇입니까?", "tag": "구조 읽기", "why": "PPO와 GRPO는 어떻게 업데이트하는지를 말하는 알고리즘이고, RLHF와 RLVR은 보상이 어디서 오는지를 말하는 신호의 출처입니다. 그래서 '사람 선호 보상모델을 신호로 GRPO로 최적화했다'처럼 분리해 말해야 하고, RLVR+GRPO나 RLHF+PPO 같은 조합이 가능합니다."}, {"a": 2, "link": "EP.12의 RLVR 논의처럼, 채점기가 정확할 때만 신호도 깨끗합니다.", "o": ["긴 추론이 스스로 나타났음이 확정되어, 도달할 수 있는 범위 자체가 넓어졌다고 증명됐습니다.", "SFT가 없었으므로, 지식까지 RL이 새로 만들어 냈다는 점이 이 수치만으로 확정됐습니다.", "검증 가능 영역의 샘플링 효율 상승은 지지되지만, 새 경로인지 기존 경로 확률 상승인지는 갈립니다.", "규칙 기반 보상이라, 채점기의 빈틈으로 인한 실패는 원리적으로 일어날 수 없습니다.", "pass@1이 올랐으므로, pass@large-k로 정답 경로가 분포에 있는지 따질 필요가 없습니다."], "q": "DeepSeek-R1-Zero가 SFT 없이 규칙 기반 보상만으로 AIME 2024 pass@1을 15.6%에서 71.0%로 올렸다는 보고의 해석으로, 본문이 지지하는 것은 무엇입니까?", "tag": "증거 판정", "why": "본문은 지도 위에 RLVR이 검증할 수 있는 영역에서 샘플링 효율을 크게 높인다고 적는 편이 정확하며, 도달 범위가 넓어졌는지는 아직 확인되지 않았다고 말합니다. 채점기가 틀리면 모델은 틀린 방향으로 확신을 갖고 나아갈 수도 있습니다."}, {"a": 1, "link": "EP.05의 PSNR, EP.06의 학습 손실처럼 대리 지표가 오르는 것과 실제가 좋아지는 것은 다릅니다.", "o": ["KL 페널티는 취향 문제라, 제거하면 실제 선호 점수도 대리 점수와 함께 계속 오릅니다.", "대리 지표의 과대평가 영역에 정책이 몰리며, KL 페널티는 그 꺾임을 늦추는 브레이크입니다.", "Bradley–Terry 보상모델은 선호 쌍이 없는 행동 영역에서도 실제 선호를 정확히 근사합니다.", "선호 데이터를 어떻게 고르는지는 정책이 향할 방향과 무관하므로, 보상 설계와 별개입니다.", "DPO로 바꾸면 오프라인 방식이라, 선호 분포가 바뀌어도 데이터가 낡는 문제가 사라집니다."], "q": "보상모델 점수는 계속 오르는데 실제 품질은 정점을 찍고 꺾입니다. 메커니즘과 KL 페널티의 역할로 맞는 것은 무엇입니까?", "tag": "한계", "why": "보상모델은 실제 선호의 대리 지표라 일반화 오차가 있고, 정책이 기준 정책에서 멀어질수록 후하게 점수를 주는 영역을 찾아 몰립니다. Gao et al.은 이 과최적화가 KL 거리에 대한 스케일링 법칙을 따른다고 보였고, KL 페널티는 꺾임을 늦추는 브레이크입니다."}, {"a": 3, "link": "EP.06의 붕괴처럼 분산이 사라지면 배울 신호도 사라지고, EP.12의 GRPO 논의와도 이어집니다.", "o": ["페널티를 더 세게 걸면 그룹 안 상대 advantage가 생기므로, 보상 설계의 정교함부터 높입니다.", "SFT 점수가 높으면 출력 분포가 넓어 탐색 재료가 충분하다고 보고, 같은 체크포인트를 계속 씁니다.", "채점기가 정확하면 그룹 내 분산이 없어도 그래디언트가 생기므로, 채점기 정확도만 다시 확인합니다.", "분산 소멸로 advantage가 0일 수 있으니, 프롬프트 구성과 pass@large-k·held-out 일반화를 봅니다.", "DPO 같은 오프라인 방식으로 바꾸면, 쌍 데이터에 없는 행동까지 자동으로 탐색하게 됩니다."], "q": "SFT 점수가 가장 높은 체크포인트로 RLVR+GRPO를 걸었더니, 그룹 보상이 전부 1이거나 전부 0인 경우가 반복되고 학습이 거의 진행되지 않습니다. 본문의 진단과 다음 확인으로 맞는 것은 무엇입니까?", "tag": "새 상황 적용", "why": "그룹 보상이 전부 같으면 분산이 0이라 advantage가 전부 0이고, 페널티를 아무리 세게 걸어도 상대 advantage는 0 그대로입니다. 비슷한 데이터로 SFT 점수를 끌어올리면 분포가 좁아져 RL이 비교할 재료가 사라질 수 있어, pass@large-k와 held-out 일반화 손실이 대안 지표로 제안됐습니다."}, {"a": 0, "link": "EP.07의 검증 설계처럼, 무엇이 좋은 답인지를 정하는 기준 자체가 판단으로 남습니다.", "o": ["부족한 신호를 진단해 단계를 고르고, 최종 행동을 같은 예산·평가셋으로 비교하며, 판정자 편향을 표시합니다.", "가장 비싼 RL부터 돌립니다. 신호가 없는 곳에서도 탐색이 빈칸을 메워 주기 때문입니다.", "SFT 정확도와 보상모델 점수, RLVR 보상 곡선 중 가장 높게 나온 단계 지표로 최종 순위를 정합니다.", "창의성과 취향처럼 정의가 어려운 과제에도, 0/1 채점기만 마련하면 신호 문제가 해결됩니다.", "선호 라벨링이 비싸므로 DPO 데이터를 한 번 만들면, 선호 분포가 바뀌어도 계속 그대로 씁니다."], "q": "형식 문제와 취향 문제, 검증 가능한 정확성 문제가 섞인 팀이 포스트트레이닝 예산을 배분하려 합니다. 본문의 기준으로 가장 방어 가능한 결정은 무엇입니까?", "tag": "판단 결정", "why": "형식이 문제면 SFT, 취향이 문제면 선호 단계, 검증 가능한 정확성이 문제면 RLVR이 맞고, 신호가 없는 곳에 RL을 돌리는 것은 가장 비싼 낭비입니다. 단계별 지표는 모두 대리 지표라 순위가 뒤집힐 수 있어 최종 행동으로, 같은 예산과 같은 평가셋으로 비교해야 합니다."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">어려웠어요 · 내일</button><button type="button" data-d="3">보통 · 3일 뒤</button><button type="button" data-d="7">쉬웠어요 · 7일 뒤</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">처음부터 다시</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep08')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep08',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>레퍼런스 (13개)</h2>
 <ol>
 <li>"How LLMs Are Trained After Pretraining: SFT, Reward Models, and RL Without the Alphabet Soup", HackerNoon입니다. 지도형 설명의 출발점입니다. <a target="_blank" rel="noopener" href="https://hackernoon.com/how-llms-are-trained-after-pretraining-sft-reward-models-and-rl-without-the-alphabet-soup">https://hackernoon.com/how-llms-are-trained-after-pretraining-sft-reward-models-and-rl-without-the-alphabet-soup</a></li>

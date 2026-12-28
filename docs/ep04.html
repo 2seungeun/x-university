@@ -99,22 +99,70 @@ def psnr(mse, peak=1.0):
 print(&quot;MSE 0.001 -&gt; PSNR&quot;, round(psnr(0.001), 1), &quot;dB&quot;)
 </code></pre>
 <p>실행하면 <code>box (0.0, 0.0)</code>, <code>ball (0.3, 0.1)</code>, <code>MSE 0.001 -&gt; PSNR 30.0 dB</code>가 출력됩니다. 투영처럼 기하가 정하는 부분은 코드가 정확히 계산합니다. 카메라를 옮겨도 상자는 상자 자리에 있습니다. 상자 뒷면의 색이나 그림자의 부드러움은 코드에 없습니다. 그럴듯하게 채우는 일은 학습된 priors가 맡습니다. PSNR은 픽셀 오차의 로그 변환이므로, 구조가 맞아도 질감이 다르면 낮게 나옵니다. 숫자 하나만 보고 분업이 잘되었는지 판단하시면 안 되는 이유입니다. 카메라 위치를 <code>(2, 0, 5)</code>로 옮겨서 두 물체의 화면 위치가 기하대로 움직이는지 확인해 보시기 바랍니다.</p>
-<h2>퀴즈</h2>
-<ol>
-<li>SANA에서 LLM은 어떤 역할을 합니까? (a) 비디오 생성기 (b) 텍스트 인코더/조건 해석기 (c) autoencoder</li>
-<li>PSNR 31.9와 23.4의 차이 8.5dB는 MSE 몇 배 차이에 해당합니까? 그리고 이 수치 쌍을 인용하기 전에 확인할 것은 무엇입니까?</li>
-<li>Physics-IQ가 보여준, 사실성과 물리에 대한 결론은 무엇입니까?</li>
-<li>코드 층 산출물과 디퓨전 층 산출물의 결정적 차이를 한 단어로 말씀해 주시기 바랍니다.</li>
-</ol>
-<details>
-<summary>정답</summary>
-<ol>
-<li>(b)입니다. T5를 decoder-only 소형 LLM으로 교체한 텍스트 인코더입니다.</li>
-<li>약 7.1배입니다. 블로그가 같은 장면을 비교해 보고한 수치이므로, 인용하실 때는 그 점을 밝히시기 바랍니다.</li>
-<li>시각적 사실성과 물리 이해도는 유의하게 상관하지 않습니다. 잘 그리는 것과 맞게 움직이는 것은 별개의 축입니다.</li>
-<li>검증 가능성입니다. 코드는 실행과 assert로 검증되고, 디퓨전 샘플은 사후 평가만 가능합니다.</li>
-</ol>
-</details>
+<h2>퀴즈 — 개념 연결 5문제</h2><p>한 문제씩 채점하고, 틀린 문제는 마지막에 다시 나옵니다. 끝나면 복습 날짜를 정할 수 있어요.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "채점하기", "next": "다음 문제 →", "good": "맞았어요.", "bad": "아쉬워요. 정답을 확인해 보세요.", "link": "개념 연결", "retry": "틀린 문제 다시 풀기", "perfect": "완벽해요. 개념이 서로 이어졌습니다.", "nice": "좋아요. 틀린 개념만 복습하면 됩니다.", "againmsg": "괜찮아요. 아래 복습 날짜를 정하고 다시 만나요.", "record": "내 기록 (이 브라우저에만 저장)", "best": "최고", "plays": "회 완료", "nextrev": "다음 복습:", "q": [{"tag": "구조 읽기", "q": "코드 층과 디퓨전 층의 분업에서 인터페이스를 너무 거칠게 잡으면 어떤 일이 생깁니까?", "o": ["디퓨전이 구조 신호를 무시해 개수나 궤적이 다시 흔들릴 수 있습니다", "디퓨전이 할 일이 없어져 질감까지 코드가 정하게 됩니다", "코드 층의 assert가 최종 영상의 물리까지 자동으로 검증합니다", "카메라 궤적이 고정돼 다중 시점 일관성이 저절로 보장됩니다", "구조가 세밀해져 접촉과 재질 정보가 자동으로 전달됩니다"], "a": 0, "why": "draft video나 scene graph 같은 인터페이스가 너무 거칠면 디퓨전이 구조를 무시하고, 너무 세밀하면 디퓨전이 할 일이 없어집니다. white model은 접촉·재질·질량을 전달하지 못합니다.", "link": "EP.01의 선택지 설계처럼, 경계를 어떻게 긋느냐가 모델이 확신할 범위를 정합니다."}, {"tag": "증거 판정", "q": "Gaussian 31.9dB, mesh 23.4dB라는 PSNR 쌍을 인용할 때 옳은 읽기는 무엇입니까?", "o": ["8.5dB 차이는 MSE 약 8.5배 차이이며 mesh는 쓸모없다는 뜻입니다", "블로그가 같은 장면을 보고한 렌더링 축 수치이며 편집에서는 순위가 뒤집힐 수 있습니다", "PSNR이 높으면 개수와 영속성, 물리 이해도 함께 좋아졌다는 뜻입니다", "데이터셋과 해상도 조건이 확인됐으므로 일반 법칙으로 인용할 수 있습니다", "mesh가 조명 제어에 강하므로 PSNR 수치 자체가 잘못됐다는 뜻입니다"], "a": 1, "why": "8.5dB는 MSE 기준 약 7.1배 차이로 렌더링 충실도의 우위를 보여줄 뿐입니다. mesh는 편집·충돌·물리 솔버에 맞는 표현이라 축을 바꾸면 평가가 달라지고, 세부 조건도 글에서 확인하기 어렵습니다.", "link": "EP.01의 인덱스 순위처럼, 한 축의 점수를 전체 품질로 읽으면 안 됩니다."}, {"tag": "한계", "q": "Physics-IQ가 남긴 교훈을 새 비디오 모델 평가에 적용하면 어떤 결론이 됩니까?", "o": ["사실성이 오르면 물리 이해도 같은 비율로 오른다고 봐도 됩니다", "VBench류 점수가 오르면 개수와 영속성도 좋아졌다고 보장됩니다", "초기 모델 최고점이 낮았으므로 이후 모델의 물리는 평가할 필요가 없습니다", "실제 촬영 기반 벤치마크이므로 생성 모델 평가에는 쓸 수 없습니다", "잘 그리는 것과 맞게 움직이는 것은 별개 축이라 따로 재야 합니다"], "a": 4, "why": "Physics-IQ에서는 시각적 사실성과 물리 이해도가 유의하게 상관하지 않았습니다. 그래서 평가 점수 하나가 개수·영속성·물리의 개선을 보장하지 않습니다.", "link": "EP.02에서 오프라인 정확도와 로봇 성공이 달랐듯, 보기 좋은 출력과 맞는 움직임은 다릅니다."}, {"tag": "새 상황 적용", "q": "서로 다른 높이의 세 구체가 동시에 떨어지고 연기까지 피어오르는 장면을 만들어야 합니다. 분업 설계로 가장 맞는 것은 무엇입니까?", "o": ["디퓨전에게 전부 맡기고 프롬프트에 동시 낙하를 강하게 적습니다", "코드로 연기의 질감까지 규칙으로 적어 디퓨전을 빼 버립니다", "코드가 개수·높이·접촉 시점을 잠그고 디퓨전이 연기와 재질을 채웁니다", "SANA의 LLM 텍스트 인코더가 구체의 궤적을 직접 생성하게 합니다", "PSNR이 높은 표현을 고르면 동시 낙하 제약이 자동으로 지켜집니다"], "a": 2, "why": "동시 낙하 같은 제약은 짧은 프로그램으로 모호함 없이 쓸 수 있지만 픽셀 모델에게는 어렵고, 연기의 통계는 학습된 prior의 자리입니다. 가이드에 기하 오류가 있으면 최종 영상에도 남는 점은 따로 봐야 합니다.", "link": "EP.02의 JEPA가 디테일을 버리고 뜻을 예측하듯, 층마다 맡을 정보가 다릅니다."}, {"tag": "판단 결정", "q": "코드 가이드와 디퓨전 렌더링을 붙인 뒤 최종 영상이 구조 제약을 어겼습니다. 본문이 남긴 질문으로 가장 맞는 것은 무엇입니까?", "o": ["검사기를 누가 만들고, VLM 검사기가 틀릴 때 어떻게 할 것인가", "디퓨전 샘플이 에러를 내지 않으므로 검사는 원천적으로 불가능한가", "코드 층이 실행으로 검증되므로 최종 영상 검사는 생략해도 되는가", "비용이 수백 달러로 늘면 구조 제약 위반이 자동으로 사라지는가", "압축을 세게 걸면 prior가 사라져 위반 자체가 없어지는가"], "a": 0, "why": "코드 층은 실행과 assert로 검증되지만 디퓨전 층은 사후 평가만 가능합니다. 그래서 최종 영상의 위반을 잡을 검사기와 그 검사기의 오류 처리가 열린 질문으로 남습니다.", "link": "EP.01의 judge 편향처럼, 검사하는 모델도 위치·장황함 편향을 가질 수 있습니다."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">어려웠어요 · 내일</button><button type="button" data-d="3">보통 · 3일 뒤</button><button type="button" data-d="7">쉬웠어요 · 7일 뒤</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">처음부터 다시</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep04')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep04',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>레퍼런스 (14개)</h2>
 <h3>출발점 3</h3>
 <ol>

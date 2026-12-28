@@ -101,13 +101,70 @@ addition pass
 conclusion pass
 </code></pre>
 <p>That is the extent of the guarantee: each step followed the rules. The checker says nothing about whether the proposition matches the original problem. So when verification news breaks, it helps to ask three separate questions — is the proposition the original problem, has the checking been reproduced, and is there an explanation a person can read? A passing check is powerful, but its reach is exactly the <code>rules</code> dictionary in this code. Try changing <code>c</code> in the addition step to 6 and watch where the checker catches it.</p>
-<h2>Quiz</h2>
-<ol>
-<li>Name two situations where Lean kernel checking passes and yet "the Riemann hypothesis has been proved" would still be the wrong conclusion.</li>
-<li>Summarize ATG's proof by contradiction in four steps. Which step translates the prime excess, and what does it turn into?</li>
-<li>Why do a spectral point's three properties — monotonicity, additivity, and multiplicativity — make it usable as a ruler? Pick one and explain.</li>
-</ol>
-<p>Answers are available through the app's grading feature; in the free section, only the questions are public.</p>
+<h2>Quiz — 5 concept-connection questions</h2><p>Each answer is graded immediately, missed questions return at the end, and you can set a review date.</p>
+<style>
+.xu-quiz{border:2px solid #111;border-radius:20px;padding:22px;margin:18px 0;background:#fffdf8}
+.xu-quiz .xq-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}
+.xu-quiz .xq-bar{height:10px;background:#ece5d8;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.xu-quiz .xq-fill{height:100%;background:#e4572e;width:0;transition:width .3s}
+.xu-quiz .xq-tag{display:inline-block;background:#111;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+.xu-quiz .xq-q{font-size:19px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.xu-quiz .xq-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8d0c2;border-radius:14px;padding:13px 15px;margin:9px 0;font-size:16px;cursor:pointer;line-height:1.5}
+.xu-quiz .xq-opt:hover{border-color:#111}.xu-quiz .xq-opt.sel{border-color:#e4572e;background:#fbf3ec}
+.xu-quiz .xq-opt.ok{border-color:#1a7f4b;background:#e7f5ec}.xu-quiz .xq-opt.no{border-color:#c0392b;background:#fdecea}
+.xu-quiz .xq-btn{background:#111;color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.xu-quiz .xq-btn:disabled{opacity:.35;cursor:default}
+.xu-quiz .xq-fb{border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.65;display:none}
+.xu-quiz .xq-fb.ok{display:block;background:#e7f5ec}.xu-quiz .xq-fb.no{display:block;background:#fdecea}
+.xu-quiz .xq-rate{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xu-quiz .xq-rate button{border:2px solid #111;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.xu-quiz .xq-done{text-align:center;padding:10px 0}.xu-quiz .xq-score{font-size:40px;font-weight:900}
+.xu-quiz .xq-rec{font-size:14px;color:#555;margin-top:8px;line-height:1.7}
+</style>
+<div class="xu-quiz"><script type="application/json" class="xq-data">{"check": "Check", "next": "Next →", "good": "Correct.", "bad": "Not quite — check the highlighted answer.", "link": "Concept link", "retry": "retrying missed questions", "perfect": "Perfect. The concepts connect.", "nice": "Good. Review only the concepts you missed.", "againmsg": "Fine — set a review date and meet it again.", "record": "Your record (stored only in this browser)", "best": "best", "plays": " completions", "nextrev": "Next review:", "q": [{"tag": "Reading structure", "q": "In ATG's proof by contradiction, at which step is the prime excess translated, and into what?", "o": ["Step 1, where it becomes the existence of an off-line zero itself", "Step 2, where it becomes an upper bound on information gain", "Step 3, where it becomes a lower bound on information gain", "Step 4, where it becomes the collision of the two bounds", "It is not translated; the excess directly becomes the geometric lower bound"], "a": 1, "why": "An off-line zero would make primes persistently exceed expectations in some logarithmic interval, and that excess becomes a ceiling on information gain in ATG's language. An independent geometric construction then demands a lower bound, and the bounds collide.", "link": "The translation dictionary turning divisibility into geometry is the episode's core device."}, {"tag": "Judging evidence", "q": "Which situation matches the episode: Lean kernel checking passes, yet 'the Riemann hypothesis has been proved' would still be wrong?", "o": ["An independent kernel rechecked the proof, further reducing kernel-bug risk", "Comparator confirmed the challenge statement matches the proved statement", "Formalized definitions may differ from classical ones, or unformalized parts may contain errors", "The manuscript runs to 145 pages, too long to read in one sitting", "Two teams reached a similar translation dictionary, suggesting both searches found a structure that is really there in the space"], "a": 2, "why": "Lean guarantees that a conclusion follows from given statements. Whether those statements match the original problem, and how far the formalization reaches, still needs human review.", "link": "The EP.03 distinction again: passing a check and matching the original problem are separate."}, {"tag": "Limits", "q": "Which combination explains why a spectral point's three properties make it usable as a ruler?", "o": ["Monotonicity enables comparison, additivity enables split-and-recombine, multiplicativity gives per-unit asymptotic cost", "Monotonicity makes direct sums add exactly, additivity gives powers under tensor product, and multiplicativity enables restriction comparison", "All three properties reduce pixel reconstruction error and prevent representation collapse", "With all three properties, equivalence between formalized and classical statements is automatic", "Multiplicativity connects divisibility to absolute value and proves the product formula"], "a": 0, "why": "If A restricts to B the values follow, direct sums add exactly, and tensor products multiply so a logarithm yields per-unit cost. The matrix-multiplication ruler worked for the same reasons.", "link": "A ruler built for matrix multiplication complexity is pointed at the primes."}, {"tag": "Applying it", "q": "How does the episode cautiously ground the reading that AI created a new mathematical language?", "o": ["The Stepanov method and spectral points were both newly invented this time with no contact with older frameworks, hence a new language", "Twelve peer-reviewed manuscripts were bound in one framework, hence a new language", "Lean-checked statements were confirmed equivalent to classical ones, hence a new language", "Two teams were confirmed fully independent in reaching the same dictionary, hence a new language", "One framework is reused across ERH, abc, and Schanuel sharing 306 declarations, but the materials are classical, so novelty sits in the dictionary"], "a": 4, "why": "The episode cites reuse and code-level sharing while noting the Stepanov method and spectral points are old. It also refuses to claim the two teams were fully independent.", "link": "If there is novelty, it sits in the translation dictionary, not the raw materials."}, {"tag": "Decision", "q": "Before declaring this a completed proof, which check does the episode require?", "o": ["Whether the formalization runs to millions of lines and independent-kernel rechecking is fast enough to be practical", "Whether human experts reviewed statement equivalence and formalization scope", "Whether the introductory articles were written with AI tools, to dismiss the whole claim", "Which team published first, to settle priority between them", "Whether ATG also works on the next problem, withholding judgment until then"], "a": 1, "why": "Machine checking turned claims into checkable claims, but a declaration waits on expert review of whether statements match the original problems and how far formalization reaches. Dismissing everything over writing tools is not the episode's stance either.", "link": "The mathematician's job may shift toward designing statements and auditing equivalence."}]}</script>
+<div class="xq-top"><span class="xq-prog"></span><span class="xq-xp"></span></div><div class="xq-bar"><div class="xq-fill"></div></div>
+<div class="xq-body"><span class="xq-tag"></span><div class="xq-q"></div><div class="xq-opts"></div>
+<div class="xq-fb"></div><div class="xq-rate"><button type="button" data-d="1">Hard · tomorrow</button><button type="button" data-d="3">OK · in 3 days</button><button type="button" data-d="7">Easy · in 7 days</button></div><div class="xq-nextrev" style="font-size:14px;color:#555;margin-top:8px"></div>
+<button type="button" class="xq-btn xq-check"></button></div>
+<div class="xq-done" style="display:none"><div class="xq-score"></div><p class="xq-msg"></p><div class="xq-rec"></div>
+<button type="button" class="xq-btn xq-restart">Start over</button></div></div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;if(!root||root.dataset.xqInit)return;root.dataset.xqInit=1;
+var D=JSON.parse(root.querySelector('.xq-data').textContent),Q=D.q,i=0,sel=-1,checked=false,score=0,wrong=[],queue=Q.map(function(_,k){return k}),total=Q.length,again=false;
+var el=function(c){return root.querySelector(c)};
+function rec(){try{return JSON.parse(localStorage.getItem('xu_quiz_ep13')||'{}')}catch(e){return{}}}
+function save(r){try{localStorage.setItem('xu_quiz_ep13',JSON.stringify(r))}catch(e){}}
+function render(){sel=-1;checked=false;var q=Q[queue[i]];
+ el('.xq-prog').textContent=(i+1)+' / '+queue.length+(again?' · '+D.retry:'');
+ el('.xq-xp').textContent='XP '+score*10;
+ el('.xq-fill').style.width=(i/queue.length*100)+'%';
+ el('.xq-tag').textContent=q.tag;el('.xq-q').textContent=q.q;
+ var box=el('.xq-opts');box.innerHTML='';
+ q.o.forEach(function(t,k){var b=document.createElement('button');b.className='xq-opt';b.textContent=t;
+  b.onclick=function(){if(checked)return;sel=k;box.querySelectorAll('.xq-opt').forEach(function(x,j){x.classList.toggle('sel',j===k)});el('.xq-check').disabled=false};
+  box.appendChild(b)});
+ el('.xq-fb').className='xq-fb';el('.xq-rate').style.display='none';
+ el('.xq-check').style.display='';el('.xq-check').disabled=true;el('.xq-check').textContent=D.check;
+ el('.xq-body').style.display='';el('.xq-done').style.display='none';}
+el('.xq-check').onclick=function(){if(sel<0)return;var q=Q[queue[i]];
+ if(!checked){checked=true;var ok=sel===q.a;if(ok&&!again)score++;if(!ok&&wrong.indexOf(queue[i])<0)wrong.push(queue[i]);
+  el('.xq-opts').querySelectorAll('.xq-opt').forEach(function(x,j){if(j===q.a)x.classList.add('ok');else if(j===sel)x.classList.add('no');x.disabled=true});
+  var f=el('.xq-fb');f.className='xq-fb '+(ok?'ok':'no');
+  f.innerHTML='<strong>'+(ok?D.good:D.bad)+'</strong><br>'+q.why+'<br><em>'+D.link+': '+q.link+'</em>';
+  el('.xq-rate').style.display='flex';el('.xq-check').textContent=D.next;el('.xq-xp').textContent='XP '+score*10;}
+ else{i++;if(i<queue.length)render();else if(!again&&wrong.length){again=true;queue=wrong.slice();i=0;render()}else finish()}};
+root.querySelectorAll('.xq-rate button').forEach(function(b){b.onclick=function(){var r=rec();var days=+b.dataset.d;
+ var d=new Date(Date.now()+days*864e5);r.next=d.toISOString().slice(0,10);save(r);
+ b.parentNode.querySelectorAll('button').forEach(function(x){x.style.background='#fff'});b.style.background='#fbf3ec';
+ el('.xq-nextrev').textContent=D.nextrev+' '+r.next;}});
+function finish(){var r=rec();r.best=Math.max(r.best||0,score);r.plays=(r.plays||0)+1;r.last=new Date().toISOString().slice(0,10);save(r);
+ el('.xq-fill').style.width='100%';el('.xq-body').style.display='none';var d=el('.xq-done');d.style.display='';
+ el('.xq-score').textContent=score+' / '+total;
+ el('.xq-msg').textContent=score===total?D.perfect:(score>=3?D.nice:D.againmsg);
+ el('.xq-rec').innerHTML=D.record+': '+D.best+' '+r.best+'/'+total+' · '+r.plays+D.plays+(r.next?'<br>'+D.nextrev+' '+r.next:'');}
+el('.xq-restart').onclick=function(){i=0;score=0;wrong=[];again=false;queue=Q.map(function(_,k){return k});render()};
+render();})();
+</script>
 <h2>References (14)</h2>
 <ol>
 <li>Levent Alpöge, X post (2026-12-07) — the original announcement of the ERH and other results, and the "right definitions" recollection. <a target="_blank" rel="noopener" href="https://x.com/__alpoge__/status/2130080183470411888">https://x.com/__alpoge__/status/2130080183470411888</a></li>
