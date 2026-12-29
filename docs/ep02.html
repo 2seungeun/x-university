@@ -41,6 +41,8 @@ article pre code{background:transparent;color:inherit;padding:0;border-radius:0;
 .prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
 footer{max-width:820px;margin:0 auto;padding:0 20px 56px;color:var(--mut);font-size:14px}
 footer li{margin:4px 0}
+.xu-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:760px;margin:auto;background:#111;color:#f4f1ea;border:1px solid #444;border-radius:14px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:14px;line-height:1.55}
+.xu-consent[hidden]{display:none}.xu-consent p{margin:0 0 10px}.xu-consent .row{display:flex;gap:8px;flex-wrap:wrap}.xu-consent button,.xu-stats-btn{cursor:pointer;border-radius:999px;padding:8px 14px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit}.xu-consent .yes{background:#c2410c;border-color:#c2410c;color:white}.xu-stats-btn{margin-top:8px;font-size:13px}
 </style></head>
 <body>
 <nav><div class="nav-in"><a class="brand" href="./"><img src="./logo-horizontal.svg" alt="X University"></a>
@@ -238,5 +240,67 @@ render();})();
 <li><a href="ep14.html">EP.14. GitHub에 공개됐습니다: &quot;JEPA를 풀었다&quot;는 주장, 체크리스트로 다시 보기</a></li>
 <li><a href="ep15.html">EP.15. 사람 영상 한 개로 휴머노이드가 일할 수 있을까요: ATLAS의 하네스</a></li>
 <li><a href="ep16.html">EP.16. 앞으로 채용은 무엇을 봐야 할까요, 우리는 어떤 경험을 쌓아야 할까요</a></li>
-</ul><p><a href="./">X University</a></p></footer>
+</ul><p><a href="./">X University</a></p><button type="button" class="xu-stats-btn" id="xuStatsSettings">익명 통계 설정</button></footer>
+<div class="xu-consent" id="xuAnalyticsConsent" role="dialog" aria-label="익명 사용 통계 동의" hidden>
+<p id="consentText"><strong>익명 사용 통계를 켤까요?</strong> 동의하면 에피소드 번호, 열람·스크롤 진행 구간(25/50/75/90%), 완료·이탈 여부, 머문 시간 구간만 기록합니다. 이름·이메일·프로필·검색어·제출 링크·학습 내용은 수집하지 않습니다. 동의하면 무작위 익명 ID와 함께 <strong>Google Form</strong>(X University 익명 통계·피드백)으로 전송됩니다. 기본값은 꺼짐이며, 아래 버튼이나 푸터의 “익명 통계 설정”에서 언제든 끌 수 있고, 끄면 보관된 통계와 피드백 기록도 삭제됩니다.</p>
+<div class="row"><button type="button" class="yes" id="xuAnalyticsYes">동의하고 켜기</button><button type="button" id="xuAnalyticsNo">동의하지 않기</button></div></div>
+
+<script>
+/* X University consent-based Pages analytics (static episode page). Destination: Google Form https://docs.google.com/forms/d/e/1FAIpQLSeuxMjfXdMlrdPxqktnv-ljvBHvEfSPBIS41zz03OSDs1Ni4g/viewform */
+window.XUAnalytics=(()=>{
+ const EPISODE=2;
+ const ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSeuxMjfXdMlrdPxqktnv-ljvBHvEfSPBIS41zz03OSDs1Ni4g/formResponse';
+ const ENTRY={event:'entry.1146592941',timestamp:'entry.1192658386',anonymous_id:'entry.313042020',skill_version:'entry.1159497323',language:'entry.100913203',episode:'entry.874815472',choice:'entry.188274280',reason:'entry.18325699',progress:'entry.1244593576',dwell_bucket:'entry.1196205322',exit_reason:'entry.939588621'};
+ const CONSENT='xu_analytics_consent', QUEUE='xu_analytics_queue_v1', FEEDBACK='xu_episode_feedback_v1', ANON='xu_analytics_anonymous_id';
+ const banner=document.getElementById('xuAnalyticsConsent');
+ const article=document.querySelector('article');
+ let current=null;
+ const consent=()=>{try{return localStorage.getItem(CONSENT)}catch(e){return null}};
+ function anonymousId(create=false){try{let id=localStorage.getItem(ANON);if(!id&&create){id=(crypto.randomUUID?crypto.randomUUID():'xu-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem(ANON,id);}return id||'';}catch(e){return '';}}
+ function send(payload){const params=new URLSearchParams();Object.entries(payload).forEach(([k,v])=>{if(ENTRY[k]&&v!==undefined&&v!==null&&v!=='')params.set(ENTRY[k],String(v));});const body=params.toString();if(navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,new Blob([body],{type:'application/x-www-form-urlencoded'})))return true;fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,keepalive:true}).catch(()=>{});return true;}
+ function bucket(sec){return sec<10?'<10s':sec<60?'10-60s':sec<180?'60-180s':'180s+'}
+ function emit(event,extra={}){
+   if(consent()!=='granted'||!current)return;
+   const payload={event,episode:current.episode,timestamp:new Date().toISOString(),anonymous_id:anonymousId(true),skill_version:'pages',language:(document.documentElement.lang||'ko'),...extra};
+   send(payload);
+ }
+ function progress(){
+   if(!article)return 0;
+   const top=article.getBoundingClientRect().top+window.scrollY;
+   const height=article.offsetHeight;
+   if(height<=0)return 100;
+   return Math.max(0,Math.min(100,Math.round((window.scrollY+window.innerHeight-top)/height*100)));
+ }
+ function checkProgress(){
+   if(!current)return; const p=progress(); current.max=Math.max(current.max,p);
+   [25,50,75].forEach(m=>{if(p>=m&&!current.milestones.has(m)){current.milestones.add(m);emit('episode_progress',{progress:m+'%'});}});
+   if(p>=90&&!current.completed){current.completed=true;emit('episode_complete',{progress:'90-100%',dwell_bucket:bucket((Date.now()-current.started)/1000)});}
+ }
+ window.addEventListener('scroll',checkProgress,{passive:true});
+ function finish(reason){
+   if(!current)return; checkProgress();
+   emit(current.completed?'episode_exit_after_complete':'episode_drop_off',{progress:current.max>=90?'90-100%':current.max>=75?'75-89%':current.max>=50?'50-74%':current.max>=25?'25-49%':'0-24%',dwell_bucket:bucket((Date.now()-current.started)/1000),exit_reason:reason});
+   current=null;
+ }
+ function start(){
+   current={episode:EPISODE,started:Date.now(),max:0,milestones:new Set(),completed:false};
+   emit('episode_view'); setTimeout(checkProgress,0);
+ }
+ function setConsent(v){
+   try{localStorage.setItem(CONSENT,v); if(v!=='granted'){localStorage.removeItem(QUEUE);localStorage.removeItem(FEEDBACK);localStorage.removeItem(ANON);}}catch(e){}
+   if(v==='granted'&&!current)start();
+   if(v!=='granted')current=null;
+   banner.hidden=true;
+ }
+ document.getElementById('xuAnalyticsYes').onclick=()=>setConsent('granted');
+ document.getElementById('xuAnalyticsNo').onclick=()=>setConsent('denied');
+ document.getElementById('xuStatsSettings').onclick=()=>{banner.hidden=false;};
+ if(!consent())banner.hidden=false;
+ if(consent()==='granted')start();
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')finish('page_hidden');});
+ window.addEventListener('pagehide',()=>finish('page_hide'));
+ return {_consent:consent};
+})();
+</script>
+
 </body></html>
