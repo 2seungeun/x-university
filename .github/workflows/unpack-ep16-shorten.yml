@@ -1,0 +1,26 @@
+name: Unpack EP16 shorten
+on:
+  push:
+    paths:
+      - ".github/workflows/unpack-ep16-shorten.yml"
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip upload into docs and clean up
+        run: |
+          cd docs
+          unzip -o ep16-shorten-upload-2026-12-29.zip
+          rm ep16-shorten-upload-2026-12-29.zip
+          cd ..
+          rm .github/workflows/unpack-ep16-shorten.yml
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Shorten EP16 model-tier counterargument"
+          git push
