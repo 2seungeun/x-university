@@ -1,0 +1,37 @@
+name: Unpack quiz analytics upload
+
+on:
+  push:
+    paths:
+      - "docs/quiz-analytics-upload-2026-12-31.zip"
+      - ".github/workflows/unpack-quiz-analytics-2026-12-31.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack quiz analytics into docs
+        run: |
+          cd docs
+          if [ -f quiz-analytics-upload-2026-12-31.zip ]; then
+            unzip -o quiz-analytics-upload-2026-12-31.zip
+            rm quiz-analytics-upload-2026-12-31.zip
+          fi
+          cd ..
+          rm -f .github/workflows/unpack-quiz-analytics-2026-12-31.yml
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Publish quiz analytics update"
+            git push
+          fi
