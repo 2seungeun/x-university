@@ -218,7 +218,7 @@ render();})();
 <li><a href="ep16.html">EP.16. Hiring After the Coding Test: What Are We Actually Measuring?</a></li>
 </ul><p><a href="../">X University</a></p><button type="button" class="xu-stats-btn" id="xuStatsSettings">Anonymous stats settings</button></footer>
 <div class="xu-consent" id="xuAnalyticsConsent" role="dialog" aria-label="Anonymous usage stats consent" hidden>
-<p id="consentText"><strong>Turn on anonymous usage stats?</strong> If you agree, we record only the episode number, reading/scroll progress bands (25/50/75/90%), completion or drop-off, and time-on-page band. We do not collect your name, email, profile, search terms, submitted links, or learning content. With your consent, this is sent with a random anonymous ID to a <strong>Google Form</strong> (X University anonymous stats &amp; feedback). It is off by default; you can turn it off anytime with the buttons below or “Anonymous stats settings” in the footer, and turning it off deletes stored stats and feedback records.</p>
+<p id="consentText"><strong>Turn on anonymous usage stats?</strong> If you agree, we record the episode number, reading/scroll progress bands (25/50/75/90%), completion or drop-off, time-on-page band, whether a quiz was started or completed, how many questions you attempted and answered correctly, and per-question correct/wrong on the first attempt only. We do not collect which option you selected or the question text. We also do not collect your name, email, profile, search terms, or submitted links. With your consent, this is sent with a random anonymous ID to a <strong>Google Form</strong> (X University anonymous stats &amp; feedback). It is off by default; you can turn it off anytime with the buttons below or “Anonymous stats settings” in the footer, and turning it off deletes stored stats and feedback records.</p>
 <div class="row"><button type="button" class="yes" id="xuAnalyticsYes">Agree and turn on</button><button type="button" id="xuAnalyticsNo">Do not agree</button></div></div>
 
 <script>
@@ -227,7 +227,7 @@ window.XUAnalytics=(()=>{
  const EPISODE=4;
  const ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSeuxMjfXdMlrdPxqktnv-ljvBHvEfSPBIS41zz03OSDs1Ni4g/formResponse';
  const ENTRY={event:'entry.1146592941',timestamp:'entry.1192658386',anonymous_id:'entry.313042020',skill_version:'entry.1159497323',language:'entry.100913203',episode:'entry.874815472',choice:'entry.188274280',reason:'entry.18325699',progress:'entry.1244593576',dwell_bucket:'entry.1196205322',exit_reason:'entry.939588621'};
- const CONSENT='xu_analytics_consent', QUEUE='xu_analytics_queue_v1', FEEDBACK='xu_episode_feedback_v1', ANON='xu_analytics_anonymous_id';
+ const CONSENT='xu_analytics_consent_v2', QUEUE='xu_analytics_queue_v1', FEEDBACK='xu_episode_feedback_v1', ANON='xu_analytics_anonymous_id';
  const banner=document.getElementById('xuAnalyticsConsent');
  const article=document.querySelector('article');
  let current=null;
@@ -240,6 +240,84 @@ window.XUAnalytics=(()=>{
    const payload={event,episode:current.episode,timestamp:new Date().toISOString(),anonymous_id:anonymousId(true),skill_version:'pages',language:(document.documentElement.lang||'ko'),...extra};
    send(payload);
  }
+ const quizEpisode=()=>EPISODE;
+ const quizKey=()=>EPISODE;
+
+ /* Quiz analytics: start/complete, attempted/correct counts, and per-question
+    first-attempt correct/wrong only. Never sends the selected option or
+    question text. Retry answers are not counted. Consent-gated in emitQuiz. */
+ const quizSessions=new Map();
+ function quizReset(key){quizSessions.delete(key);}
+ function quizSession(root){
+   const key=quizKey(); let s=quizSessions.get(key);
+   if(!s){s={root,started:false,startEmitted:false,answered:new Set(),attempted:0,correct:0,completed:false,partial:false,pre:null};quizSessions.set(key,s);}
+   if(s.root!==root){if(s.completed){s.started=false;s.startEmitted=false;s.answered=new Set();s.attempted=0;s.correct=0;s.completed=false;s.partial=false;}s.root=root;}
+   return s;
+ }
+ function emitQuiz(event,extra={}){
+   const episode=quizEpisode();
+   if(consent()!=='granted'||!episode)return false;
+   send({event,episode,timestamp:new Date().toISOString(),anonymous_id:anonymousId(true),skill_version:'pages',language:(document.documentElement.lang||'ko'),...extra});
+   return true;
+ }
+ function quizStart(s,reason){
+   if(s.startEmitted)return;
+   if(emitQuiz('quiz_start',{reason}))s.startEmitted=true;
+ }
+ function quizConsentChanged(v){
+   quizSessions.forEach(s=>{
+     if(v==='granted'){
+       if(s.started&&!s.completed){
+         if(s.attempted>0||s.answered.size>0)s.partial=true;
+         s.attempted=0;s.correct=0; /* no retroactive counts from before consent */
+         quizStart(s,'consent_mid_quiz');
+       }
+     }else if(s.started&&!s.completed){s.partial=true;}
+   });
+ }
+ document.addEventListener('click',ev=>{
+   const root=ev.target.closest&&ev.target.closest('.xu-quiz'); if(!root)return;
+   const s=quizSession(root);
+   if(ev.target.closest('.xq-check')){
+     const prog=root.querySelector('.xq-prog');
+     const fb=root.querySelector('.xq-fb');
+     const text=prog?prog.textContent:'';
+     const m=text.match(/(\d+)\s*\//);
+     s.pre={q:m?parseInt(m[1],10):null,retry:text.includes('·'),wasChecked:!!(fb&&(fb.classList.contains('ok')||fb.classList.contains('no')))};
+   }
+ },true);
+ document.addEventListener('click',ev=>{
+   const root=ev.target.closest&&ev.target.closest('.xu-quiz'); if(!root)return;
+   const s=quizSession(root);
+   if(ev.target.closest('.xq-restart')){
+     s.started=false;s.startEmitted=false;s.answered=new Set();s.attempted=0;s.correct=0;s.completed=false;s.partial=false;s.pre=null;return;
+   }
+   if(ev.target.closest('.xq-opt')){
+     if(!s.started){s.started=true;quizStart(s,'first_option');}
+     return;
+   }
+   if(!ev.target.closest('.xq-check'))return;
+   const pre=s.pre||{}; s.pre=null;
+   if(pre.wasChecked){
+     const done=root.querySelector('.xq-done');
+     if(done&&done.style.display!=='none'&&!s.completed){
+       s.completed=true;
+       const scoreEl=root.querySelector('.xq-score');
+       const m=scoreEl?scoreEl.textContent.match(/\/\s*(\d+)/):null;
+       const total=m?parseInt(m[1],10):s.answered.size;
+       if(s.started)quizStart(s,'consent_mid_quiz');
+       emitQuiz('quiz_complete',{progress:'attempted_'+s.attempted+'_correct_'+s.correct+'_total_'+total,reason:s.partial?'partial_after_consent':'first_attempts'});
+     }
+     return;
+   }
+   const fb=root.querySelector('.xq-fb');
+   if(!fb||(!fb.classList.contains('ok')&&!fb.classList.contains('no')))return;
+   if(!s.started){s.started=true;quizStart(s,'first_check');}
+   if(pre.retry||!pre.q||s.answered.has(pre.q))return;
+   const ok=fb.classList.contains('ok');
+   s.answered.add(pre.q);s.attempted+=1;if(ok)s.correct+=1;
+   emitQuiz('quiz_answer',{progress:'q'+pre.q,choice:ok?'correct':'wrong',reason:'first_attempt'});
+ });
  function progress(){
    if(!article)return 0;
    const top=article.getBoundingClientRect().top+window.scrollY;
@@ -263,7 +341,7 @@ window.XUAnalytics=(()=>{
    emit('episode_view'); setTimeout(checkProgress,0);
  }
  function setConsent(v){
-   try{localStorage.setItem(CONSENT,v); if(v!=='granted'){localStorage.removeItem(QUEUE);localStorage.removeItem(FEEDBACK);localStorage.removeItem(ANON);}}catch(e){}
+   try{localStorage.setItem(CONSENT,v);localStorage.removeItem('xu_analytics_consent'); if(v!=='granted'){localStorage.removeItem(QUEUE);localStorage.removeItem(FEEDBACK);localStorage.removeItem(ANON);}}catch(e){} quizConsentChanged(v);
    if(v==='granted'&&!current)start();
    if(v!=='granted')current=null;
    banner.hidden=true;
